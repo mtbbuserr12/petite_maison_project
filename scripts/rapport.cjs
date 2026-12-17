@@ -1,0 +1,71 @@
+'use strict';
+// Mise en page A4 du journal. Node.js et Microsoft Edge, sans paquet npm.
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {execFileSync} = require('node:child_process');
+const root = path.resolve(__dirname,'..');
+const out = path.join(root,'docs','suivi');
+const work = path.join(root,'.local','rapport');
+fs.mkdirSync(work,{recursive:true});
+const source = fs.readFileSync(path.join(out,'Journal.md'),'utf8').replaceAll('\r','');
+let inCode = false;
+const pages = [];
+for (const line of source.trim().split('\n')) {
+  if (line.startsWith('~~~')) inCode = !inCode;
+  if (!inCode && line.startsWith('# ')) pages.push(line.slice(2));
+  else pages[pages.length-1] += '\n'+line;
+}
+if (inCode) throw Error('Bloc de commandes non fermé');
+const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const repo = 'https://github.com/mtbbuserr12/petite_maison_project';
+const inline = s => esc(s).replace(/\b([0-9a-f]{7})\b/g,'<a href="'+repo+'/commit/$1">$1</a>');
+function flow(s) {
+  const steps=s.split(' → ');
+  return '<div class="flow">'+steps.map(x=>'<b>'+esc(x)+'</b>').join('<i>→</i>')+'</div>';
+}
+function block(s) {
+  if(s.startsWith('## ')) return '<h2>'+esc(s.slice(3))+'</h2>';
+  if(s.startsWith('~~~')) return '<pre>'+esc(s.split('\n').slice(1,-1).join('\n'))+'</pre>';
+  if(s.startsWith('> ')) return '<aside>'+inline(s.slice(2))+'</aside>';
+  if(s.startsWith('|')) return '<table>'+s.split('\n').filter(l=>!l.startsWith('|---')).map(l=>
+    '<tr>'+l.slice(1,-1).split('|').map(v=>'<td>'+inline(v.trim())+'</td>').join('')+'</tr>').join('')+'</table>';
+  if(s.includes(' → ')) return flow(s);
+  return '<p>'+inline(s)+'</p>';
+}
+const css = `
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#182f3d;font:11pt/1.39 "Segoe UI",sans-serif;-webkit-print-color-adjust:exact}
+section{width:210mm;height:296.8mm;padding:14mm 16mm 16mm;position:relative;break-after:page}
+section:last-of-type{break-after:auto}header,footer{display:flex;justify-content:space-between;font-size:9pt;letter-spacing:1px;font-weight:600;color:#12695e}
+header{border-top:5px solid #12695e;padding-top:9px;margin-bottom:21px}
+footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #9dbbb6;padding-top:7px;letter-spacing:.3px}
+h1{font: bold 26pt/1.11 Georgia;margin:0 0 16px}h2{font-size:13pt;color:#12695e;margin:17px 0 6px}
+p{margin:7px 0}pre{background:#172f40;color:#f6faf8;padding:11px 14px;font:9.4pt/1.42 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:5px;margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:10pt;margin:12px 0}td{padding:6px 9px;border-bottom:1px solid #d4dfdf}td:first-child{font-weight:600}tr:first-child{background:#18584f;color:white;font-weight:bold}tr:nth-child(even){background:#eff5f3}
+aside{margin:13px 0;background:#fff2dc;border-left:4px solid #bd6726;padding:10px 13px;font-size:10.5pt}
+.flow{display:flex;align-items:center;gap:6px;margin:15px 0}.flow b{flex:1;background:#e2f1ef;text-align:center;padding:13px 5px;color:#0c594e;font-size:10pt;border-radius:6px}.flow i{color:#aa551a;font:18pt Arial}
+a{color:inherit}section:first-child h1{font-size:34pt;margin-top:35px;max-width:95%}section:first-child p:first-of-type{font-size:14pt}
+`;
+const html = '<!doctype html><meta charset="utf-8"><title>CESI · Journal technique</title><style>'+css+'</style>'+
+  pages.map((p,i)=>{
+    const [title,...parts]=p.trim().split(/\n\n+/);
+    return '<section><header><span>CESI   /   PROJET INDIVIDUEL</span><span>17 DÉC. 2026   •   '+String(i+1).padStart(2,'0')+'</span></header><main><h1>'+esc(title)+'</h1>'+parts.map(block).join('')+'</main><footer><a href="'+repo+'">La Petite Maison de l’Épouvante</a><span>JOURNAL TECHNIQUE   /   '+(i+1)+' sur '+pages.length+'</span></footer></section>';
+  }).join('')+
+  '<script>document.body.dataset.over=[...document.querySelectorAll("main")].map((m,i)=>m.getBoundingClientRect().bottom+10>m.nextSibling.getBoundingClientRect().top||m.scrollWidth>m.clientWidth?i+1:0).filter(Boolean).join(",")</script>';
+const file = path.join(work,'journal.html');
+fs.writeFileSync(file,html);
+const edge=path.join(process.env['ProgramFiles(x86)'],'Microsoft','Edge','Application','msedge.exe');
+const render=(...args)=>execFileSync(edge,['--headless','--disable-extensions','--disable-background-networking','--no-first-run','--user-data-dir='+path.join(work,'edge-'+process.pid),...args,pathToFileURL(file).href],{encoding:'utf8',timeout:90000,stdio:['ignore','pipe','pipe']});
+const over=render('--dump-dom').match(/data-over="([^"]*)"/)?.[1];
+if(over!=='') throw Error('Vérifier la mise en page des fiches '+over);
+const pdf=path.join(work,'Journal.pdf');
+render('--no-pdf-header-footer','--print-to-pdf='+pdf);
+const bytes=fs.readFileSync(pdf);
+const count=(bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
+if(count!==pages.length || !count) throw Error('Pagination inattendue '+count);
+fs.copyFileSync(pdf,path.join(out,'Journal.pdf'));
+console.log(count,'pages A4, sans débordement,',bytes.length,'octets');
+if (process.argv.includes('--apercu')) {
+  fs.writeFileSync(file,html+'<style>body{display:grid;grid-template-columns:repeat(4,810px);gap:18px;background:#ccc;zoom:.34}section{background:white}</style>');
+  render('--window-size=1130,'+Math.ceil(count/4)*397,'--screenshot='+path.join(work,'apercu.png'));
+}

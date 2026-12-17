@@ -2,6 +2,10 @@
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles
 
+**[Télécharger le journal technique illustré (PDF)](docs/suivi/Journal.pdf)** · [Source modifiable](docs/suivi/Journal.md)
+
+Le journal réunit les commandes PowerShell, les versions, les tests, les incidents et les preuves Git jusqu’au commit `caafd09`. Pour le régénérer depuis la racine sous Windows, exécuter `node scripts/rapport.cjs` avec Edge installé. Le suivi courant reste dans [le journal de séance](docs/02-SUIVI.md).
+
 **Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Les premiers essais portent sur l’identité et le déploiement local.
 
 ## Architecture cible

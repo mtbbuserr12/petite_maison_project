@@ -2,6 +2,8 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Source Markdown](suivi/Journal.md). Cette édition couvre les étapes 1 et 2 jusqu’à `caafd09`. Les changements ultérieurs sont consignés ci-dessous.
+
 | Étape | Travail et outils | Preuve de validation | État |
 |---|---|---|---|
 | 1 | Poste Windows, VS Code, Codex, Git, Java 21, Node, Docker | Inventaire ci-dessous, dépôt accessible, réponse locale de Codex | En cours |
@@ -78,3 +80,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 17/12/2026 | Git | Premiers commits locaux | Cadrage 1c7e24e et diagnostic 33a871e | git log --oneline | Vérifier la concordance de main avec GitHub |
 | 17/12/2026 | Git | Publication sur le dépôt existant après authentification dans le navigateur | Les quatre commits de 1c7e24e à 25b32c0 sont publiés. HEAD local et référence GitHub identiques au contrôle, dossier propre | [Historique de main](https://github.com/mtbbuserr12/petite_maison_project/commits/main/) | Continuer les essais HTTPS dans Minikube |
 | 17/12/2026 | 2 | Test HTTPS sur deux pods successifs | Deux rôles conformes, refus 400 sans jeton, restauration HTTP contrôlée, sortie 0 | [Résultats](06-HTTPS-MINIKUBE.md) et [architecture](05-ARCHITECTURE.md) | Étape 3 sur demande, commencer par le titre obligatoire de US03 avec un test JUnit |
+| 17/12/2026 | Documentation | Création du [rapport PDF](suivi/Journal.pdf) et de sa [source](suivi/Journal.md) | Diagnostic 11/11, pod HTTP prêt, sept commits et trois push avant rapport. Premier export de 15 pages corrigé après détection d’un commentaire pris pour un titre. Export final de 14 pages A4, sept liens de commits et 32 liens locaux contrôlés | Depuis la racine, lancer `node scripts/rapport.cjs --apercu` puis vérifier la planche dans `.local/rapport/apercu.png` | Actualiser le journal à la prochaine séance avec branche, commandes, attendu, observé, correction, commit et preuve du push |

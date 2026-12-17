@@ -1,0 +1,472 @@
+# La Petite Maison de l’Épouvante
+
+Journal technique illustré • Du poste Windows aux essais HTTPS sur Kubernetes
+
+Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Édition du 17 décembre 2026 arrêtée au commit caafd09, avant publication du présent rapport.
+
+Poste vérifié → Dépôt synchronisé → Identité testée → API à construire
+
+## Où en sommes-nous ?
+
+| Mesure | Résultat observé |
+|---|---|
+| Environnement | 11 contrôles réussis, code de sortie 0 |
+| Identité | Deux comptes fictifs acceptés, mauvais mot de passe refusé |
+| Kubernetes | Deux pods distincts testés en HTTPS, puis retour au service HTTP |
+| GitHub | Sept commits et trois envois réussis sur main |
+| Prochain besoin | US03, refuser une annonce dont le titre est vide |
+
+## Parcours de lecture
+
+| Pages | Question |
+|---|---|
+| 2 | Quelle architecture veut-on construire ? |
+| 3 à 5 | Quels outils sont installés et comment les contrôler ? |
+| 6 à 8 | Comment suivre les branches, les commits et les envois ? |
+| 9 à 12 | Comment les essais ont-ils été exécutés et corrigés ? |
+| 13 à 14 | Quelles preuves conserver et comment actualiser le rapport ? |
+
+> Les commandes partent de la racine petite_maison_project dans PowerShell. Les blocs de lecture peuvent être rejoués. Les actions qui modifient Git, Docker ou Kubernetes sont signalées. Les exemples futurs ne constituent pas des résultats de test.
+
+# 01   Le parcours d’une annonce
+
+Un membre propose une figurine. Un autre signale l’annonce. Un modérateur décide de la masquer. Le visiteur ne doit plus pouvoir la consulter. Le paiement, la livraison et la synchronisation des magasins restent hors du prototype.
+
+## Architecture cible · Lecture de gauche à droite
+
+Navigateur Angular → Nginx en HTTPS → API Annonces → Base annonces
+
+Navigateur Angular → Nginx en HTTPS → API Modération → Base modération
+
+Connexion Angular → Keycloak → Base identité
+
+Les trois bases appartiennent à une même instance PostgreSQL. Chaque API Spring Boot valide le jeton avec Spring Security. Nginx sert le site et distribue les requêtes. Le contrôleur traduit HTTP, la couche application coordonne les appels et le domaine applique les règles.
+
+## Qui décide du masquage ?
+
+Modérateur → Modération vérifie le rôle → Appel REST interne → Annonces masque
+
+Modération possède le signalement et la décision. Annonces contrôle la visibilité et reste seule à écrire dans sa base. Une réponse perdue doit pouvoir être redemandée sans créer une seconde décision.
+
+| Scénario futur | Résultat à démontrer |
+|---|---|
+| US03 · création valide | 201, propriétaire issu du jeton |
+| US03 · titre vide | 400, aucune annonce enregistrée |
+| US06 · membre ordinaire | 403 sur la file de modération |
+| US08 · annonce masquée | Liste sans cette annonce et détail en 404 |
+
+> Références du dépôt : docs/01-CONTEXTE.md, docs/05-ARCHITECTURE.md et les deux vues de docs/PME-Microservices.drawio. Seule la partie identité a été expérimentée à ce stade.
+
+# 02   Inventaire du poste Windows
+
+## Ce qui était déjà présent
+
+| Outil | Version constatée | Usage dans le projet |
+|---|---|---|
+| Windows 11 Famille | 26H2, 26300.10251, x64 | Poste de développement |
+| Ressources | 15 Gio arrondis, 12 CPU logiques | Capacité à surveiller |
+| WinGet | 1.30.320 | Recherche de paquets |
+| Git | 2.56.1 | Historique et synchronisation |
+| VS Code | 1.151.0 | Édition et terminal |
+| openai.chatgpt | 26.1212.42035 | Assistance locale |
+| openai.codex-audio | 26.1212.42035 | Extension complémentaire |
+| Java et javac | 21.0.13.1 | Exécuter et compiler les futures API |
+| Node.js et npm | 24.22.3 et 11.19.1 | Scripts et futur client Angular |
+| Docker Desktop | 4.103.0.249122 | Environnement de conteneurs |
+| Docker CLI et moteur | 29.10.2 | Client et serveur Linux |
+| Docker Compose | 5.8.1 | Orchestration locale à venir |
+| WSL | 3.0.5.0, distributions en mode 2 | Exécution Linux |
+| Minikube | 1.39.0 | Cluster local |
+| Kubernetes / kubectl | 1.37.0 / 1.36.1 | Serveur et client |
+| OpenSSL de Git | 4.1.0 | Certificats temporaires |
+| curl | 8.23.0 | Vérifications HTTP et TLS |
+| Edge | 159.0.4402.55 | Export PDF local |
+
+## Installations et changements effectifs
+
+Aucun logiciel système supplémentaire installé pendant les étapes 1 et 2. Les installations compatibles ont été conservées. Keycloak 26.8.3 a été téléchargé sous forme d’image de conteneur. Un espace de test a été créé dans le cluster existant. L’identité Git a été configurée pour ce seul dépôt.
+
+> Maven et le Wrapper sont absents des emplacements vérifiés. Leur prise en charge est prévue lors de la création du premier service. Aucun projet Java ou Angular n’a été généré.
+
+# 03   Rejouer le diagnostic
+
+## 1. Confirmer le dossier et examiner le script
+
+~~~powershell
+Get-Location
+git status --short --branch
+Get-Content -Encoding UTF8 scripts/diagnostic.cjs
+~~~
+
+Vérifier que le dossier se termine par petite_maison_project. La première ligne Git indique la branche. Les suivantes signalent les fichiers modifiés ou inconnus. Le script ne requiert aucun paquet npm.
+
+## 2. Lancer les onze contrôles
+
+~~~powershell
+node .\scripts\diagnostic.cjs
+"diagnostic=$LASTEXITCODE"
+~~~
+
+| Groupe | Vérifications du script | Résultat final |
+|---|---|---|
+| 1 et 2 | Git, racine du dépôt et origine attendue | 2 sur 2 |
+| 3 et 4 | VS Code et extension openai.chatgpt | 2 sur 2 |
+| 5 et 6 | Node.js et npm | 2 sur 2 |
+| 7 et 8 | Java 21 et compilateur javac 21 | 2 sur 2 |
+| 9 à 11 | Docker CLI, Compose et serveur | 3 sur 3 |
+
+## 3. Interpréter le retour
+
+Premier essai en contexte restreint → 10 sur 11 · sortie 1 → Reprise autorisée sur le poste → 11 sur 11 · sortie 0
+
+Le premier processus ne pouvait pas accéder au canal Docker. La relance locale puis le contrôle effectué pour ce rapport ont tous deux renvoyé 0. Le moteur répondait. Aucun redémarrage ni changement du pare-feu, du BIOS ou de la politique PowerShell.
+
+> Lire $LASTEXITCODE immédiatement après la commande native. Une autre commande peut remplacer sa valeur. L’extension détectée prouve son installation. La lecture et la modification des fichiers apportent une preuve distincte du travail local.
+
+# 04   Distinguer présence et fonctionnement
+
+## Contrôles complémentaires exécutés
+
+~~~powershell
+Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' |
+  Select-Object EditionID,DisplayVersion,CurrentBuild,UBR
+code.cmd --list-extensions --show-versions
+Get-Command mvn,winget,wsl,code.cmd -ErrorAction SilentlyContinue
+Get-ChildItem -Recurse -Filter mvnw* -Name
+winget --version
+winget search Maven --source winget
+~~~
+
+Le PATH utilisateur et machine a aussi été relu dans un processus temporaire. Maven restait introuvable. Aucun paquet Apache Maven pertinent dans les résultats WinGet, aucun mvnw dans le dépôt. À l’étape 3, contrôler le Wrapper depuis le répertoire du service avec .\mvnw.cmd -v.
+
+## Le moteur Docker répond-il ?
+
+~~~powershell
+Get-Process -Name 'Docker Desktop' | Select-Object -First 1 ProductVersion
+docker version --format '{{.Server.Version}} {{.Server.Os}}'
+wsl --version
+wsl -l -v
+minikube version
+minikube profile list
+kubectl version --client
+kubectl --context minikube get nodes
+~~~
+
+Le processus Desktop donne la version de l’application. La commande docker version interroge le serveur et renvoie 29.10.2 linux. La distribution docker-desktop tourne en mode 2. Ubuntu est arrêtée. Un nœud Minikube Ready a été observé avec le pilote Docker et le moteur containerd.
+
+## Compatibilité retenue pour le cadrage
+
+Java 21 entre dans la plage de Spring Boot 4.2.0. Node 24.22.3 satisfait le seuil 24.15 de la branche 24 pour Angular 22. Ces références de compatibilité restent à confirmer au choix des dépendances. Les liens officiels figurent dans docs/03-INSTALLATION.md.
+
+# 05   Git local et dépôt GitHub
+
+## Vérifier où les modifications seront envoyées
+
+~~~powershell
+git status --short --branch
+git branch --show-current
+git remote get-url origin
+git ls-remote origin HEAD
+"git=$LASTEXITCODE"
+~~~
+
+Origine vérifiée : https://github.com/mtbbuserr12/petite_maison_project.git
+
+Le dépôt était déjà relié à GitHub. Aucun nouveau dépôt créé. Le premier accès restreint a renvoyé 128. Sur le poste, la lecture a réussi avec le code 0 sans référence HEAD. La branche locale main n’avait encore aucun commit. La mention [gone] indiquait l’absence de la référence de suivi locale.
+
+## Vérifier l’identité sans imprimer les données privées
+
+~~~powershell
+foreach ($k in 'user.name','user.email','credential.helper') {
+  git config --get $k | Out-Null
+  "$k=$LASTEXITCODE"
+}
+git config --get core.autocrlf
+~~~
+
+Les deux clés d’identité étaient absentes au départ. Le gestionnaire d’identifiants était présent, core.autocrlf valait true. Le pseudo autorisé et l’adresse noreply construite avec l’identifiant public GitHub ont été enregistrés dans la configuration locale. Les deux clés ont ensuite renvoyé 0.
+
+## Configuration effectuée · valeurs remplacées
+
+~~~powershell
+git config --local user.name "<pseudo choisi>"
+git config --local user.email "<adresse GitHub noreply>"
+~~~
+
+> Ne pas exécuter les valeurs entre chevrons. Ces commandes modifieraient la signature des futurs commits. La signature de l’auteur et l’autorisation d’écrire sur GitHub sont deux contrôles indépendants.
+
+# 06   Du fichier modifié au push
+
+Répertoire de travail → git add · index → git commit · historique local → git push · GitHub
+
+## 1. Préparer et contrôler le contenu
+
+Extrait de la séquence réellement utilisée pour le diagnostic. git add sélectionne les fichiers du prochain commit. La vérification de l’index détecte notamment des espaces indésirables. Elle ne remplace ni la relecture ni les tests.
+
+~~~powershell
+git status --short --branch
+git add -- scripts/diagnostic.cjs docs/03-INSTALLATION.md
+git diff --cached --check
+git commit -m "chore: documenter et automatiser le diagnostic Windows"
+~~~
+
+Les fichiers ont été sélectionnés explicitement. Les avertissements LF vers CRLF proviennent de la gestion des fins de ligne sous Windows. Les clés, journaux, fichiers .env et répertoires locaux sont exclus via .gitignore. Un fichier déjà suivi doit toujours être contrôlé.
+
+## 2. Authentifier puis publier · actions déjà réalisées
+
+~~~powershell
+git credential-manager github login --username mtbbuserr12 --browser
+git push -u origin main
+~~~
+
+Un premier envoi a échoué faute d’authentification interactive. La connexion a été validée dans le navigateur. Le push a ensuite publié main et établi le suivi de origin/main. Aucun envoi forcé. Aucun jeton recopié dans le projet.
+
+## 3. Comparer les références · lecture seule
+
+~~~powershell
+$ref = git ls-remote origin refs/heads/main
+if ($LASTEXITCODE) { throw "Lecture distante impossible" }
+($ref -split '\s+')[0] -eq (git rev-parse HEAD)
+git status --short --branch
+~~~
+
+> True indique que les deux identifiants de commit correspondent au moment de la lecture. Le statut Git précise séparément si des fichiers locaux restent à enregistrer.
+
+# 07   Les branches et les preuves Git
+
+## Historique arrêté avant la création du rapport
+
+~~~powershell
+git branch -avv
+git log --reverse --format="%h %ad %s" --date=short
+git reflog show --format="%h %gs" refs/remotes/origin/main
+git ls-remote origin HEAD refs/heads/main
+~~~
+
+| Commit du 17 décembre | Travail enregistré | Envoi |
+|---|---|---|
+| 1c7e24e | Cadrage, consignes, PDF initial et Draw.io | 1 |
+| 33a871e | Diagnostic Windows et guide d’installation | 1 |
+| a5a67fc | Script Docker et protocole Keycloak | 1 |
+| 25b32c0 | README et suivi initial | 1 |
+| d41bc46 | Preuve de la première synchronisation | 2 |
+| 53abaad | HTTPS et remplacement du pod Minikube | 3 |
+| caafd09 | Architecture et clôture des essais | 3 |
+
+Les identifiants du tableau ouvrent les commits dans le PDF. Le journal local de origin/main affiche trois mises à jour par push. La dernière lecture directe de HEAD et main renvoie caafd09. La seule branche de travail constatée est main. Aucun historique de fusion ou de pull request n’est présenté comme réalisé.
+
+## Pour la prochaine fonctionnalité · exemple non exécuté
+
+~~~powershell
+git switch -c feature/us03-titre-obligatoire
+# Après développement, tests et commit sur la branche
+git push -u origin feature/us03-titre-obligatoire
+~~~
+
+Branche US03 → Test et code → Revue des changements → Intégration dans main
+
+> Le premier bloc est une consultation. Le second créerait une branche puis la publierait. Avant de le lancer, vérifier le dépôt, le point de départ et les changements locaux. Le dernier push du rapport sera visible dans GitHub après cette édition.
+
+# 08   Premier déploiement Minikube
+
+## Création initiale · commandes historiques
+
+Le cluster existait déjà. La recherche de pme-essai a renvoyé NotFound. Les commandes suivantes ont créé l’espace isolé, le déploiement et le service interne. Elles sont présentées sur plusieurs lignes pour la lecture. Ne pas les rejouer sur les ressources existantes.
+
+~~~powershell
+kubectl --context minikube create namespace pme-essai
+kubectl --context minikube -n pme-essai create deployment identite `
+  --image=quay.io/keycloak/keycloak:26.8.3 --port=8080 `
+  -- /opt/keycloak/bin/kc.sh start-dev
+kubectl --context minikube -n pme-essai expose deployment identite --port=8080
+~~~
+
+Déploiement identite → Pod Keycloak → Service interne 8080 → Proxy Kubernetes
+
+## Distinguer processus lancé et application disponible
+
+~~~powershell
+kubectl --context minikube -n pme-essai get pods
+kubectl --context minikube -n pme-essai get events --sort-by=.lastTimestamp
+kubectl --context minikube -n pme-essai rollout status deployment/identite --timeout=240s
+~~~
+
+Le pod était Running, mais la connexion sur 8080 était encore refusée. Les événements et les journaux de démarrage ont permis de suivre l’initialisation. Une sonde de disponibilité a été ajoutée au modèle du pod avec kubectl apply --server-side et le gestionnaire pme-probe.
+
+## Paramètres de la sonde HTTP appliquée
+
+~~~yaml
+readinessProbe:
+  httpGet:
+    path: /realms/master/.well-known/openid-configuration
+    port: 8080
+  periodSeconds: 5
+  timeoutSeconds: 3
+~~~
+
+> La première attente de 240 secondes a expiré. Le contrôle ultérieur a confirmé un nouveau pod prêt et zéro redémarrage. Le délai de surveillance a été porté à 600 secondes dans le protocole de reprise.
+
+# 09   Certificat et refus d’accès
+
+## Quel serveur répond au client ?
+
+PowerShell → HTTPS vers l’API Kubernetes → Proxy interne → HTTP vers Keycloak
+
+Le premier certificat vérifié appartient à l’API Kubernetes. La liaison suivante vers Keycloak restait en HTTP. C’est pourquoi deux essais supplémentaires en HTTPS direct ont été nécessaires.
+
+## Contrôle TLS · commandes réorganisées pour la lecture
+
+~~~powershell
+$server = kubectl --context minikube config view --minify `
+  -o 'jsonpath={.clusters[0].cluster.server}'
+$ca = "$env:USERPROFILE\.minikube\ca.crt"
+$ssl = "$env:ProgramFiles\Git\usr\bin\openssl.exe"
+" " | & $ssl s_client -connect ($server -replace "https://","") `
+  -verify_ip 127.0.0.1 -verify_return_error -CAfile $ca -brief
+curl.exe --ssl-revoke-best-effort --cacert $ca -sS -o NUL `
+  -w '%{http_code} %{ssl_verify_result}' "$server/api/v1/namespaces/pme-essai/pods"
+~~~
+
+Schannel ne connaissait pas l’état de révocation du certificat local. OpenSSL a confirmé TLS 1.3, la chaîne et l’adresse 127.0.0.1. Pour ce test local, curl a toléré l’indisponibilité des informations de révocation. Réponse observée : 403 et résultat TLS 0.
+
+## Contrôler les droits du compte de service
+
+~~~powershell
+kubectl --context minikube --as=system:serviceaccount:pme-essai:default `
+  -n pme-essai get pods
+~~~
+
+| Demande exécutée | Observation | Interprétation |
+|---|---|---|
+| Nœud avec le contexte local | Ready | Cluster accessible |
+| Liste des pods avec le compte par défaut | Forbidden | Lecture interdite |
+| Découverte du domaine master | Émetteur reçu | Accès public disponible |
+| Administration sans identité | Authentification exigée | Accès refusé |
+
+> Ces réponses renseignent sur Kubernetes et Keycloak. Elles ne prouvent pas encore la sécurité des futures routes Spring Boot.
+
+# 10   Keycloak en HTTPS dans Docker
+
+## Télécharger l’image et vérifier le script
+
+~~~powershell
+docker pull quay.io/keycloak/keycloak:26.8.3
+node --check .\scripts\essai-keycloak.cjs
+node .\scripts\essai-keycloak.cjs
+$LASTEXITCODE
+~~~
+
+Le téléchargement ajoute l’image au moteur Docker. Le deuxième appel vérifie uniquement la syntaxe. Le troisième crée un conteneur temporaire, exécute les requêtes et arrête le conteneur. Le conteneur arrêté reste présent. Les fichiers sensibles étaient sur un volume mémoire.
+
+Node.js → HTTPS 127.0.0.1:18443 → Keycloak 8443 → Domaine pme
+
+## Ce que le script contrôle
+
+OpenSSL génère un certificat local valable un jour. Node vérifie la confiance et l’adresse du serveur. Le script importe deux comptes fictifs, attend la découverte OpenID Connect puis demande des jetons au client d’essai. Il inspecte les rôles et évite d’imprimer les jetons.
+
+| Cas | Attendu corrigé | Second passage |
+|---|---|---|
+| Découverte | 200 et émetteur conforme | Conforme |
+| Alice | 200, membre sans rôle de modération | Conforme |
+| Sam | 200, rôle moderateur | Conforme |
+| Alice avec mot de passe erroné | 400 invalid_grant sans jeton | Conforme |
+| Fin de test | Conteneur arrêté et script à 0 | Conforme |
+
+## Pourquoi le premier essai a échoué
+
+Une autorisation d’exécution a d’abord été refusée avant le lancement. Le premier test effectivement lancé a échoué sur le statut 401 attendu. La RFC 6749, section 5.2, prévoit 400 pour invalid_grant. Le test corrigé contrôle également l’absence de jeton. L’exécution suivante est sortie à 0.
+
+> Le flux par mot de passe sert uniquement au laboratoire. Pour Angular, le flux prévu est le code d’autorisation avec PKCE. La vérification cryptographique par les futures API reste à développer.
+
+# 11   Même test sur deux pods
+
+## Contrôler les ressources et lancer l’expérience
+
+~~~powershell
+kubectl --context minikube -n pme-essai get deploy,svc,pods
+docker stats minikube --no-stream --format '{{.MemUsage}} {{.CPUPerc}}'
+node --check scripts/essai-keycloak.cjs
+node scripts/essai-keycloak.cjs --minikube
+$LASTEXITCODE
+~~~
+
+> Action avec interruption. Ce mode remplace temporairement le déploiement identite de pme-essai. Réserver au laboratoire éphémère. Vérifier la réplique unique, la sonde 8080 et la disponibilité du port 18443. Ne pas modifier le déploiement pendant le test.
+
+## Ce que fait le script dans Kubernetes
+
+HTTP initial → Pod A en HTTPS → Pod B en HTTPS → HTTP restauré
+
+1. Lire la configuration initiale. Passer en stratégie Recreate pour éviter deux JVM simultanées. Limiter le conteneur à deux CPU et 1 536 Mio. Créer un volume mémoire de 128 Mio.
+
+2. Transmettre le certificat et la configuration par entrée standard. Attendre la sonde HTTPS. Ouvrir un tunnel local kubectl port-forward de 127.0.0.1:18443 vers le port 8443 du pod.
+
+3. Contrôler la découverte, les rôles et le refus. Fermer le tunnel. Modifier le libellé de phase du modèle pour provoquer le remplacement. Comparer les UID des deux pods puis rejouer les assertions.
+
+4. Restaurer le modèle HTTP puis sa stratégie initiale. Vérifier le retour à un déploiement disponible. Une interruption brutale peut empêcher le bloc de restauration de se terminer.
+
+## Ce qui a été réellement testé
+
+Le même certificat et les mêmes données fictives ont été réinjectés dans les deux pods. Un nouveau processus peut reproduire les réponses attendues. La persistance des comptes, la continuité des sessions et la haute disponibilité restent à démontrer.
+
+# 12   Comparer et restaurer
+
+## Résultats avant et après remplacement
+
+| Vérification | Premier pod | Second pod |
+|---|---|---|
+| Nom du pod | identite-7c9bdff4b8-mbxtr | identite-76ccdc986f-fgk6q |
+| Certificat accepté et émetteur conforme | 200 | 200 |
+| Alice, rôle membre | 200 | 200 |
+| Sam, rôle moderateur | 200 | 200 |
+| Identifiants erronés | 400, aucun jeton | 400, aucun jeton |
+| Mémoire globale du nœud | 7,478 Gio sur 8 | 7,366 Gio sur 8 |
+
+Les UID contrôlés par le script étaient distincts. La sortie finale était 0. Le nœud utilisait 7,569 Gio avant le test et 7,386 Gio après restauration. Les relevés décrivent tout le nœud et ne mesurent pas la consommation de Keycloak seul.
+
+## Contrôle après le test · lecture seule
+
+~~~powershell
+kubectl --context minikube -n pme-essai get deploy,svc,pods
+kubectl --context minikube -n pme-essai get deploy identite `
+  -o 'jsonpath={.spec.strategy.type} {.spec.template.spec.containers[0].readinessProbe.httpGet.port}'
+$base='/api/v1/namespaces/pme-essai/services/http:identite:8080/proxy'
+(kubectl --context minikube get --raw="$base/realms/master/.well-known/openid-configuration" | ConvertFrom-Json).issuer
+~~~
+
+Le contrôle final a retrouvé RollingUpdate, une sonde sur 8080, le service ClusterIP et la découverte du domaine master. Le pod identite-5ffd578556-q8mgz était prêt, sans redémarrage. La lecture de contrôle réalisée pour le rapport a confirmé un pod disponible sur le service 8080.
+
+> Le HTTPS validé durant l’essai était temporaire. Le déploiement restauré est en HTTP interne. Avant d’ajouter PostgreSQL ou une API, refaire la mesure de mémoire et vérifier la capacité disponible.
+
+# 13   Tenir le journal à jour
+
+## Pour chaque prochaine séance
+
+| À consigner | Exemple de preuve |
+|---|---|
+| Date, branche et point de départ | git status --short --branch et git log -1 --oneline |
+| Besoin et hypothèse | US03, un titre vide doit être refusé |
+| Dossier et commande | Indiquer la racine ou le répertoire du service |
+| Résultat attendu | Code HTTP, règle métier ou état de la base |
+| Résultat réellement observé | Sortie filtrée, statut du test et code de retour |
+| Écart et décision | Cause, correction, commande rejouée et seconde mesure |
+| Traçabilité Git | Fichiers sélectionnés, message, commit, push et branche distante |
+| Limite et suite | Ce que le test ne couvre pas et prochaine action |
+
+## Produire une nouvelle édition
+
+Modifier docs/suivi/Journal.md, puis actualiser la date du bandeau dans scripts/rapport.cjs et les numéros du sommaire si les pages changent. Chaque titre de premier niveau ouvre une fiche A4. Le script utilise Edge en mode sans fenêtre. Les fichiers intermédiaires sont placés dans .local, ignoré par Git.
+
+~~~powershell
+git status --short --branch
+node --check scripts/rapport.cjs
+node scripts/rapport.cjs
+git diff --check
+~~~
+
+Le générateur compare le nombre de fiches au nombre de pages PDF et signale les débordements. Relire le rendu avant publication. Le fichier public est docs/suivi/Journal.pdf. Les preuves techniques détaillées restent dans docs/01 à docs/06, les scripts et l’historique Git.
+
+## Prochaine étape · à réaliser
+
+US03 : écrire un test JUnit pour le titre vide, implémenter la règle dans le domaine Annonces, puis vérifier sa traduction en 400 par l’API. Le Wrapper Maven, PostgreSQL, Flyway et GitHub Actions seront introduits avec les validations correspondantes.
+
+> Cette édition synthétise les opérations vérifiables. Certains blocs ont été regroupés ou reformattés pour être réutilisables. Aucun secret, jeton ou chemin personnel ne doit figurer dans les preuves.
