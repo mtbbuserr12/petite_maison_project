@@ -2,7 +2,13 @@
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles
 
-**Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Le projet en est à la préparation du poste.
+**Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Les premiers essais portent sur l’identité et le déploiement local.
+
+## Architecture cible
+
+Angular présente les annonces. Nginx distribue les requêtes vers deux microservices Spring Boot. Keycloak assure la connexion. Annonces décide de la visibilité et Modération traite les signalements. Chaque service dispose de sa base sur une même instance PostgreSQL.
+
+**[Voir les schémas de l’architecture, du masquage et du déploiement](docs/05-ARCHITECTURE.md)**
 
 | Je veux… | Document |
 |---|---|
@@ -11,6 +17,7 @@ Projet individuel CESI · Superviser et assurer le développement des applicatio
 | Retrouver la prochaine tâche et les résultats | [Suivi](docs/02-SUIVI.md) |
 | Vérifier les outils Windows | [Installation](docs/03-INSTALLATION.md) |
 | Rejouer les essais d’identité et comprendre leurs limites | [Keycloak et HTTPS](docs/04-ESSAIS-KEYCLOAK.md) |
+| Vérifier le remplacement du pod et le tunnel HTTPS | [Schéma et protocole Minikube](docs/06-HTTPS-MINIKUBE.md) |
 | Comprendre les règles données à Codex | [Instructions du dépôt](AGENTS.md) |
 
 ## Première utilisation dans VS Code

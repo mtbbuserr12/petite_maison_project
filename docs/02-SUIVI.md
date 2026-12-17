@@ -5,7 +5,7 @@ Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub r�
 | Étape | Travail et outils | Preuve de validation | État |
 |---|---|---|---|
 | 1 | Poste Windows, VS Code, Codex, Git, Java 21, Node, Docker | Inventaire ci-dessous, dépôt accessible, réponse locale de Codex | En cours |
-| 2 | Essais isolés de Keycloak et de Minikube avec HTTPS | Accès publics et refus, certificat de l’API Kubernetes et remplacement vérifiés. HTTPS direct validé dans Docker, à reproduire dans Minikube | En cours |
+| 2 | Essais isolés de Keycloak et de Minikube avec HTTPS | Accès publics et refus, certificat de l’API Kubernetes et remplacement vérifiés. [HTTPS vérifié sur deux pods successifs](06-HTTPS-MINIKUBE.md) | Validée |
 | 3 | API Annonces, PostgreSQL, Flyway et premiers tests sur GitHub Actions | Publication 201, relecture 200 après redémarrage, tests unitaires et intégration | À faire |
 | 4 | Angular, Nginx et contrôle de propriété | Parcours au clavier, modification interdite à un autre membre | À faire |
 | 5 | API Modération et écran de décision | Classement, masquage, refus 403, détail 404 et reprise après panne | À faire |
@@ -77,3 +77,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 17/12/2026 | 2 | Exécution HTTPS dans Docker | Premier essai en échec sur 401. Après correction, découverte et deux comptes 200, mauvais mot de passe 400 invalid_grant sans jeton, sortie 0 | [Résultats et justification](04-ESSAIS-KEYCLOAK.md) | Reproduire HTTPS dans Minikube après contrôle de la mémoire |
 | 17/12/2026 | Git | Premiers commits locaux | Cadrage 1c7e24e et diagnostic 33a871e | git log --oneline | Vérifier la concordance de main avec GitHub |
 | 17/12/2026 | Git | Publication sur le dépôt existant après authentification dans le navigateur | Les quatre commits de 1c7e24e à 25b32c0 sont publiés. HEAD local et référence GitHub identiques au contrôle, dossier propre | [Historique de main](https://github.com/mtbbuserr12/petite_maison_project/commits/main/) | Continuer les essais HTTPS dans Minikube |
+| 17/12/2026 | 2 | Test HTTPS sur deux pods successifs | Deux rôles conformes, refus 400 sans jeton, restauration HTTP contrôlée, sortie 0 | [Résultats](06-HTTPS-MINIKUBE.md) et [architecture](05-ARCHITECTURE.md) | Étape 3 sur demande, commencer par le titre obligatoire de US03 avec un test JUnit |

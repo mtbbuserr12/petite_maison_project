@@ -1,0 +1,79 @@
+# Architecture du prototype
+
+Les deux vues du [fichier Draw.io](PME-Microservices.drawio) font référence. Les schémas ci-dessous expliquent la cible. Le [journal de séance](02-SUIVI.md) indique ce qui a réellement été exécuté.
+
+## 1. Où va une requête ?
+
+```mermaid
+flowchart TB
+  U["Navigateur · Angular"] -->|HTTPS| N["Nginx · site et routage"]
+  U -->|Connexion OpenID Connect| K["Keycloak"]
+  N -->|/api/listings| A["Annonces · community-service"]
+  N -->|/api/reports| M["Modération · moderation-service"]
+  M -->|REST interne protégé · masquer| A
+  subgraph PG["PostgreSQL · une instance"]
+    DA[("Annonces")]
+    DM[("Modération")]
+    DK[("Identité")]
+  end
+  A --> DA
+  M --> DM
+  K --> DK
+```
+
+Le navigateur reçoit le site depuis Nginx. Après connexion, il présente un jeton aux API protégées. Chaque API Spring Boot valide le jeton et contrôle les droits avec Spring Security. Un bouton caché dans Angular ne protège pas une route.
+
+| Responsable | Décision dont il est propriétaire | Preuve à produire |
+|---|---|---|
+| Keycloak | Authentifier et attribuer les rôles | US02, puis vérifier le refus sans jeton dans l’API |
+| Annonces | Propriété, titre, publication, retrait et visibilité | US01, US03, US04 et US08 |
+| Modération | Recevabilité du signalement, doublon actif, décision | US05 à US07 |
+
+Chaque service écrit dans sa propre base. Le contrôleur traduit HTTP, la couche application coordonne les appels et le domaine applique les règles. Nginx distribue les requêtes sans passerelle Java supplémentaire.
+
+## 2. Comment disparaît une annonce signalée ?
+
+```mermaid
+sequenceDiagram
+  actor R as Modérateur
+  participant M as Modération
+  participant A as Annonces
+  actor V as Visiteur
+  R->>M: Demander le masquage
+  alt Rôle insuffisant
+    M-->>R: 403
+  else Décision autorisée
+    M->>A: Demander le masquage par API interne
+    alt Confirmation reçue
+      A-->>M: Masquage confirmé
+      M-->>R: Décision confirmée
+      V->>A: Consulter le détail
+      A-->>V: 404
+    else Réponse perdue
+      M-->>R: Confirmation en attente
+    end
+  end
+```
+
+Pour lire le parcours métier, le schéma omet Nginx et Angular. Si la réponse se perd, la relance doit retrouver la même décision. Le test devra simuler une coupure après le masquage et vérifier qu’une seconde demande ne crée aucun doublon. Le classement simple laisse la visibilité intacte.
+
+## 3. Comment une version arrivera-t-elle sur le poste ?
+
+```mermaid
+flowchart LR
+  B["Branche de travail"] --> G["GitHub Actions"]
+  G --> U["JUnit · règles métier"]
+  G --> I["Testcontainers · API et PostgreSQL"]
+  U --> Q["JaCoCo et SonarQube"]
+  I --> Q
+  Q -->|Contrôles réussis sur main| D["Docker puis Trivy"]
+  D -->|Scan accepté| H["Images GHCR"]
+  H -->|Choix manuel| K["Minikube · HTTPS"]
+  K --> P["k6 et Prometheus"]
+```
+
+La première fonctionnalité doit associer un besoin à un test automatisé. En cas d’échec, conserver le résultat et relancer après correction. Le déploiement local reste manuel. Les seuils proposés et les mesures attendues figurent dans le [suivi CESI](02-SUIVI.md).
+
+## 4. Limites du travail actuel
+
+Le [test Docker](04-ESSAIS-KEYCLOAK.md) et le [test Minikube](06-HTTPS-MINIKUBE.md) portent sur l’identité. Le routage Nginx, les deux API, les trois bases persistantes et la chaîne de livraison restent à réaliser. Le paiement et les stocks sont hors du [périmètre du prototype](01-CONTEXTE.md).
