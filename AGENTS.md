@@ -1,0 +1,20 @@
+# Projet individuel CESI · La Petite Maison de l’Épouvante
+
+Communique en français, avec des étapes courtes et vérifiables. Lis d’abord `docs/01-CONTEXTE.md` et `docs/02-SUIVI.md`. Respecte la dernière étape demandée. Utilise PowerShell dans VS Code sur Windows. Précise le dossier et l’objectif de chaque commande importante.
+
+## Façon de travailler
+
+- Fais toi-même les contrôles et les modifications locales demandées. Explique les résultats simplement. Avant chaque changement, examine `git status --short --branch` et préserve le travail existant.
+- Un seul dépôt et deux microservices Spring Boot. Angular, Nginx, Keycloak, PostgreSQL avec bases séparées. Pas de passerelle Java supplémentaire. Les deux vues dans `docs/PME-Microservices.drawio` font référence.
+- Favorise DRY et SOLID. Chaque règle métier a un seul propriétaire. Le contrôleur traduit HTTP, l’application coordonne et le domaine protège les règles. Ajoute une abstraction seulement si elle isole une réelle dépendance.
+- Travaille sur une fonctionnalité à la fois avec ses tests et sa documentation. Renseigne le suivi, les écarts et la prochaine action avec des observations réelles. En cas d’échec, garde la tâche ouverte et note le test à rejouer.
+- Données fictives uniquement. Ne lis ni n’affiche les secrets. Ne copie pas de jeton ou de chemin personnel dans les rapports. Aucun push, changement de visibilité, publication ou suppression sans demande explicite. Laisse la personne effectuer toute connexion interactive.
+
+## Étape 1 sur le PC
+
+1. Vérifie le dossier et les scripts avant de les lancer. Depuis la racine, exécute `node .\scripts\diagnostic.cjs`. Ce contrôle ne dépend d’aucun paquet npm. Une sortie 1 indique un contrôle à reprendre. Vérifie les outils manquants et distingue un PATH obsolète d’une installation absente.
+2. Si le diagnostic confirme l’origine Git attendue, teste la lecture avec `git ls-remote origin HEAD`. Vérifie `$LASTEXITCODE` immédiatement. Un code 0 sans ligne peut correspondre à un dépôt vide. Ne publie rien. En cas de limitation réseau ou d’accès du bac à sable, signale le contrôle bloqué sans conclure que GitHub ou Docker est en panne.
+3. Vérifie la version de Windows. Si Docker est inaccessible, distingue moteur arrêté, WSL absent et système incompatible. Ne change ni la politique d’exécution, ni le pare-feu, ni Windows ou le BIOS. Ne redémarre pas le PC. Si une validation Windows est requise, indique le geste précis.
+4. Si cette conversation se tient dans l’extension locale et que tu as pu agir dans le dossier, documente cette preuve. La seule présence de l’extension ne prouve pas une connexion. Renseigne `docs/02-SUIVI.md` puis vérifie la modification. N’annonce aucun test non exécuté. Arrête-toi avant la réalisation du bac à sable.
+
+Les étapes suivantes seront déclenchées par la demande de l’utilisatrice. Ne génère pas d’application complète par anticipation.
