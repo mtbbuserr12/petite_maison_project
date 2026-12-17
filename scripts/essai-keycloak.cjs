@@ -1,6 +1,6 @@
 'use strict';
 // Essai local autonome. Les données sensibles ne passent ni en arguments ni dans le dépôt.
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawn } = require('node:child_process');
 const { randomBytes } = require('node:crypto');
 const https = require('node:https');
 const assert = require('node:assert/strict');
@@ -71,7 +71,7 @@ async function verify(ca, password) {
   console.log('Mot de passe incorrect refusé, invalid_grant sans jeton');
 }
 
-async function run() {
+function prepare() {
   const password = random();
   const realm = {
     realm:'pme', enabled:true,
@@ -89,15 +89,21 @@ async function run() {
     '-keyout','-','-out','-'], {encoding:'utf8',stdio:['ignore','pipe','pipe']});
   const cert = pair.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/)[0];
   const key = pair.match(/-----BEGIN PRIVATE KEY-----[\s\S]+?-----END PRIVATE KEY-----/)[0];
+  const files = {'tls.crt':cert,'tls.key':key,'import/pme-realm.json':JSON.stringify(realm)};
+  const write = Object.entries(files).map(([name,value]) =>
+    "printf '%s\\n' '"+value+"' > "+name).join('\n');
+  const input = 'cd /opt/keycloak/data\numask 077\nmkdir -p import\n'+write+'\n: > ready\n';
+  return {cert,password,input};
+}
+
+const start = 'until test -f /opt/keycloak/data/ready; do sleep 1; done; exec /opt/keycloak/bin/kc.sh start-dev --import-realm --http-enabled=false --https-certificate-file=/opt/keycloak/data/tls.crt --https-certificate-key-file=/opt/keycloak/data/tls.key';
+
+async function local({cert,password,input}) {
   const id = docker(['run','-d','--memory=1536m','--cpus=2','-p','127.0.0.1:18443:8443',
     '--tmpfs','/opt/keycloak/data:uid=1000,mode=0700','--entrypoint','/bin/bash',image,
-    '-c','until test -f /opt/keycloak/data/ready; do sleep 1; done; exec /opt/keycloak/bin/kc.sh start-dev --import-realm --http-enabled=false --https-certificate-file=/opt/keycloak/data/tls.crt --https-certificate-key-file=/opt/keycloak/data/tls.key']);
+    '-c',start]);
   try {
-    const files = {'tls.crt':cert,'tls.key':key,'import/pme-realm.json':JSON.stringify(realm)};
-    const write = Object.entries(files).map(([name,value]) =>
-      "printf '%s\\n' '"+value+"' > "+name).join('\n');
-    docker(['exec','-i',id,'/bin/bash','-se'],
-      'cd /opt/keycloak/data\numask 077\nmkdir -p import\n'+write+'\n: > ready\n');
+    docker(['exec','-i',id,'/bin/bash','-se'],input);
     await verify(cert, password);
   } finally {
     docker(['stop',id]);
@@ -105,7 +111,79 @@ async function run() {
   }
 }
 
-run().catch(error => {
+const context = ['--context=minikube','-n','pme-essai'];
+function kubectl(args, input) {
+  return execFileSync('kubectl', [...context,...args], {
+    input, encoding:'utf8', stdio:['pipe','pipe','pipe'], timeout:660000
+  }).trim();
+}
+
+async function cluster({cert,password,input}) {
+  const target = 'deployment/identite';
+  const original = JSON.parse(kubectl(['get',target,'-o','json']));
+  const spec = original.spec;
+  assert.equal(spec.replicas,1);
+  assert.equal(spec.template.spec.containers.length,1);
+  assert.equal(spec.template.spec.containers[0].image,image);
+  assert.equal(spec.template.spec.containers[0].readinessProbe.httpGet.port,8080);
+  const trial = structuredClone(spec);
+  trial.strategy = {type:'Recreate'};
+  const pod = trial.template.spec;
+  pod.automountServiceAccountToken = false;
+  pod.volumes = [{name:'volatile',emptyDir:{medium:'Memory',sizeLimit:'128Mi'}}];
+  pod.securityContext = {fsGroup:1000};
+  Object.assign(pod.containers[0], {
+    command:['/bin/bash','-c',start], ports:[{containerPort:8443}],
+    volumeMounts:[{name:'volatile',mountPath:'/opt/keycloak/data'}],
+    resources:{limits:{memory:'1536Mi',cpu:'2'}},
+    readinessProbe:{httpGet:{scheme:'HTTPS',port:8443,path:'/realms/pme/.well-known/openid-configuration'},periodSeconds:5,timeoutSeconds:4}
+  });
+  function deploy(desired) {
+    const meta = JSON.parse(kubectl(['get',target,'-o','json'])).metadata;
+    assert.equal(meta.uid, original.metadata.uid);
+    kubectl(['replace','-f','-'], JSON.stringify({apiVersion:'apps/v1',kind:'Deployment',
+      metadata:{name:'identite',resourceVersion:meta.resourceVersion,labels:meta.labels},spec:desired}));
+  }
+  const status = () => console.log(kubectl(['rollout','status',target,'--timeout=600s']));
+  let previous;
+  try {
+    for (const phase of ['avant','apres']) {
+      trial.template.metadata ??= {};
+      trial.template.metadata.labels.phase = phase;
+      deploy(trial);
+      let item;
+      for (let i=0;i<90;i++) {
+        item = JSON.parse(kubectl(['get','pods','-l','app=identite,phase='+phase,'-o','json'])).items
+          .find(p => !p.metadata.deletionTimestamp && p.status.phase === 'Running');
+        if (item) break;
+        await pause(2000);
+      }
+      assert.ok(item);
+      assert.notEqual(item.metadata.uid,previous);
+      previous = item.metadata.uid;
+      const name = item.metadata.name;
+      console.log(phase,name);
+      kubectl(['exec','-i',name,'--','/bin/bash','-se'],input);
+      status();
+      const tunnel = spawn('kubectl',[...context,'port-forward','--address=127.0.0.1',name,'18443:8443'],{stdio:'ignore'});
+      try {
+        await verify(cert,password);
+        assert.equal(tunnel.exitCode,null);
+        console.log('Mémoire du nœud',docker(['stats','minikube','--no-stream','--format','{{.MemUsage}}']));
+      } finally { tunnel.kill(); }
+    }
+  } finally {
+    console.log('Restauration du déploiement HTTP');
+    // Garder Recreate pendant le retour pour éviter deux JVM simultanées.
+    deploy({...spec,strategy:trial.strategy});
+    status();
+    deploy(spec);
+    status();
+  }
+}
+
+const run = process.argv.includes('--minikube') ? cluster : local;
+run(prepare()).catch(error => {
   console.error('Échec', error.code || error.name, error.stack?.match(/essai-keycloak\.cjs:\d+:\d+/)?.[0] || '');
   process.exitCode = 1;
 });
