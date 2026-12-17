@@ -1,0 +1,38 @@
+# La Petite Maison de l’Épouvante
+
+Projet individuel CESI · Superviser et assurer le développement des applications logicielles
+
+**Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Le projet en est à la préparation du poste.
+
+| Je veux… | Document |
+|---|---|
+| Comprendre l’entreprise et le POC | [Contexte et critères d’acceptation](docs/01-CONTEXTE.md) |
+| Voir les deux schémas et les outils | [Guide de quatre pages](docs/PME-Contexte-et-plan.pdf) · [Source Draw.io](docs/PME-Microservices.drawio) |
+| Retrouver la prochaine tâche et les résultats | [Suivi](docs/02-SUIVI.md) |
+| Vérifier les outils Windows | [Installation](docs/03-INSTALLATION.md) |
+| Rejouer les essais d’identité et comprendre leurs limites | [Keycloak et HTTPS](docs/04-ESSAIS-KEYCLOAK.md) |
+| Comprendre les règles données à Codex | [Instructions du dépôt](AGENTS.md) |
+
+## Première utilisation dans VS Code
+
+Ouvrir le dossier du dépôt. Dans la barre latérale, ouvrir Codex, choisir la connexion avec ChatGPT et commencer une nouvelle conversation locale. Si l’icône manque, utiliser **Ctrl + Maj + P** puis **Codex: Open Codex Sidebar**.
+
+**Premier message à envoyer à Codex**
+
+> Lis AGENTS.md et les deux fiches Markdown de docs. Fais uniquement l’étape 1 sur mon poste. Exécute le diagnostic, vérifie Git et l’accès en lecture au dépôt. Corrige les problèmes locaux dans le périmètre autorisé. Mets à jour le suivi avec les résultats réels, indique ce qui bloque et arrête-toi avant l’étape 2. Aucun commit ni push.
+
+## Relancer le contrôle soi-même
+
+Dans le terminal PowerShell de VS Code à la racine du dépôt, avec Node.js 18 ou ultérieur disponible, lancer cette commande de lecture seule.
+
+~~~powershell
+node .\scripts\diagnostic.cjs
+~~~
+
+Chaque ligne indique un résultat et la version détectée si disponible. Un code de sortie 1 indique au moins un contrôle à reprendre. Si Node est introuvable, rouvrir VS Code après installation. Si seul le moteur Docker échoue, ouvrir Docker Desktop, attendre qu’il soit prêt et relancer. L’extension installée et la connexion ChatGPT sont deux vérifications distinctes.
+
+## Organisation prévue
+
+Un seul dépôt. Le site Angular sera dans `frontend/`. Les services Spring Boot seront dans `backend/community-service/` et `backend/moderation-service/`. Nginx distribuera les requêtes. Le code métier arrive après les essais techniques.
+
+Les documents de référence sont les consignes individuelles CESI et le contexte d’entreprise du 6 mars 2025. Les documents originaux et les données de compte restent hors du dépôt.
