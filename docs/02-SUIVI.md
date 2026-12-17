@@ -18,7 +18,7 @@ Contrôles du 17/12/2026. La session Codex a lu le dépôt, exécuté le diagnos
 | Contrôle | Attendu | Observé et date | État |
 |---|---|---|---|
 | Windows | Ressources du poste | 11 Famille 26H2 x64, 15 Gio, 12 processeurs logiques | Validé |
-| Git et dépôt | Origine et lecture | 2.56.1, main, premiers commits locaux, origine conforme, lecture 0 sans HEAD | Identité locale noreply configurée |
+| Git et dépôt | Origine et lecture | 2.56.1, main publiée et synchronisée, origine conforme, lecture 0 sans HEAD | Écriture GitHub vérifiée |
 | VS Code et Codex | Action locale | 1.151.0 et openai.chatgpt 26.1212.42035, fichiers modifiés | Action validée |
 | Java et javac | JDK 21 | 21.0.13.1 pour les deux | Validé |
 | Maven | Construction des API | Commande et Wrapper non détectés | Prévoir le Wrapper à l’étape 3 |
@@ -76,3 +76,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 17/12/2026 | Git | Identité noreply configurée dans ce dépôt uniquement | Lecture distante réussie sans référence. Premier commit refusé avant exécution, aucun push | git status et git ls-remote origin | Créer les commits après autorisation, publier main et comparer les références |
 | 17/12/2026 | 2 | Exécution HTTPS dans Docker | Premier essai en échec sur 401. Après correction, découverte et deux comptes 200, mauvais mot de passe 400 invalid_grant sans jeton, sortie 0 | [Résultats et justification](04-ESSAIS-KEYCLOAK.md) | Reproduire HTTPS dans Minikube après contrôle de la mémoire |
 | 17/12/2026 | Git | Premiers commits locaux | Cadrage 1c7e24e et diagnostic 33a871e | git log --oneline | Vérifier la concordance de main avec GitHub |
+| 17/12/2026 | Git | Publication sur le dépôt existant après authentification dans le navigateur | Les quatre commits de 1c7e24e à 25b32c0 sont publiés. HEAD local et référence GitHub identiques au contrôle, dossier propre | [Historique de main](https://github.com/mtbbuserr12/petite_maison_project/commits/main/) | Continuer les essais HTTPS dans Minikube |
