@@ -6,9 +6,13 @@ const {pathToFileURL} = require('node:url');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname,'..');
 const out = path.join(root,'docs','suivi');
-const work = path.join(root,'.local','rapport');
+const guide = process.argv.includes('--guide');
+const name = guide ? 'Guide' : 'Journal';
+const label = guide ? 'Guide des microservices et outils' : 'Journal technique';
+const date = guide ? '18 DÉC. 2026' : '17 DÉC. 2026';
+const work = path.join(root,'.local',guide ? 'guide' : 'rapport');
 fs.mkdirSync(work,{recursive:true});
-const source = fs.readFileSync(path.join(out,'Journal.md'),'utf8').replaceAll('\r','');
+const source = fs.readFileSync(path.join(out,name+'.md'),'utf8').replaceAll('\r','');
 let inCode = false;
 const pages = [];
 for (const line of source.trim().split('\n')) {
@@ -46,10 +50,11 @@ aside{margin:13px 0;background:#fff2dc;border-left:4px solid #bd6726;padding:10p
 .flow{display:flex;align-items:center;gap:6px;margin:15px 0}.flow b{flex:1;background:#e2f1ef;text-align:center;padding:13px 5px;color:#0c594e;font-size:10pt;border-radius:6px}.flow i{color:#aa551a;font:18pt Arial}
 a{color:inherit}section:first-child h1{font-size:34pt;margin-top:35px;max-width:95%}section:first-child p:first-of-type{font-size:14pt}
 `;
-const html = '<!doctype html><meta charset="utf-8"><title>CESI · Journal technique</title><style>'+css+'</style>'+
+const html = '<!doctype html><meta charset="utf-8"><title>CESI · '+label+'</title><style>'+css+'</style>'+
   pages.map((p,i)=>{
-    const [title,...parts]=p.trim().split(/\n\n+/);
-    return '<section><header><span>CESI   /   PROJET INDIVIDUEL</span><span>17 DÉC. 2026   •   '+String(i+1).padStart(2,'0')+'</span></header><main><h1>'+esc(title)+'</h1>'+parts.map(block).join('')+'</main><footer><a href="'+repo+'">La Petite Maison de l’Épouvante</a><span>JOURNAL TECHNIQUE   /   '+(i+1)+' sur '+pages.length+'</span></footer></section>';
+    // Une ligne vide dans une requête HTTP sépare les en-têtes du corps.
+    const [title,...parts]=p.trim().match(/^~~~[^\n]*\n[\s\S]*?^~~~$|^[^\n]+(?:\n[^\n]+)*/gm);
+    return '<section><header><span>CESI   /   PROJET INDIVIDUEL</span><span>'+date+'   •   '+String(i+1).padStart(2,'0')+'</span></header><main><h1>'+esc(title)+'</h1>'+parts.map(block).join('')+'</main><footer><a href="'+repo+'">La Petite Maison de l’Épouvante</a><span>'+label.toUpperCase()+'   /   '+(i+1)+' sur '+pages.length+'</span></footer></section>';
   }).join('')+
   '<script>document.body.dataset.over=[...document.querySelectorAll("main")].map((m,i)=>m.getBoundingClientRect().bottom+10>m.nextSibling.getBoundingClientRect().top||m.scrollWidth>m.clientWidth?i+1:0).filter(Boolean).join(",")</script>';
 const file = path.join(work,'journal.html');
@@ -58,12 +63,12 @@ const edge=path.join(process.env['ProgramFiles(x86)'],'Microsoft','Edge','Applic
 const render=(...args)=>execFileSync(edge,['--headless','--disable-extensions','--disable-background-networking','--no-first-run','--user-data-dir='+path.join(work,'edge-'+process.pid),...args,pathToFileURL(file).href],{encoding:'utf8',timeout:90000,stdio:['ignore','pipe','pipe']});
 const over=render('--dump-dom').match(/data-over="([^"]*)"/)?.[1];
 if(over!=='') throw Error('Vérifier la mise en page des fiches '+over);
-const pdf=path.join(work,'Journal.pdf');
+const pdf=path.join(work,name+'.pdf');
 render('--no-pdf-header-footer','--print-to-pdf='+pdf);
 const bytes=fs.readFileSync(pdf);
 const count=(bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
 if(count!==pages.length || !count) throw Error('Pagination inattendue '+count);
-fs.copyFileSync(pdf,path.join(out,'Journal.pdf'));
+fs.copyFileSync(pdf,path.join(out,name+'.pdf'));
 console.log(count,'pages A4, sans débordement,',bytes.length,'octets');
 if (process.argv.includes('--apercu')) {
   fs.writeFileSync(file,html+'<style>body{display:grid;grid-template-columns:repeat(4,810px);gap:18px;background:#ccc;zoom:.34}section{background:white}</style>');

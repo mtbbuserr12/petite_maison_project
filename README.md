@@ -2,6 +2,10 @@
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles
 
+**[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
+
+Le guide suit un don de figurine pour expliquer les deux API, les données, Docker et les outils du poste. Depuis la racine, `node scripts/rapport.cjs --guide` régénère ce guide indépendamment du journal.
+
 **[Télécharger le journal technique illustré (PDF)](docs/suivi/Journal.pdf)** · [Source modifiable](docs/suivi/Journal.md)
 
 Le journal réunit les commandes PowerShell, les versions, les tests, les incidents et les preuves Git jusqu’au commit `caafd09`. Pour le régénérer depuis la racine sous Windows, exécuter `node scripts/rapport.cjs` avec Edge installé. Le suivi courant reste dans [le journal de séance](docs/02-SUIVI.md).
