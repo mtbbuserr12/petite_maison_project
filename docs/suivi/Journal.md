@@ -1,8 +1,8 @@
 # La Petite Maison de l’Épouvante
 
-Journal technique illustré • Bilan et plan en six étapes à partir de la page 15
+Journal technique • De la conception à la validation de la V1
 
-Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Les pages 1 à 14 retracent l’édition du 17 décembre 2026 arrêtée au commit caafd09.
+Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Bilan en page 2. Les fiches historiques retracent les essais du 17 décembre 2026 jusqu’au commit caafd09.
 
 Poste vérifié → Dépôt synchronisé → Identité testée → API à construire
 
@@ -18,15 +18,7 @@ Poste vérifié → Dépôt synchronisé → Identité testée → API à constr
 
 ## Parcours de lecture
 
-| Pages | Question |
-|---|---|
-| 2 | Quelle architecture veut-on construire ? |
-| 3 à 5 | Quels outils sont installés et comment les contrôler ? |
-| 6 à 8 | Comment suivre les branches, les commits et les envois ? |
-| 9 à 12 | Comment les essais ont-ils été exécutés et corrigés ? |
-| 13 à 14 | Quelles preuves conserver et comment actualiser le rapport ? |
-| 15 à 17 | Quel est le bilan actuel et quelle structure préparer ? |
-| 18 à 28 | Comment exécuter et valider les six étapes ? |
+Le sommaire des six parties est calculé à partir du suivi lors de la génération du PDF.
 
 > Les commandes partent de la racine petite_maison_project dans PowerShell. Les blocs de lecture peuvent être rejoués. Les actions qui modifient Git, Docker ou Kubernetes sont signalées. Les exemples futurs ne constituent pas des résultats de test.
 
@@ -456,7 +448,7 @@ Le contrôle final a retrouvé RollingUpdate, une sonde sur 8080, le service Clu
 
 ## Produire une nouvelle édition
 
-Modifier docs/suivi/Journal.md, puis actualiser la date du bandeau dans scripts/rapport.cjs et les numéros du sommaire si les pages changent. Chaque titre de premier niveau ouvre une fiche A4. Le script utilise Edge en mode sans fenêtre. Les fichiers intermédiaires sont placés dans .local, ignoré par Git.
+Conserver les fiches de docs/suivi/Journal.md. Ajouter une fiche datée dans docs/08-VALIDATION-CESI.md, mettre à jour le suivi et la date du bandeau. Chaque titre de premier niveau ouvre une fiche A4. Le script utilise Edge en mode sans fenêtre et calcule les pages du sommaire. Les intermédiaires restent dans .local, ignoré par Git.
 
 ~~~powershell
 git status --short --branch

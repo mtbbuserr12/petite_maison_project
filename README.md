@@ -8,7 +8,9 @@ Le guide suit un don de figurine pour expliquer les deux API, les données, Dock
 
 **[Télécharger le journal technique illustré (PDF)](docs/suivi/Journal.pdf)** · [Source modifiable](docs/suivi/Journal.md)
 
-Le PDF conserve les 14 fiches historiques puis intègre le [tableau de suivi](docs/02-SUIVI.md) et le [plan des six étapes](docs/07-PLAN.md). Après chaque validation, actualiser la ligne et le journal de séance, ajouter les preuves datées au plan, puis lancer `node scripts/rapport.cjs --apercu` à la racine sous Windows avec Edge installé.
+Le PDF regroupe par partie les fiches historiques, le [tableau de suivi](docs/02-SUIVI.md), le [plan détaillé et l’arborescence](docs/07-PLAN.md) et les [exigences CESI et tests de validation](docs/08-VALIDATION-CESI.md). Les consignes et le contexte ont été consultés. La grille de notation séparée reste à vérifier.
+
+Après chaque jalon, actualiser le tableau et le journal de séance. Ajouter la preuve datée dans `docs/08-VALIDATION-CESI.md` sous un titre `# Partie N • Date et résultat` avec N entre 1 et 6. À la racine sous Windows, lancer `node scripts/rapport.cjs --apercu` avec Edge installé. Le sommaire est généré automatiquement. Vérifier la fiche avant de valider la partie suivante.
 
 **Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Les premiers essais portent sur l’identité et le déploiement local.
 

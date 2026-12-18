@@ -1,6 +1,6 @@
 # Bilan et feuille de route • 18 décembre 2026
 
-Le tableau courant figure dans docs/02-SUIVI.md. Les quatorze premières fiches du journal PDF conservent les essais historiques. Cette nouvelle partie explique le passage du laboratoire au produit. Les versions et seuils encore à choisir seront enregistrés au moment de leur validation.
+Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et les tâches à venir. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
 
 ## État des six étapes
 
@@ -8,13 +8,13 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-Au point de départ 0e85026, neuf commits et cinq mises à jour de origin/main par push. Le journal a été ajouté en a1c9d30, puis le guide des outils en 0e85026. Le dépôt contient les documents et trois scripts Node.js. Aucun service Spring, site Angular, manifeste applicatif ou workflow CI à ce stade.
+Avant cette revue, dix commits jusqu’à 5e0b2fe. Le journal a été ajouté en a1c9d30, puis le guide en 0e85026. Le dépôt contient les documents et trois scripts Node.js. Aucun service Spring, site Angular, manifeste applicatif ou workflow CI à ce stade.
 
 Poste validé → Laboratoire validé → Première règle métier → Parcours utilisateur
 
 ## Prochaine action vérifiable
 
-Préparer uniquement Annonces et son Wrapper. Écrire un test sur un titre vide, constater son échec pour la bonne raison puis ajouter la règle. PostgreSQL viendra après ce premier résultat. La conception est en cours, aucun test Java ne peut encore être déclaré réussi.
+Rapprocher la grille de la matrice dès réception. Premier jalon technique proposé : uniquement Annonces, son Wrapper et le test du titre vide. PostgreSQL viendra après ce résultat. Aucun test Java exécuté.
 
 > Convention de lecture : les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Les étapes 3 à 6 sont des procédures futures. Créer les fichiers indiqués avant de lancer les commandes qui les utilisent. Si une vérification échoue, arrêter la séquence et noter le test à rejouer.
 
@@ -27,10 +27,12 @@ petite_maison_project/
   AGENTS.md   README.md   .gitignore   .vscode/extensions.json
   docs/
     01-CONTEXTE.md ... 06-HTTPS-MINIKUBE.md
-    07-PLAN.md   PME-Microservices.drawio   PME-Contexte-et-plan.pdf
+    07-PLAN.md   08-VALIDATION-CESI.md
+    PME-Microservices.drawio   PME-Contexte-et-plan.pdf
     suivi/Journal.md   suivi/Journal.pdf   suivi/Guide.md   suivi/Guide.pdf
     contrats/annonces.yaml   contrats/moderation.yaml
     preuves/<etape>/<commit>/bilan.md
+    preuves/06/<commit>/audit.md   preuves/06/<commit>/remediations.md
     soutenance/scenario.md   soutenance/competences.md
   scripts/diagnostic.cjs   essai-keycloak.cjs   rapport.cjs
   backend/
@@ -151,7 +153,7 @@ if ($LASTEXITCODE) { throw "Contrôler la restauration HTTP" }
 kubectl --context minikube -n pme-essai get deploy,svc,pods
 ~~~
 
-Contrôler d’abord la mémoire, le pod HTTP et la disponibilité du port 18443. Le premier essai crée puis arrête un conteneur. Le second interrompt temporairement le déploiement identite. Réserver cette commande à pme-essai, sans modification concurrente. Le montage initial est détaillé aux pages 9 à 13.
+Contrôler d’abord la mémoire, le pod HTTP et la disponibilité du port 18443. Le premier essai crée puis arrête un conteneur. Le second interrompt temporairement le déploiement identite. Réserver cette commande à pme-essai, sans modification concurrente. Voir les fiches historiques de la partie 2.
 
 ## Ce qui a permis de valider
 
@@ -444,4 +446,4 @@ Adapter la sélection au changement. Séparer code testé et documentation si ut
 
 Terminé signifie que les critères sont atteints et la preuve disponible. En cours désigne le travail engagé ou un contrôle à reprendre. À faire désigne une activité non commencée. Une seule étape de réalisation active à la fois. Les étapes ne sont pas de taille identique.
 
-> Le PDF conserve les fiches historiques de Journal.md puis intègre cette feuille de route et le tableau du suivi. À chaque jalon, ajouter la nouvelle preuve datée sans effacer les essais précédents. Actualiser le sommaire si la pagination change.
+> Le PDF regroupe les fiches historiques, le plan et les validations par partie. Ajouter les preuves datées sous un titre de premier niveau « Partie N • Date et preuve » dans docs/08-VALIDATION-CESI.md. Conserver les essais précédents. Le sommaire est recalculé à chaque export.

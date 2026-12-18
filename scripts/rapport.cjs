@@ -14,6 +14,7 @@ const work = path.join(root,'.local',guide ? 'guide' : 'rapport');
 fs.mkdirSync(work,{recursive:true});
 const read = file => fs.readFileSync(path.join(root,'docs',file),'utf8').replaceAll('\r','').trim();
 let source = read('suivi/'+name+'.md');
+let parts = [];
 if (!guide) {
   const table = read('02-SUIVI.md').split(/\n\n+/).find(s=>s.startsWith('| Étape |'));
   const rows = table?.split('\n').slice(2) ?? [];
@@ -23,7 +24,12 @@ if (!guide) {
   const plan = read('07-PLAN.md');
   const marker = /^Consulter le \[tableau des six étapes\].*$/m;
   if (!marker.test(plan)) throw Error('Emplacement du tableau introuvable');
-  source += '\n\n'+plan.replace(marker,()=>table);
+  parts = rows.map(r=>r.split('|')[2].trim());
+  const validation = read('08-VALIDATION-CESI.md');
+  for (let i=1;i<=6;i++) {
+    if (!validation.includes('# Partie '+i+' •')) throw Error('Validation manquante pour la partie '+i);
+  }
+  source += '\n\n'+plan.replace(marker,()=>table)+'\n\n'+validation;
 }
 let inCode = false;
 const pages = [];
@@ -33,6 +39,29 @@ for (const line of source.trim().split('\n')) {
   else pages[pages.length-1] += '\n'+line;
 }
 if (inCode) throw Error('Bloc de commandes non fermé');
+// Conserver les anciens numéros des fiches, indépendamment de la pagination.
+function chapter(page) {
+  const title = page.split('\n')[0];
+  const current = title.match(/^(?:Étape|Partie) ([1-6]) •/);
+  if (current) return Number(current[1]);
+  if (/^(La Petite Maison|Bilan et feuille)/.test(title)) return 0;
+  if (/^(Arborescence|Structure de chaque|0[1-7] )/.test(title)) return 1;
+  if (/^(0[89]|1[0-2]) /.test(title)) return 2;
+  if (/^(13 |Suivi continu)/.test(title)) return 7;
+  throw Error('Partie à préciser pour '+title);
+}
+if (!guide) {
+  pages.sort((a,b)=>chapter(a)-chapter(b));
+  const index = ['| Partie | Contenu | Pages |','|---|---|---|'];
+  [...parts,'Méthode de suivi et publication'].forEach((label,i)=>{
+    const numbers = pages.map((p,n)=>chapter(p)===i+1 ? n+1 : 0).filter(Boolean);
+    if (!numbers.length) throw Error('Partie vide : '+label);
+    index.push('| '+(i===6?'Annexe':i+1)+' | '+label+' | '+numbers[0]+' à '+numbers.at(-1)+' |');
+  });
+  const marker = /^Le sommaire des six parties .*$/m;
+  if (!marker.test(pages[0])) throw Error('Sommaire introuvable');
+  pages[0] = pages[0].replace(marker,index.join('\n'));
+}
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const repo = 'https://github.com/mtbbuserr12/petite_maison_project';
 const inline = s => esc(s).replace(/\b([0-9a-f]{7})\b/g,'<a href="'+repo+'/commit/$1">$1</a>');
@@ -66,7 +95,9 @@ const html = '<!doctype html><meta charset="utf-8"><title>CESI · '+label+'</tit
   pages.map((p,i)=>{
     // Une ligne vide dans une requête HTTP sépare les en-têtes du corps.
     const [title,...parts]=p.trim().match(/^~~~[^\n]*\n[\s\S]*?^~~~$|^[^\n]+(?:\n[^\n]+)*/gm);
-    return '<section><header><span>CESI   /   PROJET INDIVIDUEL</span><span>'+date+'   •   '+String(i+1).padStart(2,'0')+'</span></header><main><h1>'+esc(title)+'</h1>'+parts.map(block).join('')+'</main><footer><a href="'+repo+'">La Petite Maison de l’Épouvante</a><span>'+label.toUpperCase()+'   /   '+(i+1)+' sur '+pages.length+'</span></footer></section>';
+    const n = guide ? 0 : chapter(p);
+    const heading = n===7 ? 'ANNEXE' : n ? 'PARTIE '+n+' / 6' : 'PROJET INDIVIDUEL';
+    return '<section><header><span>CESI   /   '+heading+'</span><span>'+date+'   •   '+String(i+1).padStart(2,'0')+'</span></header><main><h1>'+esc(title)+'</h1>'+parts.map(block).join('')+'</main><footer><a href="'+repo+'">La Petite Maison de l’Épouvante</a><span>'+label.toUpperCase()+'   /   '+(i+1)+' sur '+pages.length+'</span></footer></section>';
   }).join('')+
   '<script>document.body.dataset.over=[...document.querySelectorAll("main")].map((m,i)=>m.getBoundingClientRect().bottom+10>m.nextSibling.getBoundingClientRect().top||m.scrollWidth>m.clientWidth?i+1:0).filter(Boolean).join(",")</script>';
 const file = path.join(work,'journal.html');

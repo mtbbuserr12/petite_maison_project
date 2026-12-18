@@ -1,0 +1,209 @@
+# Partie 1 • Exigences et preuves CESI
+
+## Périmètre du travail individuel
+
+L’entreprise souhaite une plateforme de commerce, de contenus et d’échanges. Le prototype retient le don et la modération d’une figurine. Les stocks répartis, les échanges CSV, la vente et la liseuse exigent des intégrations distinctes. Les alertes, le chat, les enchères et la diffusion restent hors de cette démonstration. La cible prend en compte l’accessibilité et le souhait d’hébergement européen.
+
+## Correspondance entre mission et réalisation
+
+| Source et phase | Attendu à démontrer | Parties et preuves attendues |
+|---|---|---|
+| Consignes p. 2 à 4 • Processus | Qualité, dette, sécurité du cycle, tests et compétences | 1 • Quatre indicateurs, circuit de livraison, responsabilités et exercice évalué |
+| Contexte p. 1 à 3 et consignes p. 4 • Conception | Reformulation, backlog et architecture sécurisée | 1 • US01 à US08, deux vues Draw.io, responsabilités et flux |
+| Consignes p. 4 et 5 • Expérimentation | Protocole reproductible et décision motivée | 2 • Keycloak et Minikube, mesures, incidents et limites |
+| Consignes p. 3 à 5 • Réalisation | Au moins une fonctionnalité métier et ses tests d’acceptation | 3 à 5 • Publication, preuve HTTP, accès par rôle, décision et persistance |
+| Consignes p. 5 • Livraison | Deux types de tests automatisés au minimum, sécurité et observabilité | 3 à 6 • CI, protection des routes, scan, déploiement et métriques |
+| Consignes p. 5 et 6 • Remédiation | Analyse de la V1, recommandations motivées et preuve de charge en direct | 6 • Audit, corrections, contre-tests et oral technique |
+
+## Portée de la vérification
+
+Sources consultées hors dépôt : contexte La Petite Maison de l’Épouvante V1 du 06/03/2025 et consignes individuelles du bloc « Superviser et assurer le développement des applications logicielles », six pages. Les trois phases sont réparties sur six parties de réalisation. Le choix de deux microservices et les seuils chiffrés appartiennent au projet.
+
+> L’annexe des critères de notation est citée en page 6. Elle reste à confronter à ce tableau. À réception, relever chaque libellé, niveau, pondération éventuelle, preuve et écart. Aucune note ni conformité exhaustive ne peut être déduite des seules consignes.
+
+# Partie 1 • Mesurer la qualité
+
+Le suivi porte sur quatre mesures complémentaires. Les seuils de travail reprennent docs/02-SUIVI.md. Les consignes demandent quatre indicateurs justifiés et la maîtrise de la dette. ISO 25010 est un repère possible. Aucune valeur applicative n’a encore été mesurée.
+
+| Indicateur et cible proposés | Collecte et fréquence | Décision et effet sur la dette |
+|---|---|---|
+| Couverture du nouveau Java au moins 80 % | JaCoCo sur les deux suites, import SonarQube par demande de fusion. Référence main. | Vérifier les lignes et branches non exercées. Ajouter les cas métier manquants avant que les régressions se cumulent. |
+| Maintenabilité A sur nouveau code | Note SonarQube par changement, mêmes règles pour les deux services | Examiner le coût des corrections, réduire les duplications et conserver les contre-tests avant fusion. |
+| Zéro vulnérabilité critique détectée par image | Trivy sur chaque image candidate avec date de base et empreinte, puis réanalyse périodique | Bloquer la publication concernée, mettre à jour le composant, reconstruire et comparer le second rapport. |
+| p95 des lectures au plus 500 ms | k6 sur données fixes après échauffement, 10 utilisateurs virtuels, 2 min. Prometheus pour expliquer les écarts. | Comparer à la version précédente. Étudier requêtes et saturation avant d’accepter une dégradation durable. |
+
+## Règles d’interprétation
+
+Une suite vide ou un rapport manquant donne un résultat indéterminé. Inspecter le nombre de tests, les exclusions et les erreurs HTTP. Un p95 satisfaisant sur les seules réponses réussies peut masquer une indisponibilité. Afficher aussi le nombre de refus, d’erreurs et le débit.
+
+## Revue à chaque livraison
+
+Attacher à chaque mesure la version, les conditions, la cible et la valeur observée. En cas d’écart, consigner le risque, le responsable, la correction et sa date de revue. Garder les mesures avant et après correction. Justifier toute dérogation et sa durée dans le bilan.
+
+> Livrable de conception : politique de mesure. Preuves à obtenir pendant la réalisation : rapports par commit, tendance entre versions, décision documentée. Ne jamais présenter ces seuils comme les résultats de la V1.
+
+# Partie 1 • Cycle DevSecOps
+
+## Contrôles par changement
+
+Besoin et risque → Branche Git → Tests et analyse → Revue avant fusion
+
+| Moment | Contrôle de sécurité prévu | Preuve et réaction |
+|---|---|---|
+| Conception | Identifier acteur, propriétaire de la donnée, frontière de confiance et refus attendu | Relier la règle à une US. Bloquer un contrat qui accepte le propriétaire depuis le formulaire. |
+| Développement | Identités fictives, secrets hors dépôt, dépendances fixées et revue du diff | Examiner les fichiers prêts au commit et les versions avant envoi. |
+| CI sur branche | Droits GitHub minimaux, aucun secret de déploiement dans les tests. JUnit, PostgreSQL isolé, tests Angular et analyse statique. | Rapports unitaires, intégration, couverture et maintenabilité. Corriger tout échec avant fusion. |
+| Livraison sur main | Construire les trois images, identifier la version et scanner avant GHCR | Lier les rapports aux empreintes. Ne publier que les images validées. |
+| Déploiement manuel | Séparer pme-demo du laboratoire. Restreindre les droits, monter les secrets, vérifier TLS, sondes et disponibilité. | Contrôler les routes et la version réellement servie. Revenir à la version compatible connue si nécessaire. |
+| Exploitation et audit | Métriques internes, journaux filtrés, revue des erreurs et de la charge | Examiner les écarts en partie 6 et rattacher chaque correction à un nouveau test. |
+
+## Après fusion
+
+Images du commit → Scan Trivy → GHCR → Minikube manuel
+
+Sondes et HTTPS → Tests Bruno → k6 et Prometheus → Remédiation
+
+Les workflows ci.yml et images.yml restent à construire. Les tests unitaires et d’intégration doivent tous deux s’exécuter dans la CI. Le déploiement local reste manuel. Les consignes admettent l’absence de préproduction et demandent le test de charge en soutenance, même si ce test reste hors CI.
+
+# Partie 1 • Compétences et formation
+
+## Répartition proposée dans l’entreprise fictive
+
+Le contexte prévoit une architecte ou un architecte issu du développement et deux juniors ayant une expérience en alternance. Les besoins ci-dessous sont des hypothèses à vérifier par exercice. L’étudiante conserve la responsabilité de l’ensemble du travail individuel.
+
+| Profil simulé | Responsabilité | Compétence à consolider et preuve |
+|---|---|---|
+| Lead Developer | Découpage métier, contrats, sécurité et arbitrage qualité | Expliquer les frontières de confiance, relire la CI et justifier le retour arrière |
+| Junior interface | Angular, formulaires, navigation clavier et parcours de connexion | Vérifier les refus côté navigateur et documenter les erreurs accessibles |
+| Junior API | Java, règles métier, migrations et tests PostgreSQL | Vérifier propriété, doublons et refus sans dépendre de l’interface |
+| Appui ponctuel exploitation | Revue des ressources Kubernetes et de la supervision | Vérifier sondes, mémoire, collecte et restauration lors d’une répétition |
+
+## Action de formation proposée • 90 minutes
+
+Objectif : chaque junior sait distinguer authentification et autorisation, reproduire un accès permis et deux refus, sans exposer de jeton. L’atelier se jouera sur le parcours propriétaire de la partie 4 avec deux utilisateurs fictifs.
+
+| Durée | Activité et résultat attendu |
+|---|---|
+| 10 min | Positionnement individuel sur trois situations HTTP. Noter les confusions. |
+| 20 min | Démonstration du trajet navigateur, Nginx, Keycloak et API avec un jeton masqué. |
+| 40 min | En binôme, publier avec Alice, essayer sans identité puis modifier comme Noé. Inverser les rôles. |
+| 20 min | Évaluation individuelle. Expliquer 201, 401 et 403, puis prouver que le refus laisse la base intacte. |
+
+> Réussite proposée : trois réponses justifiées et absence d’écriture interdite. Sinon, reprendre le cas manqué avec accompagnement puis réévaluer sur une autre annonce. La formation est conçue, aucune participation réelle n’est revendiquée.
+
+# Partie 2 • Décision après expérimentation
+
+## Ce que l’on peut retenir pour le prototype
+
+| Solution critique | Hypothèse et observations | Décision et limite |
+|---|---|---|
+| Keycloak | Les rôles membre et modérateur sont observables sous HTTPS. Un mot de passe faux ne délivre aucun jeton. | Retenir le fournisseur d’identité. Valider ensuite le flux navigateur et la vérification de signature dans les API. |
+| Kubernetes local | Deux pods distincts ont reproduit les réponses attendues. La sonde a évité de déclarer le serveur prêt trop tôt. | Retenir Minikube pour le déploiement de démonstration. Le remplacement avec interruption ne prouve pas la haute disponibilité. |
+| TLS de laboratoire | L’API du cluster puis Keycloak ont présenté des certificats acceptés sur les chemins testés. | Refaire le contrôle sur le nom réellement exposé par Nginx. Le service de laboratoire a été restauré en HTTP. |
+
+## Ce qu’il faut rejouer avant une nouvelle charge
+
+Depuis la racine, dans PowerShell, lire la branche, les ressources et la mémoire. Les scripts de test modifient temporairement le laboratoire. Ne les rejouer que pour un changement pertinent et sur l’environnement décrit.
+
+~~~powershell
+git status --short --branch
+kubectl --context minikube -n pme-essai get deploy,svc,pods
+docker stats minikube --no-stream --format '{{.MemUsage}}'
+~~~
+
+Comparer à la dernière observation après restauration, 7,386 Gio sur 8. En cas de pression mémoire, différer le démarrage de la pile, dimensionner les limites de chaque composant et relever une nouvelle mesure. Éviter de déduire une capacité de production de ce nœud unique.
+
+> Validation expérimentale acquise pour les deux technologies. Les fiches 04 et 06 constituent le protocole. Les appels HTTP et les tests unitaires à venir serviront à valider le produit sans remplacer cette expérimentation.
+
+# Partie 3 • Premier jalon US03
+
+## Contrat métier à vérifier avant le stockage
+
+En tant que membre connecté, Alice veut publier le don d’une figurine. L’objet doit avoir un titre. La première décision du domaine consiste à accepter ou refuser la création avant toute tentative de sauvegarde. Cette fiche constitue la conception du jalon. Aucune classe Java n’a encore été exécutée.
+
+Formulaire → Requête de création → Création de Listing → Sauvegarde si valide
+
+| Fichier sous community-service | Responsabilité | Test futur |
+|---|---|---|
+| domain/Listing.java | Porter la règle du titre à la création et à la modification | ListingTest vérifie un titre valide, vide et composé d’espaces |
+| application/CreateListing.java | Obtenir le propriétaire vérifié et enregistrer une seule fois | Tester que le dépôt ne reçoit aucun appel en cas de refus |
+| web/ListingController.java | Transformer la demande JSON et retourner 201 ou 400 | Simuler la route avec puis sans titre. Vérifier 401 sans identité. |
+| infrastructure et migration V1 | Conserver propriétaire, type et visibilité dans la base annonces | ListingIT relit la ligne depuis PostgreSQL et contrôle le nombre d’écritures |
+
+## Ordre de travail à la reprise
+
+1. Vérifier les points de validation des parties 1 et 2, l’état de Git, le JDK 21 et l’absence du dossier cible. Confirmer la compatibilité des dépendances du générateur avant téléchargement.
+
+2. Exécuter uniquement 3A puis 3B. Vérifier que le test échoue sur l’assertion du titre, appliquer la règle et le rejouer. Un test non détecté ou une compilation impossible impose une correction avant de conclure.
+
+3. Enregistrer les sorties filtrées sous docs/preuves/03/. Revoir les changements. Ajouter PostgreSQL, le contrôleur et la CI en 3C et 3D seulement après ce jalon.
+
+> Décision de fin de partie 3 : le titre seul ne suffit pas. Exiger une création 201, les refus 400 et 401, la liste paginée US01, une relecture après redémarrage et deux suites réellement exécutées dans la CI. Conserver le rapport du commit testé.
+
+# Partie 4 • Recette du parcours public
+
+## Relier le backlog aux vérifications
+
+| Besoin | Manipulation à effectuer | Preuve à conserver |
+|---|---|---|
+| US01 • visiteur | Charger deux pages distinctes puis retirer une annonce et rafraîchir | Réponses paginées et capture de la liste sans élément retiré |
+| US02 • membre | Ouvrir la connexion Keycloak, revenir sur le site puis rejouer un appel protégé sans jeton | Retour HTTPS conforme, accès permis puis refus 401 |
+| US03 • don | Envoyer un titre vide par l’API, puis créer la figurine depuis le site | 400 sans ligne supplémentaire, puis 201 avec propriétaire vérifié |
+| US04 • propriété | Alice modifie sa figurine. Noé tente une modification et un retrait. Alice retire ensuite le don. | Deux refus 403, contenu intact avant retrait puis détail 404 |
+
+## Accessibilité de la fonctionnalité
+
+Exécuter le parcours sans souris. Contrôler que chaque champ possède un nom accessible, que l’erreur est reliée au champ, que le focus reste visible et que l’information ne dépend pas seulement de la couleur. Refaire le parcours en largeur mobile et mesurer les contrastes. Conserver la taille de fenêtre, l’outil et le résultat de chaque contrôle.
+
+## Validation avant la partie 5
+
+Les appels directs et les interactions du navigateur doivent être cohérents. Consigner le retour réel de Nginx et des API, sans les en-têtes sensibles. Si un bouton est caché mais qu’une modification directe réussit, maintenir cette partie en cours.
+
+> Livrables futurs : tests du client, parcours Bruno, rapport de contrôles ciblés RGAA, preuves de refus et correction des anomalies bloquantes. La réussite du laboratoire Keycloak ne valide pas US02 sur le site.
+
+# Partie 5 • Recette de la modération
+
+## Prérequis et jeux de données
+
+Créer deux dons distincts, un membre propriétaire Alice, un autre membre Noé et un modérateur Sam. Utiliser un don pour le classement et l’autre pour le masquage. Cette séparation permet d’observer indépendamment les deux résultats.
+
+| Besoin | Cas à rejouer | Preuve à obtenir |
+|---|---|---|
+| US05 | Noé signale sans motif, Alice se signale elle-même, puis Noé envoie deux fois le même signalement actif | Refus des deux premiers cas, un seul dossier actif et conflit 409 sur le doublon |
+| US06 | Noé et Sam demandent la même file | 403 pour Noé, file visible pour Sam |
+| US07 | Sam classe le premier dossier. Pour le second, simuler une réponse interne perdue après masquage. | Premier don visible, second masqué et une seule décision après relance |
+| US08 | Un visiteur consulte liste et détail après confirmation | Aucun résultat pour le don masqué, 404 sur le détail |
+
+## Séparer les décisions
+
+Modération possède le motif et la décision. Annonces vérifie l’autorisation technique et applique la visibilité. Le client interne doit limiter le délai d’attente. En cas d’incertitude, conserver une confirmation en attente. L’accès direct à la base de l’autre service est exclu.
+
+## Validation avant le déploiement
+
+Relancer les tests des deux services et du navigateur sur la même révision. Contrôler les droits de l’identité technique, conserver les résultats de la panne simulée et vérifier la récupération. Un succès isolé du client HTTP ne démontre pas l’unicité de la décision.
+
+> Livrables futurs : traces filtrées de la décision, état public avant et après, résultat des tests de concurrence, preuve de reprise et contrat de l’appel interne. Aucune donnée personnelle dans les jeux d’essai.
+
+# Partie 6 • Audit de la V1 et remédiation
+
+## Méthode après déploiement
+
+1. Identifier la V1 par commit, empreintes des images et configuration déployée. Réunir les résultats JUnit, intégration, acceptation, SonarQube, Trivy et k6 avec la période de collecte Prometheus.
+
+2. Classer chaque écart selon l’impact sur les personnes ou les données, la probabilité et la facilité de reproduction. Distinguer une hypothèse d’une anomalie observée. Affecter un responsable, une échéance et un critère de correction.
+
+3. Rejouer le test initial sur la version corrigée, comparer les résultats, noter le risque résiduel et décider du maintien ou du retour arrière. Vérifier la compatibilité des migrations avant de restaurer une version.
+
+## Exemples de décisions à appliquer si le risque se confirme
+
+| Signal à rechercher | Action motivée | Preuve de clôture |
+|---|---|---|
+| Une modification par un tiers réussit | Priorité bloquante. Vérifier la propriété côté Annonces avant toute écriture. | 403 et comparaison de la ligne avant et après |
+| Une image contient un composant critique | Suspendre sa promotion. Corriger la dépendance et reconstruire. | Nouvelle empreinte, scan daté et suites vertes |
+| Le p95 se dégrade sous charge | Corréler erreurs et saturation. Corriger le facteur mesuré, vérifier les limites de ressources. | Même charge et données, avant et après avec débit et erreurs |
+
+## Soutenance technique individuelle
+
+Prévoir 3 min pour le périmètre et les décisions, 4 min pour la qualité, les compétences et la CI, 4 min pour l’expérience et l’architecture, 5 min pour le parcours avec k6 lancé en direct, puis 4 min pour les résultats et la remédiation. Réserver ensuite 15 min aux échanges. Répéter avec des données fictives et prévoir une vidéo de secours.
+
+> Validation finale : produire docs/preuves/06/<commit>/audit.md et remediations.md avec les constats réels, leurs preuves, les actions et les contre-tests. Joindre les mesures de charge et le scénario. Les risques ci-dessus servent d’exemples, aucun défaut de V1 n’est déclaré observé.
