@@ -1,12 +1,12 @@
 # La Petite Maison de l’Épouvante
 
-Journal technique illustré • Du poste Windows aux essais HTTPS sur Kubernetes
+Journal technique illustré • Bilan et plan en six étapes à partir de la page 15
 
-Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Édition du 17 décembre 2026 arrêtée au commit caafd09, avant publication du présent rapport.
+Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Les pages 1 à 14 retracent l’édition du 17 décembre 2026 arrêtée au commit caafd09.
 
 Poste vérifié → Dépôt synchronisé → Identité testée → API à construire
 
-## Où en sommes-nous ?
+## Résultats de la première édition
 
 | Mesure | Résultat observé |
 |---|---|
@@ -25,6 +25,8 @@ Poste vérifié → Dépôt synchronisé → Identité testée → API à constr
 | 6 à 8 | Comment suivre les branches, les commits et les envois ? |
 | 9 à 12 | Comment les essais ont-ils été exécutés et corrigés ? |
 | 13 à 14 | Quelles preuves conserver et comment actualiser le rapport ? |
+| 15 à 17 | Quel est le bilan actuel et quelle structure préparer ? |
+| 18 à 28 | Comment exécuter et valider les six étapes ? |
 
 > Les commandes partent de la racine petite_maison_project dans PowerShell. Les blocs de lecture peuvent être rejoués. Les actions qui modifient Git, Docker ou Kubernetes sont signalées. Les exemples futurs ne constituent pas des résultats de test.
 

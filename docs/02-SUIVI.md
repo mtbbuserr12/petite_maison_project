@@ -2,16 +2,18 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
-**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Source Markdown](suivi/Journal.md). Cette édition couvre les étapes 1 et 2 jusqu’à `caafd09`. Les changements ultérieurs sont consignés ci-dessous.
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan des six étapes](07-PLAN.md). Le tableau ci-dessous alimente la page 15 du PDF. Mise à jour du 18 décembre 2026.
 
-| Étape | Travail et outils | Preuve de validation | État |
+| Étape | Périmètre | Statut | Preuve ou prochaine action |
 |---|---|---|---|
-| 1 | Poste Windows, VS Code, Codex, Git, Java 21, Node, Docker | Inventaire ci-dessous, dépôt accessible, réponse locale de Codex | En cours |
-| 2 | Essais isolés de Keycloak et de Minikube avec HTTPS | Accès publics et refus, certificat de l’API Kubernetes et remplacement vérifiés. [HTTPS vérifié sur deux pods successifs](06-HTTPS-MINIKUBE.md) | Validée |
-| 3 | API Annonces, PostgreSQL, Flyway et premiers tests sur GitHub Actions | Publication 201, relecture 200 après redémarrage, tests unitaires et intégration | À faire |
-| 4 | Angular, Nginx et contrôle de propriété | Parcours au clavier, modification interdite à un autre membre | À faire |
-| 5 | API Modération et écran de décision | Classement, masquage, refus 403, détail 404 et reprise après panne | À faire |
-| 6 | Images, sécurité, Minikube, mesures et soutenance | Pipeline, images scannées, application en HTTPS, mesures, audit et corrections | À faire |
+| 1 | Poste et GitHub | Terminé | 11 contrôles réussis, travail local et push vérifiés |
+| 2 | Keycloak et Minikube | Terminé | HTTPS sur deux pods, refus OAuth et retour HTTP vérifiés |
+| 3 | Annonces et PostgreSQL | En cours | Conception seule. Préparer le Wrapper et le test US03 du titre vide |
+| 4 | Angular et Nginx | À faire | Après validation de l’API, connecter deux membres et tester le refus 403 |
+| 5 | Modération | À faire | Vérifier les signalements, la décision et la reprise sans doublon |
+| 6 | Livraison et soutenance | À faire | Scanner les images, déployer, mesurer et présenter les preuves |
+
+La validation technique du poste repose sur les actions locales et la synchronisation GitHub. Le mode précis de connexion à ChatGPT reste non confirmé. Voir [le protocole de laboratoire](06-HTTPS-MINIKUBE.md). Les objectifs initiaux de chaque étape sont détaillés dans le plan.
 
 ## Étape 1 · Résultats du PC Windows
 
@@ -82,3 +84,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 17/12/2026 | 2 | Test HTTPS sur deux pods successifs | Deux rôles conformes, refus 400 sans jeton, restauration HTTP contrôlée, sortie 0 | [Résultats](06-HTTPS-MINIKUBE.md) et [architecture](05-ARCHITECTURE.md) | Étape 3 sur demande, commencer par le titre obligatoire de US03 avec un test JUnit |
 | 17/12/2026 | Documentation | Création du [rapport PDF](suivi/Journal.pdf) et de sa [source](suivi/Journal.md) | Diagnostic 11/11, pod HTTP prêt, sept commits et trois push avant rapport. Premier export de 15 pages corrigé après détection d’un commentaire pris pour un titre. Export final de 14 pages A4, sept liens de commits et 32 liens locaux contrôlés | Depuis la racine, lancer `node scripts/rapport.cjs --apercu` puis vérifier la planche dans `.local/rapport/apercu.png` | Actualiser le journal à la prochaine séance avec branche, commandes, attendu, observé, correction, commit et preuve du push |
 | 18/12/2026 | Documentation | [Guide pédagogique des microservices et outils](suivi/Guide.pdf) et [source](suivi/Guide.md) | 12 pages A4 sans débordement. Exemple HTTP corrigé et vérifié, trois liens vers les commits. Versions issues du diagnostic du 17 décembre | Depuis la racine, `node scripts/rapport.cjs --guide --apercu` | Actualiser après la première fonctionnalité Annonces |
+| 18/12/2026 | Bilan et étape 3 | Comparaison du suivi avec les fichiers et les neuf commits présents avant le bilan. Clôture technique de 1 et conception de 3. | PDF de 28 pages sans débordement, 14 titres historiques retrouvés. Contrôle syntaxique des 13 blocs PowerShell du plan, sans exécution des étapes futures. 41 liens locaux valides. | git ls-files, git log, node --check sur les trois scripts et node scripts/rapport.cjs --apercu | Créer uniquement le projet Annonces et vérifier le test du titre vide avant la base de données |

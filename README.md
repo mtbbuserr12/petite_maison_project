@@ -8,7 +8,7 @@ Le guide suit un don de figurine pour expliquer les deux API, les données, Dock
 
 **[Télécharger le journal technique illustré (PDF)](docs/suivi/Journal.pdf)** · [Source modifiable](docs/suivi/Journal.md)
 
-Le journal réunit les commandes PowerShell, les versions, les tests, les incidents et les preuves Git jusqu’au commit `caafd09`. Pour le régénérer depuis la racine sous Windows, exécuter `node scripts/rapport.cjs` avec Edge installé. Le suivi courant reste dans [le journal de séance](docs/02-SUIVI.md).
+Le PDF conserve les 14 fiches historiques puis intègre le [tableau de suivi](docs/02-SUIVI.md) et le [plan des six étapes](docs/07-PLAN.md). Après chaque validation, actualiser la ligne et le journal de séance, ajouter les preuves datées au plan, puis lancer `node scripts/rapport.cjs --apercu` à la racine sous Windows avec Edge installé.
 
 **Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Les premiers essais portent sur l’identité et le déploiement local.
 

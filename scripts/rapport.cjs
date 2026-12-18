@@ -9,10 +9,22 @@ const out = path.join(root,'docs','suivi');
 const guide = process.argv.includes('--guide');
 const name = guide ? 'Guide' : 'Journal';
 const label = guide ? 'Guide des microservices et outils' : 'Journal technique';
-const date = guide ? '18 DÉC. 2026' : '17 DÉC. 2026';
+const date = '18 DÉC. 2026';
 const work = path.join(root,'.local',guide ? 'guide' : 'rapport');
 fs.mkdirSync(work,{recursive:true});
-const source = fs.readFileSync(path.join(out,name+'.md'),'utf8').replaceAll('\r','');
+const read = file => fs.readFileSync(path.join(root,'docs',file),'utf8').replaceAll('\r','').trim();
+let source = read('suivi/'+name+'.md');
+if (!guide) {
+  const table = read('02-SUIVI.md').split(/\n\n+/).find(s=>s.startsWith('| Étape |'));
+  const rows = table?.split('\n').slice(2) ?? [];
+  if (rows.length!==6 || rows.some((r,i)=>!r.startsWith('| '+(i+1)+' |') ||
+      !['Terminé','En cours','À faire'].includes(r.split('|')[3]?.trim())))
+    throw Error('Vérifier les six étapes et leurs statuts dans le suivi');
+  const plan = read('07-PLAN.md');
+  const marker = /^Consulter le \[tableau des six étapes\].*$/m;
+  if (!marker.test(plan)) throw Error('Emplacement du tableau introuvable');
+  source += '\n\n'+plan.replace(marker,()=>table);
+}
 let inCode = false;
 const pages = [];
 for (const line of source.trim().split('\n')) {
