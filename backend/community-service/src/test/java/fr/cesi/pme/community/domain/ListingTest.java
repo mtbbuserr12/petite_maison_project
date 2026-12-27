@@ -33,4 +33,14 @@ class ListingTest {
         assertThatIllegalArgumentException().isThrownBy(() -> Listing.publish("alice", "BD", null, null));
         assertThatIllegalArgumentException().isThrownBy(() -> Listing.publish(" ", "BD", null, Listing.Type.DON));
     }
+
+    @Test
+    void onlyOwnerCanEditOrWithdraw() {
+        Listing listing = Listing.publish("alice", "BD", null, Listing.Type.DON);
+        assertThatThrownBy(() -> listing.edit("bob", "Livre", null, Listing.Type.DON))
+                .isInstanceOf(Listing.NotOwner.class);
+        assertThatThrownBy(() -> listing.withdraw("bob")).isInstanceOf(Listing.NotOwner.class);
+        assertThatIllegalArgumentException().isThrownBy(() -> listing.edit("alice", "  ", null, Listing.Type.DON));
+        assertThatIllegalStateException().isThrownBy(() -> listing.withdraw("alice").withdraw("alice"));
+    }
 }
