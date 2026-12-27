@@ -119,7 +119,7 @@ Comparer à la dernière observation après restauration, 7,386 Gio sur 8. En ca
 
 ## Contrat métier à vérifier avant le stockage
 
-En tant que membre connecté, Alice veut publier le don d’une figurine. L’objet doit avoir un titre. La première décision du domaine consiste à accepter ou refuser la création avant toute tentative de sauvegarde. Cette fiche constitue la conception du jalon. Aucune classe Java n’a encore été exécutée.
+En tant que membre connecté, Alice veut publier le don d’une figurine. L’objet doit avoir un titre. La première décision du domaine consiste à accepter ou refuser la création avant toute tentative de sauvegarde. La règle métier reste à tester dans la #20.
 
 Formulaire → Requête de création → Création de Listing → Sauvegarde si valide
 
@@ -207,3 +207,33 @@ Relancer les tests des deux services et du navigateur sur la même révision. Co
 Prévoir 3 min pour le périmètre et les décisions, 4 min pour la qualité, les compétences et la CI, 4 min pour l’expérience et l’architecture, 5 min pour le parcours avec k6 lancé en direct, puis 4 min pour les résultats et la remédiation. Réserver ensuite 15 min aux échanges. Répéter avec des données fictives et prévoir une vidéo de secours.
 
 > Validation finale : produire docs/preuves/06/<commit>/audit.md et remediations.md avec les constats réels, leurs preuves, les actions et les contre-tests. Joindre les mesures de charge et le scénario. Les risques ci-dessus servent d’exemples, aucun défaut de V1 n’est déclaré observé.
+
+# Partie 3 • Initialisation du service Annonces
+
+27 décembre 2026 • Issue #19 • Branche feature/19-init-community-service créée depuis main, commit 23a4336.
+
+## Hypothèse et périmètre
+
+Le service doit compiler et démarrer sans installation globale de Maven, base de données ni fournisseur d’identité. Spring Boot 4.2.1 et Web MVC fournissent le serveur embarqué. Le Wrapper 3.3.4 fixe Maven 3.10.2. Les fichiers package-info.java précisent les responsabilités sans ajouter de règle métier.
+
+## Reproduction dans backend/community-service
+
+~~~powershell
+.\mvnw.cmd -v
+.\mvnw.cmd -B -ntp verify
+java -jar target/community-service-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --server.port=0
+~~~
+
+| Critère | Observation locale |
+|---|---|
+| Compilation | JDK 21.0.13.1, cible 21, BUILD SUCCESS, JAR exécutable produit |
+| Contexte | CommunityServiceApplicationTests vérifie le port et le nom du service. Surefire rapporte 1 test, 0 échec, 0 erreur, 0 ignoré. |
+| Démarrage | Tomcat sur le port attribué 59392. Démarrage du JAR en 10,848 s. GET / renvoie 404 comme prévu sans route. Processus arrêté. |
+| Secrets | Configuration limitée au nom du service. Aucun secret détecté par revue et recherche de motifs dans les nouveaux fichiers du service. |
+| Documentation | README du service et procédure 3A du plan. Rapports locaux sous target/surefire-reports. |
+
+## Écarts et suite
+
+Le bac à sable a refusé la création du cache Maven. Après autorisation, la même commande a réussi. Mockito signale le chargement dynamique de son agent sous Java 21. À revoir lors d’un changement de JDK.
+
+Le Project n°2 contient 8 User Stories et 50 tâches, toutes associées à un jalon. Les prérequis restent ouverts sur GitHub (#15 en In Progress et #18 en Testing). La validation locale précède la revue, le commit et la Pull Request. Le domaine et les routes métier restent à tester.

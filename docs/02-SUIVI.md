@@ -2,18 +2,18 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
-**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Ce tableau alimente directement le bilan et le sommaire du PDF. Mise à jour du 18 décembre 2026.
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 27 décembre 2026.
 
 | Étape | Périmètre | Statut | Preuve ou prochaine action |
 |---|---|---|---|
 | 1 | Conception, qualité et poste | Terminé | Backlog, architecture, processus, formation proposée et 11 contrôles réussis |
 | 2 | Expérimentation | Terminé | Keycloak et Minikube, HTTPS sur deux pods, refus OAuth et retour HTTP vérifiés |
-| 3 | API Annonces | En cours | Conception US03 seule. Jalon suivant : Wrapper puis test du titre vide |
+| 3 | API Annonces | En cours | #19 validée localement. Revue avant commit, puis #20 pour le domaine. |
 | 4 | Interface et sécurité | À faire | Après validation de l’API, contrôler le parcours Angular, les droits et l’accessibilité |
 | 5 | Modération | À faire | Vérifier les signalements, la décision et la reprise sans doublon |
 | 6 | Déploiement et audit | À faire | Livrer, mesurer en direct, auditer, corriger, retester et soutenir |
 
-**Point de contrôle.** Les statuts décrivent les livrables techniques. Les consignes individuelles (p. 2 à 6) et le contexte V1 ont été relus. La grille séparée citée en annexe reste à confronter à la matrice. Aucune pondération ni validation du jury n’est présumée. La partie 3 reste en conception. Ne démarrer aucune partie suivante avant preuve des critères de la précédente.
+**Point de contrôle.** Les statuts décrivent les livrables techniques. Les consignes individuelles (p. 2 à 6) et le contexte V1 ont été relus. La grille séparée citée en annexe reste à confronter à la matrice. Aucune pondération ni validation du jury n’est présumée. Ne démarrer aucune partie suivante avant preuve des critères de la précédente.
 
 La validation technique du poste repose sur les actions locales et la synchronisation GitHub. Le mode précis de connexion à ChatGPT reste non confirmé. Voir [le protocole de laboratoire](06-HTTPS-MINIKUBE.md). Les objectifs initiaux de chaque étape sont détaillés dans le plan.
 
@@ -88,3 +88,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 18/12/2026 | Documentation | [Guide pédagogique des microservices et outils](suivi/Guide.pdf) et [source](suivi/Guide.md) | 12 pages A4 sans débordement. Exemple HTTP corrigé et vérifié, trois liens vers les commits. Versions issues du diagnostic du 17 décembre | Depuis la racine, `node scripts/rapport.cjs --guide --apercu` | Actualiser après la première fonctionnalité Annonces |
 | 18/12/2026 | Bilan et étape 3 | Comparaison du suivi avec les fichiers et les neuf commits présents avant le bilan. Clôture technique de 1 et conception de 3. | PDF de 28 pages sans débordement, 14 titres historiques retrouvés. Contrôle syntaxique des 13 blocs PowerShell du plan, sans exécution des étapes futures. 41 liens locaux valides. | git ls-files, git log, node --check sur les trois scripts et node scripts/rapport.cjs --apercu | Créer uniquement le projet Annonces et vérifier le test du titre vide avant la base de données |
 | 18/12/2026 | 1 à 6 · revue CESI | Lecture des consignes originales et du contexte. Matrice de preuves, quatre indicateurs, DevSecOps, atelier, recettes US01 à US08, audit et remédiation. | 37 pages dont les 28 fiches précédentes. Aperçu vérifié, 43 liens locaux, 14 blocs PowerShell analysés sans exécuter les commandes futures. | docs/08-VALIDATION-CESI.md, node scripts/rapport.cjs --apercu et git diff --check | Confronter la grille annexe aux preuves dès réception. Partie 3 limitée à la conception US03. |
+| 27/12/2026 | 3 · #19 | Initialisation du Community Service sur feature/19-init-community-service depuis main (23a4336) | Compilation Java 21, 1 test de contexte réussi, JAR démarré, GET / → 404 attendu | [Fiche CESI](08-VALIDATION-CESI.md) et [démarrage](../backend/community-service/README.md) | Revue locale avant commit. #15 et #18 ouvertes. |
