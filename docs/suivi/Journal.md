@@ -4,7 +4,7 @@ Journal technique • De la conception à la validation de la V1
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Bilan en page 2. Les fiches historiques retracent les essais du 17 décembre 2026 jusqu’au commit caafd09.
 
-Poste vérifié → Dépôt synchronisé → Identité testée → Service Annonces initialisé
+Poste vérifié → Dépôt synchronisé → Identité testée → API Annonces testée
 
 ## Résultats de la première édition
 
@@ -459,8 +459,58 @@ git diff --check
 
 Le générateur compare le nombre de fiches au nombre de pages PDF et signale les débordements. Relire le rendu avant publication. Le fichier public est docs/suivi/Journal.pdf. Les preuves techniques détaillées restent dans docs/01 à docs/06, les scripts et l’historique Git.
 
-## Prochaine étape · à réaliser
+## Prochaine étape • revue de la partie 03
 
-Le 27 décembre 2026, le test de contexte et le démarrage du JAR ont réussi sur la branche de la #19. Voir la fiche de validation en partie 3. Après revue et intégration, la #20 couvrira le titre vide dans le domaine. La réponse HTTP 400 sera vérifiée avec l’API.
+Le 27 décembre 2026, les 21 tests Java et les 12 assertions Bruno passent. Les preuves datées sont dans docs/preuves/03/. Consulter docs/preuves/03/git.md pour les contrôles distants. Attendre la validation des PR. La partie 04 reste à démarrer après validation.
 
 > Cette édition synthétise les opérations vérifiables. Certains blocs ont été regroupés ou reformattés pour être réutilisables. Aucun secret, jeton ou chemin personnel ne doit figurer dans les preuves.
+
+# Partie 3 • Journal du 27 décembre 2026
+
+## Du modèle à la base
+
+La #19 a été reprise sur sa branche existante. En #20, six cas de titre invalide n’étaient pas refusés. Après ajout de la règle dans Listing, les neuf premiers tests passent. Les #21 à #23 apportent PostgreSQL, Flyway et JPA. La migration est rejouable et une annonce retirée a conservé son identifiant après redémarrage de PostgreSQL.
+
+## De l’identité à l’API
+
+En #24, deux comptes techniques conservent leur identité après redémarrage de Keycloak. En #25, le premier démarrage échoue sur une option Jackson. Le réglage est déplacé vers EnumFeature. Le JAR redémarre et retrouve le don créé. Le propriétaire peut le retirer, le visiteur reçoit ensuite 404.
+
+## Recette et transmission
+
+La #26 croise les tests HTTP isolés avec la recette Bruno contre Keycloak. La #27 ajoute une vérification automatique et le rapport JaCoCo. La #28 rassemble la documentation et les preuves. Le dernier passage vérifie aussi la pagination, les caractères nuls et le maintien des annonces visibles à côté d’une annonce masquée.
+
+| Contrôle | Résultat |
+|---|---|
+| Maven clean verify | 13 tests Surefire et 8 Failsafe réussis |
+| JaCoCo | 119 lignes sur 122, 39 branches sur 42 |
+| Bruno | 11 requêtes et 12 assertions réussies |
+| GitHub Actions | Actionlint et Actions sur la PR #67 réussis |
+
+> Base main 23a4336. Les changements sont répartis par Issue et les PR restent soumises à validation.
+
+# Partie 3 • Reconstitution de l’historique Git
+
+## Sauvegarde avant toute écriture Git
+
+Les dix branches pointaient sur le même commit. Les neuf copies intermédiaires et les 71 fichiers modifiés ou nouveaux ont été sauvegardés hors versionnement et comparés par SHA-256. Un répertoire Git distinct a permis de reconstruire les versions sans écraser le travail courant.
+
+## Versions contrôlées avant chaque commit
+
+| Issue | Commit | PR | Tests Java réussis |
+|---|---|---|---|
+| #19 • initialisation | 7676d38 | #59 | 1 |
+| #20 • domaine | 7356234 | #60 | 10 |
+| #21 • bases | a85afa3 | #61 | 10 |
+| #22 • migration | 670b0f6 | #62 | 12 |
+| #23 • JPA | 09d971b | #63 | 13 |
+| #24 • sécurité | 29461bb | #64 | 15 |
+| #25 • API | d64dc54 | #65 | 16 |
+| #26 • intégration | df39a5c | #66 | 21 |
+| #27 • CI | 11b5119 | #67 | 21 |
+| #28 • documentation | Voir historique Git | Branche feature/28-validate-community | 21 |
+
+## Vérifications et décision
+
+Le workflow est introduit en #27. Les huit commits précédents ont été testés sur GitHub Actions par une matrice ciblant leurs références exactes. La PR #67 et cette reprise ont réussi. La #28 a été testée dans une copie isolée après verrouillage du JAR par Windows. Les liens sont dans docs/preuves/03/git.md.
+
+> Conserver les commits lors des fusions validées. Après chaque intégration, recibler la PR suivante vers main et contrôler le différentiel. Ne démarrer la #29 qu’après validation de la série.

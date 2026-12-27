@@ -1,0 +1,33 @@
+# Sommaire du projet CESI
+
+[Suivi daté](02-SUIVI.md) · [Journal PDF](suivi/Journal.pdf) · [Architecture](05-ARCHITECTURE.md) · [Matrice de validation](08-VALIDATION-CESI.md)
+
+| Partie et accès aux étapes | Issues | État technique |
+|---|---|---|
+| [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, #15 ouverte |
+| [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
+| [03 — Community Service](parties/03-community.md) | #19 à #28 | Recette locale réussie, PR à valider |
+| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | À réaliser après #28 |
+| [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | À réaliser |
+| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
+
+## Partie 03 • Accès direct
+
+- [#19 — Initialisation](parties/03-community.md#issue-19)
+- [#20 — Domaine](parties/03-community.md#issue-20)
+- [#21 — PostgreSQL](parties/03-community.md#issue-21)
+- [#22 — Flyway](parties/03-community.md#issue-22)
+- [#23 — Persistance](parties/03-community.md#issue-23)
+- [#24 — Keycloak et droits](parties/03-community.md#issue-24)
+- [#25 — API REST](parties/03-community.md#issue-25)
+- [#26 — Tests et Bruno](parties/03-community.md#issue-26)
+- [#27 — CI et couverture](parties/03-community.md#issue-27)
+- [#28 — Recette et documentation](parties/03-community.md#issue-28)
+
+[Démarrage](../backend/community-service/README.md) · [OpenAPI](contrats/annonces.yaml) · [Preuves](preuves/03/bilan.md) · [Commits et PR](preuves/03/git.md) · [Plan suivant](parties/04-interface.md)
+
+## Huit parcours métier
+
+[US01 Consultation](https://github.com/mtbbuserr12/petite_maison_project/issues/1) · [US02 Connexion](https://github.com/mtbbuserr12/petite_maison_project/issues/2) · [US03 Publication](https://github.com/mtbbuserr12/petite_maison_project/issues/3) · [US04 Gestion personnelle](https://github.com/mtbbuserr12/petite_maison_project/issues/4) · [US05 Signalement](https://github.com/mtbbuserr12/petite_maison_project/issues/5) · [US06 File de modération](https://github.com/mtbbuserr12/petite_maison_project/issues/6) · [US07 Décision](https://github.com/mtbbuserr12/petite_maison_project/issues/7) · [US08 Visibilité](https://github.com/mtbbuserr12/petite_maison_project/issues/8)
+
+Les [besoins](01-CONTEXTE.md) décrivent les acteurs. Le [plan](07-PLAN.md) donne les commandes par étape. Chaque fiche relie les tâches aux livrables sans déplacer les [preuves historiques](suivi/Journal.md).

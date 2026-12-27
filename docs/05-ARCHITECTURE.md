@@ -76,4 +76,20 @@ La première fonctionnalité doit associer un besoin à un test automatisé. En 
 
 ## 4. Limites du travail actuel
 
-Le [test Docker](04-ESSAIS-KEYCLOAK.md) et le [test Minikube](06-HTTPS-MINIKUBE.md) portent sur l’identité. Le routage Nginx, les deux API, les trois bases persistantes et la chaîne de livraison restent à réaliser. Le paiement et les stocks sont hors du [périmètre du prototype](01-CONTEXTE.md).
+Le [test Docker](04-ESSAIS-KEYCLOAK.md) et le [test Minikube](06-HTTPS-MINIKUBE.md) portent sur l’identité. Le laboratoire de la partie 03 dispose de trois bases persistantes, de Keycloak et du Community Service. Le routage Nginx, la seconde API et la livraison restent à réaliser. Le paiement et les stocks sont hors du [périmètre du prototype](01-CONTEXTE.md).
+
+## Partie 03 • architecture exécutée localement
+
+~~~text
+Bruno ou client HTTP
+  ├─ 127.0.0.1:18081   Keycloak pme → base keycloak
+  └─ 127.0.0.1:18080   Community Service → base annonces
+                       Spring Security → contrôleur → service
+                       domaine Listing → adaptateur JPA
+PostgreSQL 17 sur 127.0.0.1:55432, volume pgdata
+  └─ base moderation réservée, sans API de modération
+~~~
+
+Le port 18080 est celui du lancement manuel. Les tests choisissent un port libre. Le service vérifie la signature avec les clés publiques Keycloak, l’émetteur, l’audience et la validité temporelle du jeton. L’identité de l’auteur vient du sujet. Le domaine vérifie la propriété lors de chaque modification et retrait.
+
+Le [contrat des annonces](contrats/annonces.yaml) définit la frontière HTTP et le [détail par Issue](parties/03-community.md) explique la séparation des responsabilités. En local, les clients techniques fonctionnent sur la boucle locale HTTP. Le déploiement cible conserve Nginx et HTTPS.

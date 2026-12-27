@@ -23,7 +23,7 @@ Sources consultées hors dépôt : contexte La Petite Maison de l’Épouvante V
 
 # Partie 1 • Mesurer la qualité
 
-Le suivi porte sur quatre mesures complémentaires. Les seuils de travail reprennent docs/02-SUIVI.md. Les consignes demandent quatre indicateurs justifiés et la maîtrise de la dette. ISO 25010 est un repère possible. Aucune valeur applicative n’a encore été mesurée.
+Le suivi porte sur quatre mesures complémentaires. Les seuils de travail reprennent docs/02-SUIVI.md. Les consignes demandent quatre indicateurs justifiés et la maîtrise de la dette. ISO 25010 est un repère possible. La première mesure de couverture figure en partie 03.
 
 | Indicateur et cible proposés | Collecte et fréquence | Décision et effet sur la dette |
 |---|---|---|
@@ -63,7 +63,7 @@ Images du commit → Scan Trivy → GHCR → Minikube manuel
 
 Sondes et HTTPS → Tests Bruno → k6 et Prometheus → Remédiation
 
-Les workflows ci.yml et images.yml restent à construire. Les tests unitaires et d’intégration doivent tous deux s’exécuter dans la CI. Le déploiement local reste manuel. Les consignes admettent l’absence de préproduction et demandent le test de charge en soutenance, même si ce test reste hors CI.
+Le workflow ci.yml est prêt pour les tests Java. Le workflow images.yml reste à construire. Les tests unitaires et d’intégration doivent tous deux s’exécuter dans la CI. Le déploiement local reste manuel. Les consignes admettent l’absence de préproduction et demandent le test de charge en soutenance, même si ce test reste hors CI.
 
 # Partie 1 • Compétences et formation
 
@@ -119,24 +119,24 @@ Comparer à la dernière observation après restauration, 7,386 Gio sur 8. En ca
 
 ## Contrat métier à vérifier avant le stockage
 
-En tant que membre connecté, Alice veut publier le don d’une figurine. L’objet doit avoir un titre. La première décision du domaine consiste à accepter ou refuser la création avant toute tentative de sauvegarde. La règle métier reste à tester dans la #20.
+En tant que membre connecté, Alice veut publier le don d’une figurine. L’objet doit avoir un titre. La première décision du domaine consiste à accepter ou refuser la création avant toute tentative de sauvegarde. La #20 a vérifié la règle dans le domaine.
 
 Formulaire → Requête de création → Création de Listing → Sauvegarde si valide
 
-| Fichier sous community-service | Responsabilité | Test futur |
+| Fichier sous community-service | Responsabilité | Contrôle |
 |---|---|---|
 | domain/Listing.java | Porter la règle du titre à la création et à la modification | ListingTest vérifie un titre valide, vide et composé d’espaces |
-| application/CreateListing.java | Obtenir le propriétaire vérifié et enregistrer une seule fois | Tester que le dépôt ne reçoit aucun appel en cas de refus |
+| application/ListingService.java | Obtenir le propriétaire vérifié et enregistrer une seule fois | Tester que le dépôt ne reçoit aucun appel en cas de refus |
 | web/ListingController.java | Transformer la demande JSON et retourner 201 ou 400 | Simuler la route avec puis sans titre. Vérifier 401 sans identité. |
 | infrastructure et migration V1 | Conserver propriétaire, type et visibilité dans la base annonces | ListingIT relit la ligne depuis PostgreSQL et contrôle le nombre d’écritures |
 
-## Ordre de travail à la reprise
+## Exécution du jalon
 
-1. Vérifier les points de validation des parties 1 et 2, l’état de Git, le JDK 21 et l’absence du dossier cible. Confirmer la compatibilité des dépendances du générateur avant téléchargement.
+1. Reprise de la #19 avec son Wrapper. Les prérequis #15 et #18 sont toujours ouverts sur GitHub.
 
-2. Exécuter uniquement 3A puis 3B. Vérifier que le test échoue sur l’assertion du titre, appliquer la règle et le rejouer. Un test non détecté ou une compilation impossible impose une correction avant de conclure.
+2. Six échecs observés sur les titres invalides puis neuf tests réussis après correction. La suite actuelle inclut également les droits du propriétaire.
 
-3. Enregistrer les sorties filtrées sous docs/preuves/03/. Revoir les changements. Ajouter PostgreSQL, le contrôleur et la CI en 3C et 3D seulement après ce jalon.
+3. Contrôles de stockage et de sécurité exécutés. Voir la fiche de recette locale de la partie 03 et les résultats dans docs/preuves/03/.
 
 > Décision de fin de partie 3 : le titre seul ne suffit pas. Exiger une création 201, les refus 400 et 401, la liste paginée US01, une relecture après redémarrage et deux suites réellement exécutées dans la CI. Conserver le rapport du commit testé.
 
@@ -237,3 +237,27 @@ java -jar target/community-service-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1
 Le bac à sable a refusé la création du cache Maven. Après autorisation, la même commande a réussi. Mockito signale le chargement dynamique de son agent sous Java 21. À revoir lors d’un changement de JDK.
 
 Le Project n°2 contient 8 User Stories et 50 tâches, toutes associées à un jalon. Les prérequis restent ouverts sur GitHub (#15 en In Progress et #18 en Testing). La validation locale précède la revue, le commit et la Pull Request. Le domaine et les routes métier restent à tester.
+
+# Partie 3 • Recette locale du 27 décembre 2026
+
+## Couverture des parcours
+
+| Besoin | Preuve obtenue | Limite |
+|---|---|---|
+| US01 • consulter | Liste paginée, tableau vide et détail. Tri vérifié sur deux pages. | Affichage Angular à tester. |
+| US02 • identifier | Signature, émetteur, audience, expiration, rôle et refus 401/403. | Connexion humaine, déconnexion et HTTPS en partie 04. |
+| US03 • publier | Création 201, refus 400 sans écriture et propriétaire issu du sujet. | Formulaire à réaliser. |
+| US04 • gérer | Espace personnel, modification et retrait. Un autre membre obtient 403. | Parcours navigateur à réaliser. |
+| US08 • visibilité | Détail masqué en 404 et autre annonce accessible. | État préparé en SQL. La décision et la reprise interservice restent à tester. |
+
+## Vérifications techniques
+
+Depuis backend/community-service, lancer .\mvnw.cmd -B -ntp -itr clean verify. Résultat local de la branche feature/28-validate-community sur la base 23a4336 • 21 tests réussis, aucune erreur, aucun test ignoré. JaCoCo mesure 97,54 % des lignes et 92,86 % des branches sur le service.
+
+Depuis la racine avec Compose actif, node scripts/test-restart.cjs confirme la relecture après redémarrage. Node et Bruno exécutent ensuite 11 requêtes avec 12 assertions réussies. Les rapports filtrés sont dans docs/preuves/03/.
+
+## Contrôles externes à obtenir
+
+Actionlint et GitHub Actions ont vérifié le workflow de la #27. Les références figurent dans docs/preuves/03/git.md. La revue et la fusion restent à valider. La mesure par rapport à main dans SonarQube, le scan des images, le p95 et l’audit sont prévus dans la partie 06.
+
+> Les preuves concernent l’API locale du prototype. Rapprocher ces résultats de la grille annexe dès réception et rejouer les contrôles sur chaque version soumise à la revue.
