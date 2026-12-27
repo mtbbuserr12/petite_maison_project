@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: Annonces
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:18080
+paths:
+  /api/listings:
+    get:
+      summary: Annonces publiées par date décroissante puis identifiant décroissant
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/size'
+      responses:
+        '200':
+          $ref: '#/components/responses/Page'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Publier au nom du sujet du jeton
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/listings/mine:
+    get:
+      summary: Mes annonces tous états confondus
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/size'
+      responses:
+        '200':
+          $ref: '#/components/responses/Page'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/listings/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      summary: Lire une annonce visible
+      responses:
+        '200':
+          $ref: '#/components/responses/Annonce'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Remplacer le contenu de sa propre annonce publiée
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+      responses:
+        '200':
+          $ref: '#/components/responses/Annonce'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      summary: Retirer sa propre annonce publiée
+      security:
+        - bearer: []
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Audience community-service et rôle membre du domaine pme
+  parameters:
+    page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 0, default: 0}
+    size:
+      name: size
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+  schemas:
+    Input:
+      type: object
+      additionalProperties: false
+      required: [title, type]
+      properties:
+        title: {type: string, minLength: 1, description: Au moins un caractère non blanc}
+        description: {type: string, nullable: true}
+        type: {type: string, enum: [DON, ECHANGE]}
+    Listing:
+      type: object
+      required: [id, title, type, status, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        description: {type: string, nullable: true}
+        type: {type: string, enum: [DON, ECHANGE]}
+        status: {type: string, enum: [PUBLISHED, WITHDRAWN, HIDDEN]}
+        createdAt: {type: string, format: date-time}
+  responses:
+    Page:
+      description: Tableau éventuellement vide
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/Listing'
+    Annonce:
+      description: Annonce visible
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Listing'
+    Created:
+      description: Annonce créée
+      headers:
+        Location:
+          schema: {type: string}
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Listing'
+    NoContent:
+      description: Retrait enregistré
+    BadRequest:
+      description: Corps ou paramètre invalide
+    Unauthorized:
+      description: Jeton absent sur une route protégée ou jeton invalide
+    Forbidden:
+      description: Rôle ou propriétaire incorrect
+    NotFound:
+      description: Annonce inconnue ou non publiée
+    Conflict:
+      description: Modification concurrente
