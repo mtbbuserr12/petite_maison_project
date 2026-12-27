@@ -1,0 +1,15 @@
+meta {
+  name: Consulter
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{process.env.API_URL}}/api/listings/{{id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

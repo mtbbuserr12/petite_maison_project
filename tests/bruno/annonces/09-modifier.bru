@@ -1,0 +1,24 @@
+meta {
+  name: Modifier
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{process.env.API_URL}}/api/listings/{{id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{process.env.ALICE_TOKEN}}
+}
+
+body:json {
+  {"title":"Livre","type":"ECHANGE"}
+}
+
+assert {
+  res.status: eq 200
+  res.body.type: eq ECHANGE
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Invisible
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{process.env.API_URL}}/api/listings/{{id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

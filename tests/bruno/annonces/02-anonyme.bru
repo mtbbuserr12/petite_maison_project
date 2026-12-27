@@ -1,0 +1,19 @@
+meta {
+  name: Anonyme
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{process.env.API_URL}}/api/listings
+  body: json
+  auth: none
+}
+
+body:json {
+  {"title":"Figurine","type":"DON"}
+}
+
+assert {
+  res.status: eq 401
+}
