@@ -6,7 +6,7 @@ Projet individuel CESI · Superviser et assurer le développement des applicatio
 
 La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées. Un membre peut publier un don ou un échange, consulter ses annonces, les modifier et les retirer. Les opérations privées sont vérifiées avec deux identités techniques Keycloak.
 
-**[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/30/desktop.png)
+**[Bilan et démonstration de la partie 04](docs/preuves/04/36/README.md)** · **[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/30/desktop.png)
 
 **[Démarrer la démonstration HTTPS](frontend/README.md#démarrer-en-https)** sur [localhost:18443](https://localhost:18443/). Un visiteur consulte les annonces et leur détail. Le membre connecté peut publier, modifier et retirer ses offres dans « Mes annonces ». L’interface de développement reste disponible sur le port 4200.
 

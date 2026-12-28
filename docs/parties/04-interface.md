@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 à #34 fusionnées, #35 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 à #36 · Recette technique terminée.** [Bilan, scénarios, captures et PR](../preuves/04/36/README.md) · [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | [#33](https://github.com/mtbbuserr12/petite_maison_project/issues/33) | Publier un don ou échange | Après #31 et #32, relier le formulaire accessible au POST. | Composant de création dans listings/. Vérifier 201, 400, annonce visible et 401 après perte de session. |
 | [#34](https://github.com/mtbbuserr12/petite_maison_project/issues/34) | Gérer ses annonces | Après #31, #32 et #25, utiliser mine, PUT et DELETE. | Espace membre dans listings/. Confirmer le retrait, vérifier la disparition publique et le 403 entre deux comptes. |
 | [#35](https://github.com/mtbbuserr12/petite_maison_project/issues/35) | Configurer Nginx et HTTPS | Après #29 et #25, servir Angular et router les API sur une origine HTTPS. | infra/nginx/default.conf et infra/compose.https.yaml. Tester certificat, repli Angular, CORS limité et blocage des routes internes. |
-| [#36](https://github.com/mtbbuserr12/petite_maison_project/issues/36) | Valider US01 à US04 | Après #31 à #35, confronter le navigateur aux critères et consigner les écarts. | Tests Angular et E2E à créer. Capturer les parcours anonymes et authentifiés, clavier, focus, contrastes et refus 401/403. |
+| [#36](https://github.com/mtbbuserr12/petite_maison_project/issues/36) | Valider US01 à US04 | Après #31 à #35, confronter le navigateur aux critères et consigner les écarts. | Tests Angular et E2E, recette HTTPS. Capturer les parcours anonymes et authentifiés, clavier, focus, contrastes et refus 401/403. |
 
 ## #29 • Initialisation et architecture
 
@@ -102,3 +102,11 @@ Le navigateur utilise une seule origine HTTPS sur localhost:18443. Seul Nginx es
 `infra/compose.https.yaml` isole PostgreSQL, Keycloak, le JAR et Nginx. `infra/nginx/default.conf` dessert Angular, `/api/listings`, les ressources et le realm pme. `scripts/build-https.cjs` évite le verrou du JAR déjà utilisé sur Windows. `scripts/auth-recipe.cjs --https` limite les retours du client et prépare le certificat. `frontend/recette/browser.cjs` limite l’exception de confiance à la clé locale. Voir les [flux réseau](../05-ARCHITECTURE.md).
 
 [Procédure et résultats](../preuves/04/35/README.md)
+
+## #36 • Validation des parcours US01 à US04
+
+La recette associe un visiteur, un propriétaire, un second membre et un modérateur. Elle distingue le comportement de l’écran des droits réellement appliqués par Spring.
+
+`frontend/e2e/listings.spec.ts` teste la reprise au clavier et le contraste sur trois tailles. `frontend/recette/session.cjs` utilise les comptes fictifs en HTTPS. Les tests de la #36 sont versionnés en `2495400`.
+
+[Procédure et résultats](../preuves/04/36/README.md)
