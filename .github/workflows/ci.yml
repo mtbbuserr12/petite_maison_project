@@ -1,0 +1,88 @@
+name: Community Service
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main, 'feature/**']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/community-service/pom.xml
+      - name: Compiler, tester avec PostgreSQL et vérifier la couverture
+        working-directory: backend/community-service
+        run: sh ./mvnw -B -ntp -itr clean verify
+      - name: Conserver les rapports de tests et de couverture
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: community-reports
+          if-no-files-found: error
+          path: |
+            backend/community-service/target/surefire-reports/*.txt
+            backend/community-service/target/failsafe-reports/*.txt
+            backend/community-service/target/site/jacoco/
+
+  # Reprise unique des versions créées avant l’introduction du workflow.
+  reprise:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/27-community-ci'
+    name: Reprise de l’issue ${{ matrix.issue }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - issue: 19
+            commit: '7676d38f32550829c4002ed37b79e6970124080c'
+          - issue: 20
+            commit: '7356234328c06c9b6495e5e6b4af285260214c6c'
+          - issue: 21
+            commit: 'a85afa30d713c0885fb4c20f59b2fbc6c88d3632'
+          - issue: 22
+            commit: '670b0f68ef5593e3811fbe53efba0f32a1af6379'
+          - issue: 23
+            commit: '09d971b4bfc1ca9fced02aab96b1475e3254b193'
+          - issue: 24
+            commit: '29461bbe22687ff35c99a5d319875155466434cb'
+          - issue: 25
+            commit: 'd64dc54cc5dd3b507ae2a155b6c950adf4714961'
+          - issue: 26
+            commit: 'df39a5c65cbad864b0073f20a533248171d1dd28'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/community-service/pom.xml
+      - name: Tester la version antérieure à la CI
+        working-directory: backend/community-service
+        run: sh ./mvnw -B -ntp -itr clean verify
+      - name: Conserver les rapports de la version testée
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: reprise-${{ matrix.issue }}-${{ matrix.commit }}
+          if-no-files-found: error
+          path: |
+            backend/community-service/target/surefire-reports/*.txt
+            backend/community-service/target/failsafe-reports/*.txt
