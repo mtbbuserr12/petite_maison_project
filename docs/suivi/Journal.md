@@ -553,7 +553,7 @@ Sur téléphone, ouvrir le menu avec Entrée et le fermer avec Échap. Le focus 
 
 # Partie 4 • Connexion avec Keycloak
 
-28 décembre 2026 • Issue #31 • feature/31-keycloak-authentication
+28 décembre 2026 • Issue #31 • feature/31-keycloak-authentication • 812e1b1 • PR #71
 
 ## De la connexion à la page privée
 
@@ -567,4 +567,4 @@ Le realm existant refuse les paramètres initiaux d’administration. Pour prés
 
 L’API privée répond 401 sans jeton, 403 pour le modérateur seul et 200 pour le membre. Le rechargement, le renouvellement et la déconnexion réussissent.
 
-> Preuves et limites dans docs/preuves/04/31/. Import administrateur sur le realm existant à confirmer. HTTPS prévu en #35.
+> CI • Angular et Java validés sur 812e1b1. Preuves dans docs/preuves/04/31/. Import du client sur le realm existant à confirmer. HTTPS prévu en #35.

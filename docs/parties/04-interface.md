@@ -54,6 +54,8 @@ La PR #70 a intégré la #30 en `3d3b64f`. La [CI de main](https://github.com/mt
 
 ## #31 • Authentifier un membre et reconnaître ses droits
 
+[Commit 812e1b1](https://github.com/mtbbuserr12/petite_maison_project/commit/812e1b1e55c942708c5246076d820cec2d12d7ca) · [PR #71](https://github.com/mtbbuserr12/petite_maison_project/pull/71) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52331692738)
+
 La #31 traite la connexion de l’US02 après la #24 (contrôles serveur) et la #29 (Angular). Depuis la branche `feature/31-keycloak-authentication`, on peut se connecter, lire ses rôles sur « Ma session », recharger la page et se déconnecter. Le formulaire de mot de passe est servi par Keycloak.
 
 | Étape | Fichiers et responsabilité |

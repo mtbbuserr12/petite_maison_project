@@ -4,6 +4,10 @@
 
 La branche `feature/31-keycloak-authentication` part de `3d3b64f` après fusion de la [PR #70](https://github.com/mtbbuserr12/petite_maison_project/pull/70). Les prérequis #24 et #29 sont clôturés.
 
+[Commit 812e1b1](https://github.com/mtbbuserr12/petite_maison_project/commit/812e1b1e55c942708c5246076d820cec2d12d7ca) · [PR #71](https://github.com/mtbbuserr12/petite_maison_project/pull/71) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52331692738)
+
+GitHub Actions a validé le commit 812e1b1 sur le [push](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52331682433) et la PR. Les tâches Angular et Java ont produit les artefacts `frontend-reports` et `community-reports`. La recette avec le fournisseur d’identité isolé a été exécutée localement.
+
 ## Contrôles reproductibles
 
 Depuis `frontend/`, arrêter le serveur de développement avant la réinstallation. Les commandes de test standard n’exigent aucune connexion Keycloak.
