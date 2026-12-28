@@ -8,19 +8,19 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. Les #31 à #35 relient la session, les annonces et le routage HTTPS. La #36 rassemble les contrôles métier. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
+La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. Les #31 à #35 relient la session, les annonces et le routage HTTPS. La PR #76 a intégré la recette en 8a8f784. Les douze éléments du jalon M04 sont clos. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
 Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Après validation, préparer la partie 05 à partir de la #37. Voir docs/preuves/04/36/.
+Après fusion de la #37, développer les règles de signalement et de décision en #38. Voir docs/preuves/05/37/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
 # Arborescence cible • un seul dépôt
 
-Le service Annonces, Angular et le projet Compose HTTPS existent. Les éléments des parties 05 et 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
+Le service Annonces, Angular et le projet Compose HTTPS existent. La #37 ajoute le second service. Les éléments des étapes suivantes sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
 
 ~~~text
 petite_maison_project/
@@ -297,28 +297,18 @@ Les tests d’autorisation doivent aussi appeler directement l’API. Cacher un 
 
 ## 5A. Préparer le deuxième service
 
-Reprendre la structure Maven validée et les versions du premier service. Utiliser le générateur de l’étape 3 avec les valeurs propres à Modération. Ne pas dupliquer les classes du domaine Annonces.
+Le Wrapper et les versions validés en partie 03 sont réutilisés pour éviter une dérive de versions. Le module possède son propre pom.xml. Il ne dépend d’aucune classe d’Annonces. Depuis la racine, dans PowerShell, vérifier la version Maven puis compiler, tester et lancer le JAR.
 
 ~~~powershell
-git status --short --branch
-git switch main
-git pull --ff-only
-git switch -c feature/37-init-moderation-service
-if (Test-Path backend/moderation-service) { throw "Dossier existant" }
-$u = 'https://start.spring.io/starter.zip?type=maven-project'
-$u += '&javaVersion=21&groupId=fr.cesi.pme&language=java'
-$u += '&artifactId=moderation-service&packageName=fr.cesi.pme.moderation'
-$u += '&dependencies=web,validation'
-Invoke-WebRequest -Uri $u -OutFile .local/moderation.zip
-Expand-Archive .local/moderation.zip backend/moderation-service
 Set-Location backend/moderation-service
 .\mvnw.cmd -v
-.\mvnw.cmd "-Dtest=ReportTest" test
-.\mvnw.cmd verify
-Set-Location ../..
+.\mvnw.cmd -B -ntp -itr clean verify
+java -jar target/moderation-service-0.0.1-SNAPSHOT.jar
 ~~~
 
-Contrôler le Wrapper puis créer le domaine et ses tests avant de lancer ReportTest. Ajouter les dépendances de persistance et de sécurité comme en 3C, avec la base moderation et son utilisateur dédié. Étendre la CI au second service.
+Depuis un autre terminal, contrôler la racine avec la commande de backend/moderation-service/README.md. À la #37, une réponse 404 confirme que le serveur répond sans publier de route métier. Arrêter le processus avec Ctrl+C.
+
+La CI exécute la vérification en parallèle du premier service et d’Angular. La #38 introduira les règles du domaine. La #39 ajoutera la persistance et les tests d’intégration sur une base PostgreSQL distincte.
 
 ## Responsabilités et preuves à construire
 

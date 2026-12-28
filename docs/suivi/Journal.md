@@ -648,3 +648,17 @@ La recette associe un visiteur, un propriétaire, un second membre et un modéra
 Clavier, focus, formulaires et contrastes contrôlés sur les parcours testés. Un audit RGAA exhaustif et la validation du jury restent distincts de cette recette.
 
 > Procédure et preuves dans docs/preuves/04/36/.
+
+# Partie 5 • Initialisation du Moderation Service
+
+28/12/2026 • Issue #37 • feature/37-init-moderation-service • d6103ac
+
+Le second service Spring Boot démarre indépendamment du Community Service. La vérification de cette première version ne demande ni base de données ni connexion à Keycloak.
+
+## Vérification
+
+Compilation réussie et 1 test HTTP réussi. JaCoCo mesure 3 lignes couvertes sur 3 dans la classe de démarrage. Le JAR autonome répond 404 sur la racine du port 18084. Le processus de test a été arrêté.
+
+Le premier verify attendait des tests Failsafe absents. Leur configuration est reportée à la #39. La vérification échoue toujours si aucun test unitaire ne s’exécute. La couverture actuelle concerne uniquement le démarrage.
+
+> Après fusion de la #37, développer les règles de signalement et de décision en #38.

@@ -172,3 +172,9 @@ Le projet Compose pme-https ne publie que Nginx en boucle locale. Il termine TLS
 Le client public n’accepte que le retour /session et la déconnexion vers la racine de cette origine. Nginx refuse les origines étrangères, y compris les prérequêtes. La politique strict-origin conserve l’origine du formulaire Keycloak sans communiquer le chemin ni ses paramètres. Avec no-referrer, Edge envoyait une origine opaque et Nginx refusait le formulaire avec 403. L’API demeure protégée si un client omet Origin. La [procédure](../frontend/README.md) distingue ce montage local du futur déploiement.
 
 Références de configuration [Keycloak derrière un proxy](https://www.keycloak.org/server/reverseproxy), [nom public](https://www.keycloak.org/server/hostname) et [en-têtes Nginx](https://nginx.org/en/docs/http/ngx_http_proxy_module.html).
+
+## Partie 05 • Limites du service de modération
+
+La [#37](preuves/05/37/README.md) introduit un deuxième processus Spring Boot avec son propre JAR, son propre Wrapper et sa propre vérification en CI. Il écoute par défaut sur 127.0.0.1:18084. À ce stade, aucune route de modération n’est publiée par Nginx.
+
+Les signalements et les décisions relèvent de Modération. Seul Annonces peut modifier la visibilité d’une annonce. La coopération prévue en #42 passe par une API interne authentifiée. La propriété des données reste séparée.

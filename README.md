@@ -14,6 +14,8 @@ La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées
 
 Sur un poste avec un ancien realm, le lancement standard ne suffit pas à installer le nouveau client. Le mode recette sur 18082 permet de vérifier la connexion sans modifier le Keycloak existant sur 18081.
 
+**[Partie 05 · Modération](docs/parties/05-moderation.md)** · [Compiler et lancer le second service](backend/moderation-service/README.md) · [Démarrage et couverture](docs/preuves/05/37/README.md)
+
 **[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
 
 Le guide suit un don de figurine pour expliquer les deux API, les données, Docker et les outils du poste. Depuis la racine, `node scripts/rapport.cjs --guide` régénère ce guide indépendamment du journal.

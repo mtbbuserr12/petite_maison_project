@@ -8,7 +8,7 @@
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
 | [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | [Bilan et recette US01 à US04](preuves/04/36/README.md) |
-| [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | À réaliser |
+| [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | En cours, [Recette #37](preuves/05/37/README.md) |
 | [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
 
 ## Partie 03 • Accès direct
@@ -31,6 +31,10 @@
 [Initialisation Angular](parties/04-interface.md) · [Démarrage](../frontend/README.md) · [Première page #29](preuves/04/29/README.md) · [Navigation et clavier #30](preuves/04/30/README.md) · [Connexion, rôles et session #31](preuves/04/31/README.md)
 
 [Catalogue #32](preuves/04/32/README.md) · [Publication #33](preuves/04/33/README.md) · [Mes annonces #34](preuves/04/34/README.md) · [HTTPS #35](preuves/04/35/README.md) · [Bilan et tests #36](preuves/04/36/README.md)
+
+## Partie 05 • Accès direct
+
+[Initialisation du Moderation Service #37](preuves/05/37/README.md)
 
 ## Huit parcours métier
 

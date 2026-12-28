@@ -36,6 +36,34 @@ jobs:
             backend/community-service/target/failsafe-reports/*.txt
             backend/community-service/target/site/jacoco/
 
+  moderation:
+    name: Service de modération
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/moderation-service/pom.xml
+      - name: Compiler, tester et vérifier la couverture de Modération
+        working-directory: backend/moderation-service
+        run: sh ./mvnw -B -ntp -itr clean verify
+      - name: Conserver les rapports de tests et de couverture
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: moderation-reports
+          if-no-files-found: error
+          path: |
+            backend/moderation-service/target/surefire-reports/*.txt
+            backend/moderation-service/target/failsafe-reports/*.txt
+            backend/moderation-service/target/site/jacoco/
+
   frontend:
     name: Interface Angular
     runs-on: ubuntu-latest
