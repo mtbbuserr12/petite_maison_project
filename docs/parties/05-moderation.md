@@ -21,7 +21,7 @@ Le tableau indique le périmètre des dix Issues. Les réalisations vérifiées 
 
 ## Vérification prévue
 
-Depuis backend/moderation-service/, `.\mvnw.cmd verify` contrôle le démarrage. Les règles et la persistance suivront en #38 et #39. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). Aucun scénario interservice n’a été exécuté.
+Depuis backend/moderation-service/, `.\mvnw.cmd verify` contrôle le démarrage, les règles et la persistance avec PostgreSQL jetable. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). Aucun scénario interservice n’a été exécuté.
 
 ## #37 • Initialisation du Moderation Service
 
@@ -38,3 +38,11 @@ Le domaine exige un motif et deux membres distincts. Un classement termine le si
 11 tests réussis, dont 10 cas de domaine. JaCoCo couvre 43 lignes sur 44. Auto-signalement, motif blanc et décision contradictoire refusés.
 
 [Issue #38](https://github.com/mtbbuserr12/petite_maison_project/issues/38) · [Commit a350cbb](https://github.com/mtbbuserr12/petite_maison_project/commit/a350cbb) · [Fichiers, commandes et résultats](../preuves/05/38/README.md)
+
+## #39 • Persistance et isolation de Modération
+
+PostgreSQL stocke le signalement et son éventuelle décision dans une ligne. Un index unique partiel protège les créations simultanées pour un même membre et une même annonce.
+
+14 tests réussis, 75 lignes couvertes sur 76. Deux créations simultanées donnent une seule insertion. Un classement autorise un nouveau signalement. Flyway ne rejoue aucune migration déjà appliquée.
+
+[Issue #39](https://github.com/mtbbuserr12/petite_maison_project/issues/39) · [Commit fb0a875](https://github.com/mtbbuserr12/petite_maison_project/commit/fb0a875) · [Fichiers, commandes et résultats](../preuves/05/39/README.md)

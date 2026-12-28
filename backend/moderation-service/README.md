@@ -2,7 +2,20 @@
 
 Ce second service Spring Boot sera responsable des signalements et des décisions. Le Community Service garde la propriété des annonces et de leur visibilité. Les services ne partagent ni entités Java ni accès à leurs bases.
 
-## Démarrer la version initiale (#37)
+## Compiler et tester à partir de la #39
+
+Depuis la racine, avec Java 21 et Docker Desktop en mode Linux, lancer la vérification autonome.
+
+~~~powershell
+Set-Location backend/moderation-service
+.\mvnw.cmd -B -ntp -itr clean verify
+~~~
+
+Testcontainers exécute `infra/postgres/init.sql` dans PostgreSQL 17 jetable. Les tests utilisent le rôle moderation et vérifient ses privilèges. Le test de concurrence envoie deux créations identiques puis vérifie la possibilité d’un nouveau signalement après classement.
+
+Hors test, le service exige sa base dédiée. Par défaut, il utilise `jdbc:postgresql://127.0.0.1:55432/moderation` et le rôle moderation. Les variables MODERATION_URL et MODERATION_PASSWORD permettent la configuration dans l’environnement d’exécution. Flyway exécute les migrations avant la validation du schéma par Hibernate.
+
+## Historique du démarrage sans base (#37)
 
 La première compilation nécessite un JDK 21 et l’accès à Maven Central. Aucun serveur de données ni d’identité n’est nécessaire à cette étape.
 
