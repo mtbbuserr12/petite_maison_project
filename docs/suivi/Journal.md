@@ -662,3 +662,17 @@ Compilation réussie et 1 test HTTP réussi. JaCoCo mesure 3 lignes couvertes su
 Le premier verify attendait des tests Failsafe absents. Leur configuration est reportée à la #39. La vérification échoue toujours si aucun test unitaire ne s’exécute. La couverture actuelle concerne uniquement le démarrage.
 
 > Après fusion de la #37, développer les règles de signalement et de décision en #38.
+
+# Partie 5 • Règles de signalement et de décision
+
+28/12/2026 • Issue #38 • feature/38-report-domain • a350cbb
+
+Le domaine exige un motif et deux membres distincts. Un classement termine le signalement. Un masquage reste actif tant que le Community Service ne le confirme pas.
+
+## Vérification
+
+11 tests réussis, dont 10 cas de domaine. JaCoCo couvre 43 lignes sur 44. Auto-signalement, motif blanc et décision contradictoire refusés.
+
+Une nouvelle tentative identique garde la décision initiale. La garantie contre deux créations concurrentes relève de l’index PostgreSQL de la #39.
+
+> Après fusion, persister les signalements et tester leur isolation en #39.

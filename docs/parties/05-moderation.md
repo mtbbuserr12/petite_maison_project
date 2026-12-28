@@ -30,3 +30,11 @@ Le second service Spring Boot démarre indépendamment du Community Service. La 
 Compilation réussie et 1 test HTTP réussi. JaCoCo mesure 3 lignes couvertes sur 3 dans la classe de démarrage. Le JAR autonome répond 404 sur la racine du port 18084. Le processus de test a été arrêté.
 
 [Issue #37](https://github.com/mtbbuserr12/petite_maison_project/issues/37) · [Commit d6103ac](https://github.com/mtbbuserr12/petite_maison_project/commit/d6103ac) · [Fichiers, commandes et résultats](../preuves/05/37/README.md)
+
+## #38 • Règles de signalement et de décision
+
+Le domaine exige un motif et deux membres distincts. Un classement termine le signalement. Un masquage reste actif tant que le Community Service ne le confirme pas.
+
+11 tests réussis, dont 10 cas de domaine. JaCoCo couvre 43 lignes sur 44. Auto-signalement, motif blanc et décision contradictoire refusés.
+
+[Issue #38](https://github.com/mtbbuserr12/petite_maison_project/issues/38) · [Commit a350cbb](https://github.com/mtbbuserr12/petite_maison_project/commit/a350cbb) · [Fichiers, commandes et résultats](../preuves/05/38/README.md)
