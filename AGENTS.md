@@ -12,11 +12,15 @@ Communique en français, avec des étapes courtes et vérifiables. Lis d’abord
 
 ## Cycle Git obligatoire à partir de la partie 04
 
-1. Vérifier la validation, la fusion et la clôture de la tâche précédente. Attendre la validation de toute la partie 03 avant la #29. Partir d’un répertoire propre, actualiser main avec git pull --ff-only et lire l’Issue, les critères et les dépendances via gh.
+1. Vérifier la validation, la fusion et la clôture de la tâche précédente. Partir d’un répertoire propre, actualiser main avec git pull --ff-only et lire l’Issue, les critères et les dépendances via gh.
 2. Créer une branche feature/NUMERO-description depuis main, passer l’Issue en In Progress et limiter les changements à cette tâche. Aucun commit sur main.
 3. Développer, tester et documenter en français. Revoir les fichiers, les différences et les secrets. Corriger les échecs et conserver les résultats. Ne pas accumuler plusieurs Issues dans le répertoire de travail.
 4. Commiter avec le numéro de l’Issue, publier la branche, créer la PR vers main avec Closes #NUMERO puis passer en Testing. Relier les commandes et les preuves au commit testé dans la PR et le suivi.
 5. Contrôler GitHub Actions sur le dernier commit et présenter le bilan. Attendre la validation explicite de l’utilisatrice avant chaque fusion. Après fusion, vérifier main, la clôture et le passage en Done. Commencer seulement ensuite la tâche suivante.
+
+## Partie 04 • contrôles de l’interface
+
+Depuis frontend/, utiliser npm.cmd ci, npm.cmd run build, npm.cmd run test:ci puis npm.cmd run test:e2e. Le serveur des tests écoute sur 127.0.0.1:4329. Garder les tests des fonctionnalités précédentes. Consigner les résultats et les captures vérifiées dans docs/preuves/04/NUMERO/. Vérifier les deux tâches GitHub Actions, Java et Angular, avant la demande de validation. Les contrôles d’accès restent sous la responsabilité du serveur.
 
 ## Étape 1 sur le PC
 

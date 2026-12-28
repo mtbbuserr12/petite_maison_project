@@ -9,7 +9,7 @@ const out = path.join(root,'docs','suivi');
 const guide = process.argv.includes('--guide');
 const name = guide ? 'Guide' : 'Journal';
 const label = guide ? 'Guide des microservices et outils' : 'Journal technique';
-const date = guide ? '18 DÉC. 2026' : '27 DÉC. 2026';
+const date = guide ? '18 DÉC. 2026' : '28 DÉC. 2026';
 const work = path.join(root,'.local',guide ? 'guide' : 'rapport');
 fs.mkdirSync(work,{recursive:true});
 const read = file => fs.readFileSync(path.join(root,'docs',file),'utf8').replaceAll('\r','').trim();
@@ -70,6 +70,14 @@ function flow(s) {
   return '<div class="flow">'+steps.map(x=>'<b>'+esc(x)+'</b>').join('<i>→</i>')+'</div>';
 }
 function block(s) {
+  // Seules les captures locales du dossier de preuves peuvent être intégrées au journal.
+  const capture = s.match(/^!\[([^\]]+)\]\(\.\.\/preuves\/(\d{2})\/(\d+)\/([a-z0-9-]+\.png)\)$/);
+  if (capture) {
+    const [, label, part, issue, file] = capture;
+    const bytes = fs.readFileSync(path.join(root, 'docs', 'preuves', part, issue, file));
+    return '<figure><img alt="'+esc(label).replaceAll('"','&quot;')+'" src="data:image/png;base64,'+
+      bytes.toString('base64')+'"><figcaption>'+esc(label)+'</figcaption></figure>';
+  }
   if(s.startsWith('## ')) return '<h2>'+esc(s.slice(3))+'</h2>';
   if(s.startsWith('~~~')) return '<pre>'+esc(s.split('\n').slice(1,-1).join('\n'))+'</pre>';
   if(s.startsWith('> ')) return '<aside>'+inline(s.slice(2))+'</aside>';
@@ -85,6 +93,8 @@ section:last-of-type{break-after:auto}header,footer{display:flex;justify-content
 header{border-top:5px solid #12695e;padding-top:9px;margin-bottom:21px}
 footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #9dbbb6;padding-top:7px;letter-spacing:.3px}
 h1{font: bold 26pt/1.11 Georgia;margin:0 0 16px}h2{font-size:13pt;color:#12695e;margin:17px 0 6px}
+figure{margin:12px 0}figure img{display:block;width:100%;height:100mm;object-fit:contain;background:#101829}
+figcaption{color:#12695e;font-size:10pt;margin-top:5px}
 p{margin:7px 0}pre{background:#172f40;color:#f6faf8;padding:11px 14px;font:9.4pt/1.42 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:5px;margin:9px 0}
 table{width:100%;border-collapse:collapse;font-size:10pt;margin:12px 0}td{padding:6px 9px;border-bottom:1px solid #d4dfdf}td:first-child{font-weight:600}tr:first-child{background:#18584f;color:white;font-weight:bold}tr:nth-child(even){background:#eff5f3}
 aside{margin:13px 0;background:#fff2dc;border-left:4px solid #bd6726;padding:10px 13px;font-size:10.5pt}

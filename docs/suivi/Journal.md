@@ -459,9 +459,9 @@ git diff --check
 
 Le générateur compare le nombre de fiches au nombre de pages PDF et signale les débordements. Relire le rendu avant publication. Le fichier public est docs/suivi/Journal.pdf. Les preuves techniques détaillées restent dans docs/01 à docs/06, les scripts et l’historique Git.
 
-## Prochaine étape • revue de la partie 03
+## Point historique • revue de la partie 03
 
-Le 27 décembre 2026, les 21 tests Java et les 12 assertions Bruno passent. Les preuves datées sont dans docs/preuves/03/. Consulter docs/preuves/03/git.md pour les contrôles distants. Attendre la validation des PR. La partie 04 reste à démarrer après validation.
+Le 27 décembre 2026, les 21 tests Java et les 12 assertions Bruno passent. Les preuves datées sont dans docs/preuves/03/. Consulter docs/preuves/03/git.md pour les contrôles distants. La validation et l’intégration ont été effectuées le lendemain.
 
 > Cette édition synthétise les opérations vérifiables. Certains blocs ont été regroupés ou reformattés pour être réutilisables. Aucun secret, jeton ou chemin personnel ne doit figurer dans les preuves.
 
@@ -507,10 +507,28 @@ Les dix branches pointaient sur le même commit. Les neuf copies intermédiaires
 | #25 • API | d64dc54 | #65 | 16 |
 | #26 • intégration | df39a5c | #66 | 21 |
 | #27 • CI | 11b5119 | #67 | 21 |
-| #28 • documentation | Voir historique Git | Branche feature/28-validate-community | 21 |
+| #28 • documentation | 060be0b | #68 | 21 |
 
 ## Vérifications et décision
 
 Le workflow est introduit en #27. Les huit commits précédents ont été testés sur GitHub Actions par une matrice ciblant leurs références exactes. La PR #67 et cette reprise ont réussi. La #28 a été testée dans une copie isolée après verrouillage du JAR par Windows. Les liens sont dans docs/preuves/03/git.md.
 
-> Conserver les commits lors des fusions validées. Après chaque intégration, recibler la PR suivante vers main et contrôler le différentiel. Ne démarrer la #29 qu’après validation de la série.
+> Les dix PR ont été fusionnées dans l’ordre le 28 décembre 2026. Vérification du contenu après chaque fusion. Issues #19 à #28 closes et en Done. Dernière fusion b4e235d, GitHub Actions réussi sur main.
+
+# Partie 4 • Premier écran Angular
+
+28 décembre 2026 • Issue #29 • Branche feature/29-init-angular
+
+## De main au navigateur
+
+Après contrôle de la clôture de la partie 03, synchronisation sur b4e235d et création de la branche. Angular CLI 22.3.2 génère le projet dans frontend/. La route d’accueil est indépendante des API et charge les illustrations et les polices localement.
+
+![Accueil Angular dans Edge, 1440 × 900](../preuves/04/29/desktop.png)
+
+## Reproduire et expliquer
+
+Depuis frontend/, npm.cmd ci installe les versions du verrou, npm.cmd run build compile la version de production et npm.cmd start lance l’interface locale sur le port 4200. Le titre de l’onglet distingue la configuration de développement.
+
+Les deux tests Vitest et les trois contrôles Playwright réussissent. Les captures tablette et téléphone sont dans docs/preuves/04/29/. La page permet de présenter le projet et de vérifier le rendu. Le menu et la gestion des annonces arriveront dans les Issues suivantes.
+
+> Prochaine action • Vérifier la PR et attendre sa validation. La navigation sera traitée dans la #30 après fusion.

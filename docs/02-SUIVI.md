@@ -4,14 +4,14 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
-**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 27 décembre 2026.
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 28 décembre 2026.
 
 | Étape | Périmètre | Statut | Preuve ou prochaine action |
 |---|---|---|---|
 | 1 | Conception, qualité et poste | Terminé | #15 ouverte. Backlog, architecture, processus, formation proposée et 11 contrôles réussis |
 | 2 | Expérimentation | Terminé | Keycloak et Minikube, HTTPS sur deux pods, refus OAuth et retour HTTP vérifiés |
-| 3 | Community Service | En cours | #19 à #28 validées localement. PR en revue. Fusion soumise à validation. |
-| 4 | Interface et sécurité | À faire | Après validation de l’API, contrôler le parcours Angular, les droits et l’accessibilité |
+| 3 | Community Service | Terminé | PR #59 à #68 fusionnées. Issues #19 à #28 clôturées, CI de main réussie. |
+| 4 | Interface et sécurité | En cours | #29 compilée et testée. Valider la PR avant la navigation #30. |
 | 5 | Modération | À faire | Vérifier les signalements, la décision et la reprise sans doublon |
 | 6 | Déploiement et audit | À faire | Livrer, mesurer en direct, auditer, corriger, retester et soutenir |
 
@@ -95,3 +95,5 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 27/12/2026 | 3 · #24 à #26 | Droits Keycloak, propriété et six opérations REST | Deux comptes persistants, contrôles HTTP, redémarrage du JAR et 12 assertions Bruno réussies | [Contrat](contrats/annonces.yaml) | Connexion humaine prévue en partie 04 |
 | 27/12/2026 | 3 · #27 et #28 | CI, couverture, recette et documentation | 21 tests Java réussis, 97,54 % des lignes, workflow et contrat validés localement | [Bilan](preuves/03/bilan.md) | Attente initiale de validation pour publier les branches. Voir la reprise ci-dessous. |
 | 27/12/2026 | 3 · Reprise Git | Sauvegarde vérifiée, versions isolées, commits et PR par Issue | Test de chaque version. Actions réussies pour les versions #19 à #26 et la PR de #27. | [Commits, PR et preuves CI](preuves/03/git.md) | Vérifier les contrôles de la PR #28 et obtenir les validations de fusion. Maintenir #29 dans le backlog jusque-là. |
+| 28/12/2026 | 3 · Clôture | Fusions approuvées, PR #59 à #68 intégrées vers main avec conservation des SHA | Arbres comparés, dix Issues CLOSED et Done, main synchronisée sur b4e235d | [Actions main](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52273783543) et [historique](preuves/03/git.md) | Prérequis #28 satisfait |
+| 28/12/2026 | 4 · #29 | Angular 22, page d’accueil et configurations, CI de l’interface | Deux compilations, 2 tests Vitest et 3 tests Edge réussis, 13 lignes mesurées sur 13 couvertes | [Captures et résultats](preuves/04/29/README.md) | Revue et validation de la #29 avant toute fusion ou création de la branche #30 |

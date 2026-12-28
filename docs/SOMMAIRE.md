@@ -6,8 +6,8 @@
 |---|---|---|
 | [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, #15 ouverte |
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
-| [03 — Community Service](parties/03-community.md) | #19 à #28 | Recette locale réussie, PR à valider |
-| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | À réaliser après #28 |
+| [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
+| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | En cours, [recette #29](preuves/04/29/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | À réaliser |
 | [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
 
@@ -25,6 +25,10 @@
 - [#28 — Recette et documentation](parties/03-community.md#issue-28)
 
 [Démarrage](../backend/community-service/README.md) · [OpenAPI](contrats/annonces.yaml) · [Preuves](preuves/03/bilan.md) · [Commits et PR](preuves/03/git.md) · [Plan suivant](parties/04-interface.md)
+
+## Partie 04 • Accès direct
+
+[Initialisation Angular](parties/04-interface.md) · [Démarrage](../frontend/README.md) · [Captures et contrôles](preuves/04/29/README.md)
 
 ## Huit parcours métier
 

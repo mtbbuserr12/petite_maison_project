@@ -1,0 +1,102 @@
+.cover {
+  --inset: clamp(0.85rem, 2.2vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(4rem, 10vh, 10rem) 7.5vw;
+  background:
+    linear-gradient(90deg, var(--night) 6%, transparent 62%),
+    url('/manor.svg') right bottom / auto min(100%, 74vw) no-repeat,
+    var(--night);
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: var(--inset);
+  border: 1px solid rgb(255 204 146 / 36%);
+}
+
+.copy {
+  max-width: 46vw;
+  padding-bottom: 4vh;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 clamp(1.3rem, 3vw, 2.8rem);
+  color: var(--amber);
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2rem;
+  background: url('/moon.svg') center / contain no-repeat;
+}
+
+h1 {
+  margin: 0;
+  font:
+    600 5.55vw/1.05 'Fraunces',
+    Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+em {
+  display: block;
+  color: var(--amber);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  max-width: 39ch;
+  margin: clamp(1.3rem, 3vw, 2.8rem) 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .cover {
+    align-items: start;
+    padding: max(3.2rem, 9svh) 7vw min(108vw, 53svh);
+    background:
+      linear-gradient(var(--night) 37%, transparent 51%),
+      url('/manor.svg') right bottom / auto min(138vw, 65svh) no-repeat,
+      var(--night);
+  }
+
+  .copy {
+    max-width: none;
+    padding: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: min(10.2vw, 5rem);
+  }
+
+  .intro {
+    margin: 1.2rem auto 0;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+  }
+}

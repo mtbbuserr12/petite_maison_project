@@ -258,6 +258,29 @@ Depuis la racine avec Compose actif, node scripts/test-restart.cjs confirme la r
 
 ## Contrôles externes à obtenir
 
-Actionlint et GitHub Actions ont vérifié le workflow de la #27. Les références figurent dans docs/preuves/03/git.md. La revue et la fusion restent à valider. La mesure par rapport à main dans SonarQube, le scan des images, le p95 et l’audit sont prévus dans la partie 06.
+Actionlint et GitHub Actions ont vérifié le workflow de la #27. Les références figurent dans docs/preuves/03/git.md. Les fusions de la partie 03 ont été validées le 28 décembre. La mesure par rapport à main dans SonarQube, le scan des images, le p95 et l’audit sont prévus dans la partie 06.
 
 > Les preuves concernent l’API locale du prototype. Rapprocher ces résultats de la grille annexe dès réception et rejouer les contrôles sur chaque version soumise à la revue.
+
+# Partie 4 • Validation du premier écran
+
+28 décembre 2026 • Issue #29 • Initialisation Angular
+
+## Hypothèse
+
+L’interface doit pouvoir être installée à partir du dépôt, compilée en production et affichée dans le navigateur sans lancer l’API. Une page unique permet de vérifier le socle technique avant de traiter la navigation.
+
+| Critère | Méthode et constat local |
+|---|---|
+| Compilation réussie | npm ci puis builds développement et production réussis. Total initial JS et CSS de production de 195,93 ko. |
+| Application accessible | Playwright sur Edge. GET / renvoie 200 et le titre principal est visible sur les trois formats. |
+| Non-régression | Deux tests Vitest réussis. Couverture V8 de 13 lignes sur 13 dans six fichiers. Seuil de 80 % configuré. |
+| Accessibilité initiale | Document en français, une zone principale, un titre de niveau 1, aucun débordement horizontal et aucune violation signalée par axe. |
+
+## Preuves et limites
+
+Les captures originales et la procédure de reproduction figurent dans docs/preuves/04/29/. La tâche Angular dans ci.yml compile puis exécute Vitest et Playwright sous Chromium. La vérification Java continue en parallèle.
+
+Le premier lancement local dans le bac à sable a échoué sur un refus d’accès. Les tests ont été rejoués sur le poste, puis après réinstallation à partir du verrou npm. Les captures ont conduit à rapprocher le manoir du texte sur téléphone.
+
+> Cette couverture concerne le premier écran uniquement. Les parcours US01 à US04, les contrôles clavier des composants interactifs, la gestion de session et la validation globale d’accessibilité restent à démontrer.
