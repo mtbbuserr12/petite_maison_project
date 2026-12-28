@@ -2,7 +2,9 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**Travaux prévus.** Les chemins et les contrôles ci-dessous restent à réaliser.
+[Démarrer le service](../../backend/moderation-service/README.md) · [Architecture et responsabilités](../05-ARCHITECTURE.md)
+
+Le tableau indique le périmètre des dix Issues. Les réalisations vérifiées figurent dans le journal par Issue ci-dessous.
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -19,4 +21,12 @@
 
 ## Vérification prévue
 
-Depuis le futur service, `.\mvnw.cmd verify` vérifiera les règles et la persistance. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). Aucun scénario interservice n’a été exécuté.
+Depuis backend/moderation-service/, `.\mvnw.cmd verify` contrôle le démarrage. Les règles et la persistance suivront en #38 et #39. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). Aucun scénario interservice n’a été exécuté.
+
+## #37 • Initialisation du Moderation Service
+
+Le second service Spring Boot démarre indépendamment du Community Service. La vérification de cette première version ne demande ni base de données ni connexion à Keycloak.
+
+Compilation réussie et 1 test HTTP réussi. JaCoCo mesure 3 lignes couvertes sur 3 dans la classe de démarrage. Le JAR autonome répond 404 sur la racine du port 18084. Le processus de test a été arrêté.
+
+[Issue #37](https://github.com/mtbbuserr12/petite_maison_project/issues/37) · [Commit d6103ac](https://github.com/mtbbuserr12/petite_maison_project/commit/d6103ac) · [Fichiers, commandes et résultats](../preuves/05/37/README.md)

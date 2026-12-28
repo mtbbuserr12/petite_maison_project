@@ -416,3 +416,21 @@ Depuis frontend/, exécuter npm.cmd run build, npm.cmd run test:ci et npm.cmd ru
 Clavier, focus, formulaires et contrastes contrôlés sur les parcours testés. Un audit RGAA exhaustif et la validation du jury restent distincts de cette recette.
 
 > Voir docs/preuves/04/36/.
+
+# Partie 5 • Contrôles de la #37
+
+Initialisation du Moderation Service • 28/12/2026 • d6103ac
+
+Le second service Spring Boot démarre indépendamment du Community Service. La vérification de cette première version ne demande ni base de données ni connexion à Keycloak.
+
+## Reproduction
+
+Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify. Démarrer le JAR puis interroger la racine dans un autre terminal comme indiqué dans le README du service.
+
+## Résultats
+
+Compilation réussie et 1 test HTTP réussi. JaCoCo mesure 3 lignes couvertes sur 3 dans la classe de démarrage. Le JAR autonome répond 404 sur la racine du port 18084. Le processus de test a été arrêté.
+
+Le premier verify attendait des tests Failsafe absents. Leur configuration est reportée à la #39. La vérification échoue toujours si aucun test unitaire ne s’exécute. La couverture actuelle concerne uniquement le démarrage.
+
+> Preuves et fichiers dans docs/preuves/05/37/.
