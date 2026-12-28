@@ -2,10 +2,10 @@
   --inset: clamp(0.85rem, 2.2vw, 2.5rem);
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: var(--page-height);
   display: grid;
   align-items: center;
-  padding: clamp(4rem, 10vh, 10rem) 7.5vw;
+  padding: clamp(4rem, 8vh, 8rem) 7.5vw;
   background:
     linear-gradient(90deg, var(--night) 6%, transparent 62%),
     url('/manor.svg') right bottom / auto min(100%, 74vw) no-repeat,
@@ -22,14 +22,13 @@
 
 .copy {
   max-width: 46vw;
-  padding-bottom: 4vh;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 0 0 clamp(1.3rem, 3vw, 2.8rem);
+  margin: 0 0 clamp(1.2rem, 2vw, 2rem);
   color: var(--amber);
   font-size: clamp(0.75rem, 1vw, 1rem);
   font-weight: 650;
@@ -63,19 +62,39 @@ em {
 
 .intro {
   max-width: 39ch;
-  margin: clamp(1.3rem, 3vw, 2.8rem) 0 0;
+  margin: clamp(1.2rem, 2vw, 2rem) 0 0;
   font-size: clamp(1rem, 1.4vw, 1.4rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.actions a + a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration-color: var(--amber);
+}
+
+.actions a + a:hover {
+  color: var(--amber);
+}
+
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
   .cover {
     align-items: start;
-    padding: max(3.2rem, 9svh) 7vw min(108vw, 53svh);
+    padding: max(2.4rem, 5svh) 7vw min(94vw, 44svh);
     background:
-      linear-gradient(var(--night) 37%, transparent 51%),
-      url('/manor.svg') right bottom / auto min(138vw, 65svh) no-repeat,
+      linear-gradient(to top, transparent min(85vw, 39svh), var(--night) min(108vw, 53svh)),
+      url('/manor.svg') right bottom / auto min(120vw, 54svh) no-repeat,
       var(--night);
   }
 
@@ -85,6 +104,11 @@ em {
     text-align: center;
   }
 
+  .actions {
+    justify-content: center;
+    margin-top: 1.4rem;
+    gap: 0.25rem 1.6rem;
+  }
   .eyebrow {
     justify-content: center;
     gap: 0.55rem;

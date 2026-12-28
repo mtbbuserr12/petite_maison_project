@@ -1,0 +1,98 @@
+header {
+  position: relative;
+  z-index: 2;
+  min-height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 7.5vw;
+  border-bottom: 1px solid var(--line);
+}
+
+a,
+button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  gap: 0.65rem;
+}
+
+.brand {
+  font:
+    600 1.18rem/1.1 'Fraunces',
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+
+em {
+  display: block;
+  font-weight: 500;
+}
+
+svg,
+em,
+a:hover,
+.active {
+  color: var(--amber);
+}
+
+button {
+  display: none;
+  cursor: pointer;
+  font: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.85rem;
+  border-radius: 2rem;
+}
+
+nav {
+  display: flex;
+  gap: 2.5rem;
+  font-weight: 550;
+}
+
+.active {
+  box-shadow: inset 0 -2px;
+}
+
+@media (max-width: 52rem) {
+  header {
+    padding-inline: 5vw;
+    gap: 0.4rem;
+  }
+  .brand {
+    font-size: 1rem;
+    gap: 0.4rem;
+  }
+  .brand svg {
+    width: 2.1rem;
+  }
+  button {
+    display: flex;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.5rem 5vw 1rem;
+    background: var(--night);
+    box-shadow: 0 1rem 2rem #06091199;
+    border-block: 1px solid var(--line);
+  }
+  nav.open {
+    display: grid;
+    gap: 0.35rem;
+  }
+  nav a {
+    padding: 0.6rem 1rem;
+  }
+  nav a:hover,
+  .active {
+    background: var(--panel);
+    box-shadow: inset 3px 0;
+  }
+}

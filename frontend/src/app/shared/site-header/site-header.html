@@ -1,0 +1,66 @@
+<header
+  #header
+  (keydown.escape)="dismiss(toggle)"
+  (focusout)="closeOnExit(header, $event.relatedTarget)"
+>
+  <a
+    routerLink="/"
+    class="brand"
+    (click)="open.set(false)"
+    aria-label="La Petite Maison de l’Épouvante, accueil"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 48 52"
+      width="44"
+      height="48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M4 47V24a20 20 0 0 1 40 0v23ZM1 47h46M10 44V32h9v12m10 0V32h9v12M8 32l6-9 5 9m10 0 5-9 6 9M17 29l7-15 7 15M19 26v18m10 0V26M22 44v-6a2 2 0 0 1 4 0v6"
+      />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M16 10a6 6 0 1 0 6 9 7 7 0 0 1-6-9m17 1 1 4 4 1-4 1-1 4-1-4-4-1 4-1zM13 35h3v5h-3zm19 0h3v5h-3zm-9-9h2v5h-2z"
+      />
+    </svg>
+    <span>La Petite Maison <em>de l’Épouvante</em></span>
+  </a>
+  <button
+    #toggle
+    type="button"
+    aria-controls="primary"
+    [attr.aria-expanded]="open()"
+    (click)="open.set(!open())"
+  >
+    {{ open() ? 'Fermer' : 'Menu' }}
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+    >
+      <path [attr.d]="open() ? 'M4 4l12 12M4 16 16 4' : 'M2 5h16M2 10h16M2 15h16'" />
+    </svg>
+  </button>
+  <nav id="primary" aria-label="Navigation principale" [class.open]="open()">
+    @for (link of links; track link.path) {
+      <a
+        [routerLink]="'/' + link.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="open.set(false)"
+        >{{ link.label }}</a
+      >
+    }
+  </nav>
+</header>

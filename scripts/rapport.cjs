@@ -113,7 +113,9 @@ const html = '<!doctype html><meta charset="utf-8"><title>CESI · '+label+'</tit
 const file = path.join(work,'journal.html');
 fs.writeFileSync(file,html);
 const edge=path.join(process.env['ProgramFiles(x86)'],'Microsoft','Edge','Application','msedge.exe');
-const render=(...args)=>execFileSync(edge,['--headless','--disable-extensions','--disable-background-networking','--no-first-run','--user-data-dir='+path.join(work,'edge-'+process.pid),...args,pathToFileURL(file).href],{encoding:'utf8',timeout:90000,stdio:['ignore','pipe','pipe']});
+// Le DOM renvoyé par Edge inclut les captures encodées dans le HTML.
+const maxBuffer = Buffer.byteLength(html) + 1024 * 1024;
+const render=(...args)=>execFileSync(edge,['--headless','--disable-extensions','--disable-background-networking','--no-first-run','--user-data-dir='+path.join(work,'edge-'+process.pid),...args,pathToFileURL(file).href],{encoding:'utf8',maxBuffer,timeout:90000,stdio:['ignore','pipe','pipe']});
 const over=render('--dump-dom').match(/data-over="([^"]*)"/)?.[1];
 if(over!=='') throw Error('Vérifier la mise en page des fiches '+over);
 const pdf=path.join(work,name+'.pdf');

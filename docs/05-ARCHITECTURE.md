@@ -94,19 +94,25 @@ Le port 18080 est celui du lancement manuel. Les tests choisissent un port libre
 
 Le [contrat des annonces](contrats/annonces.yaml) définit la frontière HTTP et le [détail par Issue](parties/03-community.md) explique la séparation des responsabilités. En local, les clients techniques fonctionnent sur la boucle locale HTTP. Le déploiement cible conserve Nginx et HTTPS.
 
-## Partie 04 • Première page Angular (#29)
+## Partie 04 • Routage Angular (#29 et #30)
 
 ~~~mermaid
 flowchart LR
   B[Navigateur] -->|GET /| S[Serveur Angular local]
   S -->|HTML, JS, CSS et ressources locales| B
   subgraph Application Angular
-    A[App] --> R[RouterOutlet]
+    A[App] --> M[SiteHeader]
+    M -->|RouterLink| R[RouterOutlet]
+    A --> R
     R -->|chemin vide| H[Home]
+    R -->|annonces| L[Listings]
+    R -->|guide| G[Guide]
+    R -->|autre chemin| N[NotFound]
+    L & G & N --> P[PageLayout]
   end
   B --> A
 ~~~
 
-`src/main.ts` initialise le composant racine. Le routeur injecte Home dans la zone principale et choisit le titre de l’onglet suivant la configuration. Les ressources graphiques sont servies localement. Le serveur de développement utilise le port 4200 et les tests le port 4329.
+`src/main.ts` initialise le composant racine. La liste de navigation dans `app.routes.ts` alimente le menu et définit les routes avec leurs titres. Le routeur affiche la page dans la zone principale. App y déplace le focus après un changement de page. SiteHeader gère le menu repliable et PageLayout harmonise les titres et introductions des pages intérieures. Les ressources graphiques sont servies localement. Le serveur de développement utilise le port 4200 et les tests le port 4329.
 
-La #29 n’envoie aucune requête métier et ne gère aucun jeton. L’intégration OIDC avec PKCE est prévue en #31. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.
+La navigation de la #30 n’envoie aucune requête métier et ne gère aucun jeton. L’intégration OIDC avec PKCE est prévue en #31. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.

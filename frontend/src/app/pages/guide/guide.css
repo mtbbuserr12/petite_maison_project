@@ -1,0 +1,31 @@
+.questions {
+  margin: 0 auto 2rem;
+  max-width: 46rem;
+  text-align: left;
+}
+
+details {
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  margin-bottom: 0.85rem;
+  background: var(--panel);
+}
+
+summary {
+  cursor: pointer;
+  padding: 1.25rem;
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+
+summary::marker,
+summary:hover,
+details[open] summary {
+  color: var(--amber);
+}
+
+p {
+  margin: 0;
+  padding: 0 1.25rem 1.4rem;
+  line-height: 1.65;
+}

@@ -284,3 +284,23 @@ Les captures originales et la procédure de reproduction figurent dans docs/preu
 Le premier lancement local dans le bac à sable a échoué sur un refus d’accès. Les tests ont été rejoués sur le poste, puis après réinstallation à partir du verrou npm. Les captures ont conduit à rapprocher le manoir du texte sur téléphone.
 
 > Cette couverture concerne le premier écran uniquement. Les parcours US01 à US04, les contrôles clavier des composants interactifs, la gestion de session et la validation globale d’accessibilité restent à démontrer.
+
+# Partie 4 • Navigation et clavier
+
+28 décembre 2026 • Issue #30 • Interface publique
+
+## Critères d’acceptation
+
+| Critère | Vérification locale |
+|---|---|
+| Accueil et menus disponibles | Accueil et deux accès directs. Liens visibles sur ordinateur. Bouton de menu sur tablette et téléphone. Page courante indiquée. |
+| Navigation fonctionnelle | Liens, onglet, historique, questions dépliables et retour depuis une adresse inconnue. Tab et Entrée permettent de sauter le menu. Échap le ferme et rend le focus au bouton. |
+| Interface responsive | Edge en 1440 × 900, 768 × 1024 et 390 × 844. Aucun débordement horizontal détecté sur les pages testées. |
+
+## Résultats et limites
+
+Production compilée. Huit tests Vitest réussis et 102 lignes mesurées sur 103 couvertes. Le seuil de 80 % est atteint. Neuf tests Playwright réussis. Les analyses axe ne signalent aucune violation sur les états testés.
+
+Le menu a été rejoué trois fois sur téléphone après ajout d’une vérification de son ouverture avant la tabulation. Les commandes et les captures figurent dans docs/preuves/04/30/.
+
+> La liste réelle, la connexion et les autorisations restent à vérifier lors des Issues suivantes. Les contrôles automatisés ne couvrent pas toute l’expérience avec un lecteur d’écran.

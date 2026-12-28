@@ -1,3 +1,7 @@
-<main>
+<a class="skip" href="#content" (click)="$event.preventDefault(); content.focus()"
+  >Aller au contenu</a
+>
+<app-site-header />
+<main id="content" #content tabindex="-1">
   <router-outlet />
 </main>

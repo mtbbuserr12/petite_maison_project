@@ -7,7 +7,7 @@
 | [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, #15 ouverte |
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
-| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | En cours, [recette #29](preuves/04/29/README.md) |
+| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | En cours, [navigation #30](preuves/04/30/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | À réaliser |
 | [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
 
@@ -28,7 +28,7 @@
 
 ## Partie 04 • Accès direct
 
-[Initialisation Angular](parties/04-interface.md) · [Démarrage](../frontend/README.md) · [Captures et contrôles](preuves/04/29/README.md)
+[Initialisation Angular](parties/04-interface.md) · [Démarrage](../frontend/README.md) · [Première page #29](preuves/04/29/README.md) · [Navigation et clavier #30](preuves/04/30/README.md)
 
 ## Huit parcours métier
 

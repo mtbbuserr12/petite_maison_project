@@ -1,4 +1,27 @@
 :host {
   display: block;
-  min-height: 100svh;
+  --header-height: 5rem;
+}
+
+.skip {
+  position: absolute;
+  z-index: 3;
+  inset: 0.6rem auto auto 0.6rem;
+  background: var(--paper);
+  color: var(--night);
+  padding: 0.8rem 1rem;
+}
+
+.skip:not(:focus) {
+  transform: translateY(-160%);
+}
+
+main:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 52rem) {
+  :host {
+    --header-height: 4.5rem;
+  }
 }

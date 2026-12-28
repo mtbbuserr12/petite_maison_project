@@ -30,3 +30,5 @@ Depuis frontend/, utiliser npm.cmd ci, npm.cmd run build, npm.cmd run test:ci pu
 4. Si cette conversation se tient dans l’extension locale et que tu as pu agir dans le dossier, documente cette preuve. La seule présence de l’extension ne prouve pas une connexion. Renseigne `docs/02-SUIVI.md` puis vérifie la modification. N’annonce aucun test non exécuté. Arrête-toi avant la réalisation du bac à sable.
 
 Les étapes suivantes seront déclenchées par la demande de l’utilisatrice. Ne génère pas d’application complète par anticipation.
+
+Pour la navigation, maintenir ensemble les entrées du menu et les routes publiques dans frontend/src/app/app.routes.ts. Rejouer le parcours au clavier sur ordinateur, tablette et téléphone. Vérifier la page active, le retour du focus, le repli sur page inconnue et les captures avant de les archiver.
