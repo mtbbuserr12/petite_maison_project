@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Valider la publication puis gérer les annonces personnelles en #34. Voir docs/preuves/04/33/.
+Valider la propriété puis sécuriser l’accès HTTPS en #35. Voir docs/preuves/04/34/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 

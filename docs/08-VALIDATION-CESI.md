@@ -362,3 +362,21 @@ Depuis frontend/, lancer npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et n
 Le premier contrôle du retrait de la donnée de test appelait le statut Fetch comme une méthode. Le script lit désormais la propriété numérique. Ce retrait sert uniquement au nettoyage de la recette.
 
 > Voir docs/preuves/04/33/.
+
+# Partie 4 • Contrôles de la #34
+
+Mes annonces et contrôle de propriété • 28 décembre 2026
+
+Le membre retrouve ses annonces, modifie une publication et peut confirmer son retrait. Les annonces retirées et masquées restent dans son historique, sans commande de modification.
+
+## Reproduction
+
+Dans frontend/, exécuter npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et npm.cmd run test:e2e -- --workers=2. Pour le test réel, démarrer la recette à trois comptes puis exécuter node frontend/recette/session.cjs à la racine. Vérifier la modification publique, annuler le retrait avec Échap, le confirmer puis relire la fiche.
+
+## Résultats
+
+53 tests Angular et 27 scénarios Edge réussis. Couverture de 381 lignes sur 416 (91,58 %). Autre membre refusé sur PUT et DELETE (403). Propriétaire accepté (200 et 204), détail retiré en 404.
+
+Les deux cartes similaires viennent de deux essais. Le test utilise désormais l’identifiant et le titre visible pour distinguer la bonne carte du texte de confirmation. La recette réelle est exécutée séparément pour éviter un délai dépassé à la connexion.
+
+> Voir docs/preuves/04/34/.

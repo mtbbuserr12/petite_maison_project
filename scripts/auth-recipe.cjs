@@ -14,8 +14,8 @@ function docker(...args) {
   return execFileSync('docker', args, {encoding: 'utf8'}).trim();
 }
 
-function account(role) {
-  const username = 'pme-demo-' + role;
+function account(role, alias = role) {
+  const username = 'pme-demo-' + alias;
   const target = path.join(local, username + '.txt');
   if (!fs.existsSync(target)) {
     fs.writeFileSync(target, randomBytes(24).toString('base64url'), {flag: 'wx', mode: 0o600});
@@ -34,7 +34,7 @@ async function start() {
     fs.mkdirSync(local, {recursive:true});
     const clients = realm.clients.filter(c => c.clientId === config.resource && c.publicClient);
     if (clients.length !== 1) throw Error('Client public de recette manquant');
-    const users = ['membre','moderateur'].map(account);
+    const users = [account('membre'),account('moderateur'),account('membre','autre')];
     // Durée courte pour observer le renouvellement dans le navigateur.
     fs.writeFileSync(file, JSON.stringify({...realm, clients, users, accessTokenLifespan: 60}), {mode:0o600});
     docker('run','--rm','--detach','--name',name,'--publish','127.0.0.1:18082:8080',

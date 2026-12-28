@@ -29,6 +29,46 @@ p {
 [role] {
   margin-bottom: 1.5rem;
 }
-.action {
-  margin-bottom: 1.75rem;
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0 auto 1.6rem;
+}
+app-listing-card .tools {
+  justify-content: flex-start;
+  margin: 0;
+}
+.secondary {
+  background: none;
+  min-height: 44px;
+  text-decoration: underline;
+  color: var(--paper);
+}
+dialog {
+  background: var(--panel);
+  color: var(--paper);
+  width: min(90vw, 29rem);
+  padding: 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--amber);
+}
+dialog::backdrop {
+  background: #050916cc;
+}
+dialog h3 {
+  margin: 0;
+  font:
+    600 1.55rem 'Fraunces',
+    Georgia,
+    serif;
+}
+dialog p {
+  margin: 1rem 0;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }

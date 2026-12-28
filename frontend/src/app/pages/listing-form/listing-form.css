@@ -96,3 +96,9 @@ button:disabled {
 .success a {
   margin: 0.75rem;
 }
+.cancel {
+  background: none;
+  color: var(--amber);
+  min-height: 44px;
+  text-decoration: underline;
+}

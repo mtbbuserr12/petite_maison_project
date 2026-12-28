@@ -42,3 +42,9 @@ test('la publication exige une connexion', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Connectez-vous');
   await expect(page.locator('form')).toHaveCount(0);
 });
+
+test('les annonces personnelles exigent une connexion', async ({ page }) => {
+  await page.goto('/mes-annonces');
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('alert')).toContainText('Connectez-vous');
+});

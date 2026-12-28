@@ -17,6 +17,7 @@ import { PageLayout } from '../../shared/page-layout/page-layout';
           <p>{{ role === 'membre' ? 'Membre' : 'Modérateur' }}</p>
         }
         @if (session.roles().includes('membre')) {
+          <p><a routerLink="/mes-annonces">Mes annonces</a></p>
           <p><a routerLink="/publier">Publier une annonce</a></p>
         }
         <button

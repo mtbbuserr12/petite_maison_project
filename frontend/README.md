@@ -72,3 +72,9 @@ node -e "require('./scripts/community.cjs').start(18083).stdout.pipe(process.std
 ~~~
 
 Arrêter ce processus avant le scénario automatisé, qui utilise lui-même 18083. Le script de test crée une annonce fictive et la retire à la fin de la vérification.
+
+## Mes annonces (#34)
+
+Choisir « Mes annonces » depuis la liste ou la session. Le serveur identifie le membre à partir du jeton. L’historique conserve les annonces retirées et masquées. Sur une publication active, choisir « Modifier » puis « Enregistrer ». « Retirer » ouvre une boîte de confirmation. Échap ou Annuler laisse la publication en ligne.
+
+La recette automatisée ajoute `pme-demo-autre`, un deuxième membre fictif. Si l’instance temporaire de la #31 tourne encore avec deux comptes, arrêter uniquement `pme-auth-recette` puis relancer `node scripts/auth-recipe.cjs` depuis la racine. Le scénario vérifie les refus du serveur pour l’autre membre et les succès du propriétaire sur la seule annonce du test.

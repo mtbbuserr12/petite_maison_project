@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 à #32 fusionnées, #33 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 à #33 fusionnées, #34 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -86,3 +86,11 @@ Depuis Ma session ou Annonces, un membre peut proposer un don ou un échange. Le
 Dans `frontend/src/app/`, `pages/listing-form/` utilise Reactive Forms et des libellés accessibles. `listings/listing-api.ts` envoie le POST. `app.routes.ts` réserve /publier au rôle membre et `auth/session.ts` quitte les pages privées à l’expiration. Les tests de `auth/session.spec.ts` contrôlent les deux types, le double clic et la conservation des champs après un refus.
 
 [Procédure et résultats](../preuves/04/33/README.md)
+
+## #34 • Mes annonces et contrôle de propriété
+
+Le membre retrouve ses annonces, modifie une publication et peut confirmer son retrait. Les annonces retirées et masquées restent dans son historique, sans commande de modification.
+
+Sous `frontend/src/app/`, `app.routes.ts` protège /mes-annonces. `listings/listing-api.ts` appelle mine, PUT et DELETE. Les pages `pages/listings/` et `pages/listing-form/` réutilisent la pagination et la validation de la création. `pages/session-page/` donne accès à la liste privée. `scripts/auth-recipe.cjs` fournit le second compte membre, distinct du modérateur.
+
+[Procédure et résultats](../preuves/04/34/README.md)
