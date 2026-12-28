@@ -54,15 +54,65 @@ async function verifyOtherMember(browser, item) {
   }
 }
 
+async function verifyVisitor(browser, item) {
+  stage = 'lecture anonyme en format mobile';
+  const context = await browser.newContext({
+    baseURL,
+    locale: 'fr-FR',
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/annonces');
+    const link = page.locator('a[href="/annonces/' + item.id + '"]');
+    await link.press('Enter');
+    await expect(page.getByRole('heading', { name: item.title, exact: true })).toBeVisible();
+    await expect(page.getByRole('article')).toContainText('Échange');
+    await expect(page.getByRole('article')).toContainText(item.description);
+    await expect(page.getByRole('button', { name: 'Modifier' })).toHaveCount(0);
+    await page.screenshot({ path: path.join(output, 'visitor.png'), fullPage: true });
+    await page.getByText('Retour aux annonces').press('Enter');
+    await expect(link).toBeVisible();
+    console.log('Visiteur mobile, fiche et retour au clavier vérifiés.');
+  } finally {
+    await context.close();
+  }
+}
+
+async function verifyInvalidPost(token) {
+  stage = 'validation de la publication côté serveur';
+  const url = baseURL + '/api/listings';
+  for (const status of [401, 400]) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (status === 400) headers.Authorization = 'Bearer ' + token;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers,
+      redirect: 'error',
+      body: JSON.stringify({ title: '   ', type: 'DON' }),
+    });
+    console.log('POST avec titre vide, HTTP ' + response.status);
+    if (response.status !== status) throw Error();
+  }
+}
+
 async function publish(page, browser) {
   stage = 'publication';
   await page.getByRole('link', { name: 'Publier une annonce' }).click();
   const title = 'Le cabinet des ombres';
   await page.getByLabel('Titre (obligatoire)').fill('   ');
-  await page.getByRole('button', { name: 'Publier' }).click();
+  await page.locator('#title').press('Enter');
   await expect(page.getByRole('alert')).toContainText('titre');
+  await expect(page.locator('#title')).toHaveAccessibleDescription(/Indiquez un titre/);
+  await expect(page.locator('#title')).toHaveAttribute('aria-invalid', 'true');
+  await page.screenshot({ path: path.join(output, 'invalid.png'), fullPage: true });
   await page.getByLabel('Titre (obligatoire)').fill(title);
-  await page.getByLabel('Échange', { exact: true }).check();
+  await page.getByLabel('Don', { exact: true }).press('ArrowRight');
+  await expect(page.getByLabel('Échange', { exact: true })).toBeChecked();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#title')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('textarea')).toBeFocused();
   await page
     .locator('textarea')
     .fill('Roman illustré en bon état, à échanger contre un recueil de nouvelles.');
@@ -72,6 +122,8 @@ async function publish(page, browser) {
     console.log(audit.violations.map((v) => v.id));
     throw Error();
   }
+  if (!audit.passes.some((rule) => rule.id === 'color-contrast')) throw Error();
+  console.log('Libellé, erreur de titre, clavier et contraste du formulaire vérifiés.');
   const posted = page.waitForResponse(
     (r) => r.request().method() === 'POST' && r.url() === baseURL + '/api/listings',
   );
@@ -86,6 +138,7 @@ async function publish(page, browser) {
   await page.getByText('Toutes les annonces').click();
   await expect(page.locator('a[href="/annonces/' + item.id + '"]')).toBeVisible();
   console.log('Publication 201, confirmation et visibilité vérifiées.');
+  await verifyVisitor(browser, item);
   await verifyOtherMember(browser, item);
   stage = 'gestion personnelle';
   await page.getByRole('link', { name: 'Mes annonces' }).click();
@@ -113,8 +166,10 @@ async function publish(page, browser) {
   await remove.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Annuler' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await expect(remove).toBeFocused();
   await remove.click();
   await page.screenshot({ path: path.join(output, 'withdraw.png'), fullPage: true });
   const auditDialog = await new AxeBuilder({ page }).analyze();
@@ -206,10 +261,12 @@ async function verify(browser, role) {
   }
   stage = 'autorisation Spring ' + role;
   // Transfert en mémoire vers la seule API de recette. Aucun corps de réponse journalisé.
+  const token = (await response.json()).access_token;
+  if (member) await verifyInvalidPost(token);
   const result = await fetch(apiURL, {
     redirect: 'error',
     headers: {
-      Authorization: 'Bearer ' + (await response.json()).access_token,
+      Authorization: 'Bearer ' + token,
     },
   });
   console.log('Session ' + role + ', GET mine, HTTP ' + result.status);

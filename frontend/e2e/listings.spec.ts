@@ -68,3 +68,29 @@ test('chargement, indisponibilité, liste vide et détail retiré', async ({ pag
   await page.goto('/annonces/' + items[0].id);
   await expect(page.getByRole('alert')).toContainText('introuvable');
 });
+
+test('réessayer au clavier puis ouvrir la fiche sans débordement', async ({ page }) => {
+  let failed = false;
+  await page.route('**/api/listings**', (route) => {
+    if (!failed) {
+      failed = true;
+      return route.fulfill({ status: 503 });
+    }
+    const detail = route.request().url().endsWith(items[0].id);
+    return route.fulfill({ json: detail ? items[0] : [items[0]] });
+  });
+  await page.goto('/annonces');
+  const retry = page.getByRole('button', { name: 'Réessayer' });
+  await expect(page.getByRole('alert')).toBeVisible();
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  const link = page.getByRole('link', { name: /Voir l’annonce Le grimoire/ });
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: items[0].title })).toBeVisible();
+  await expect(page.getByText(items[0].description!)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(audit.violations.map((v) => v.id)).toEqual([]);
+  expect(audit.passes.some((r) => r.id === 'color-contrast')).toBe(true);
+});
