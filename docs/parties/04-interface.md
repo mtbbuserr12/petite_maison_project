@@ -17,6 +17,8 @@
 
 ## #29 • Initialisation et architecture
 
+[Commit 2403010](https://github.com/mtbbuserr12/petite_maison_project/commit/2403010) · [PR #69](https://github.com/mtbbuserr12/petite_maison_project/pull/69) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52275928671)
+
 Le 28 décembre 2026, la clôture des dix Issues de la partie 03 et la [CI de main](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52273783543) ont permis de créer `feature/29-init-angular` depuis `b4e235d`. L’objectif est de rendre une page Angular accessible sans dépendre de la disponibilité de PostgreSQL, de Keycloak ou du Community Service.
 
 ### Étapes et fichiers

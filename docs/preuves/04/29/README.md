@@ -1,6 +1,12 @@
-# #29 • Recette de l’initialisation Angular
+# Issue #29 • Recette de l’initialisation Angular
 
 Le 28 décembre 2026, sur la branche `feature/29-init-angular` issue de [b4e235d](https://github.com/mtbbuserr12/petite_maison_project/commit/b4e235d). [Fiche de réalisation](../../../parties/04-interface.md) · [Commandes reproductibles](../../../../frontend/README.md).
+
+[Commit 2403010](https://github.com/mtbbuserr12/petite_maison_project/commit/2403010) · [PR #69](https://github.com/mtbbuserr12/petite_maison_project/pull/69) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52275928671)
+
+Les tâches Interface Angular et verify ont réussi sur le [push](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52275917971) et la PR du commit applicatif. Les artefacts frontend-reports et community-reports contiennent respectivement les résultats Angular et Java. La tâche de reprise historique est réservée à la #27.
+
+Le serveur de développement a également répondu 200 sur 127.0.0.1:4200. Edge a confirmé le titre « La Petite Maison de l’Épouvante · Local ». Les captures ci-dessous concernent la configuration de production.
 
 ## Critères d’acceptation vérifiés localement
 

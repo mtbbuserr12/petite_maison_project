@@ -517,7 +517,7 @@ Le workflow est introduit en #27. Les huit commits précédents ont été testé
 
 # Partie 4 • Premier écran Angular
 
-28 décembre 2026 • Issue #29 • Branche feature/29-init-angular
+28 décembre 2026 • Issue #29 • feature/29-init-angular • 2403010 • PR #69
 
 ## De main au navigateur
 
@@ -531,4 +531,4 @@ Depuis frontend/, npm.cmd ci installe les versions du verrou, npm.cmd run build 
 
 Les deux tests Vitest et les trois contrôles Playwright réussissent. Les captures tablette et téléphone sont dans docs/preuves/04/29/. La page permet de présenter le projet et de vérifier le rendu. Le menu et la gestion des annonces arriveront dans les Issues suivantes.
 
-> Prochaine action • Vérifier la PR et attendre sa validation. La navigation sera traitée dans la #30 après fusion.
+> GitHub Actions • Vérifications Java et Angular réussies sur la PR #69 du commit 2403010. Attendre la validation de la fusion avant la navigation en #30.
