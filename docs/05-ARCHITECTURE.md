@@ -7,10 +7,10 @@ Les deux vues du [fichier Draw.io](PME-Microservices.drawio) font référence. L
 ```mermaid
 flowchart TB
   U["Navigateur · Angular"] -->|HTTPS| N["Nginx · site et routage"]
-  U -->|Connexion OpenID Connect| K["Keycloak"]
+  N -->|Connexion OpenID Connect| K["Keycloak"]
   N -->|/api/listings| A["Annonces · community-service"]
-  N -->|/api/reports| M["Modération · moderation-service"]
-  M -->|REST interne protégé · masquer| A
+  N -.->|/api/reports en partie 05| M["Modération · moderation-service"]
+  M -.->|REST interne protégé · masquer| A
   subgraph PG["PostgreSQL · une instance"]
     DA[("Annonces")]
     DM[("Modération")]
@@ -143,7 +143,7 @@ sequenceDiagram
     K-->>A: Retour à la racine
 ~~~
 
-Le client public `pme-angular` n’a aucun secret. Les origines et les retours sont limités à 127.0.0.1 ou localhost sur le port 4200. La route `/session` est réservée aux rôles de realm `membre` et `moderateur`. Le serveur reste responsable des droits. La lecture des annonces personnelles exige spécifiquement `membre`.
+Le client public `pme-angular` n’a aucun secret. En développement, les origines et les retours sont limités à 127.0.0.1 ou localhost sur le port 4200. La recette intégrée utilise uniquement https://localhost:18443. La route `/session` est réservée aux rôles de realm `membre` et `moderateur`. Le serveur reste responsable des droits. La lecture des annonces personnelles exige spécifiquement `membre`.
 
 L’intercepteur Angular limite ses ajouts de jeton aux chemins relatifs du contrat des annonces. Pour la #31, le test local contrôle le contrat sur une instance Spring temporaire distincte. Voir la [recette OIDC](preuves/04/31/README.md).
 

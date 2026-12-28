@@ -398,3 +398,21 @@ Depuis la racine, suivre « Démarrer en HTTPS » dans frontend/README.md. Exéc
 Le premier POST Keycloak a reçu 403. La politique strict-origin conserve l’origine du formulaire. Les origines opaques et étrangères restent refusées. Certificat auto-signé de recette.
 
 > Voir docs/preuves/04/35/.
+
+# Partie 4 • Contrôles de la #36
+
+Validation des parcours US01 à US04 • 28 décembre 2026
+
+La recette associe un visiteur, un propriétaire, un second membre et un modérateur. Elle distingue le comportement de l’écran des droits réellement appliqués par Spring.
+
+## Reproduction
+
+Depuis frontend/, exécuter npm.cmd run build, npm.cmd run test:ci et npm.cmd run test:e2e -- --workers=2. Depuis la racine, suivre la recette HTTPS de frontend/README.md et relancer node frontend/recette/session.cjs --https.
+
+## Résultats
+
+53 tests Angular, 30 scénarios Edge et 21 tests Java réussis. Lignes couvertes à 91,58 % et 97,54 % respectivement pour Angular et Java. Titre invalide 400, anonyme 401, autre membre 403. Création 201, modification 200, retrait 204 et fiche retirée 404.
+
+Clavier, focus, formulaires et contrastes contrôlés sur les parcours testés. Un audit RGAA exhaustif et la validation du jury restent distincts de cette recette.
+
+> Voir docs/preuves/04/36/.

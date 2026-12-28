@@ -632,3 +632,19 @@ Le navigateur utilise une seule origine HTTPS sur localhost:18443. Seul Nginx es
 Le premier POST Keycloak a reçu 403. La politique strict-origin conserve l’origine du formulaire. Les origines opaques et étrangères restent refusées. Certificat auto-signé de recette.
 
 > Procédure et preuves dans docs/preuves/04/35/.
+
+# Partie 4 • Validation des parcours US01 à US04
+
+28 décembre 2026 • Issue #36 • feature/36-validate-frontend
+
+La recette associe un visiteur, un propriétaire, un second membre et un modérateur. Elle distingue le comportement de l’écran des droits réellement appliqués par Spring.
+
+![Erreur de titre annoncée et focus visible](../preuves/04/36/invalid.png)
+
+## Recette
+
+53 tests Angular, 30 scénarios Edge et 21 tests Java réussis. Lignes couvertes à 91,58 % et 97,54 % respectivement pour Angular et Java. Titre invalide 400, anonyme 401, autre membre 403. Création 201, modification 200, retrait 204 et fiche retirée 404.
+
+Clavier, focus, formulaires et contrastes contrôlés sur les parcours testés. Un audit RGAA exhaustif et la validation du jury restent distincts de cette recette.
+
+> Procédure et preuves dans docs/preuves/04/36/.

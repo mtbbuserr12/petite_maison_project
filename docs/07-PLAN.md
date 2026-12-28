@@ -8,19 +8,19 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. La #31 traite la connexion et les rôles. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
+La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. Les #31 à #35 relient la session, les annonces et le routage HTTPS. La #36 rassemble les contrôles métier. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
 Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Vérifier ensemble les quatre parcours en #36. Voir docs/preuves/04/35/.
+Après validation, préparer la partie 05 à partir de la #37. Voir docs/preuves/04/36/.
 
-> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
+> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
 # Arborescence cible • un seul dépôt
 
-Le service Annonces existe. Les éléments des parties 04 à 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
+Le service Annonces, Angular et le projet Compose HTTPS existent. Les éléments des parties 05 et 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
 
 ~~~text
 petite_maison_project/
@@ -31,7 +31,7 @@ petite_maison_project/
     PME-Microservices.drawio   PME-Contexte-et-plan.pdf
     suivi/Journal.md   suivi/Journal.pdf   suivi/Guide.md   suivi/Guide.pdf
     contrats/annonces.yaml   contrats/moderation.yaml
-    preuves/<etape>/<commit>/bilan.md
+    preuves/03/bilan.md   preuves/04/<issue>/README.md
     preuves/06/<commit>/audit.md   preuves/06/<commit>/remediations.md
     soutenance/scenario.md   soutenance/competences.md
   scripts/diagnostic.cjs   essai-keycloak.cjs   rapport.cjs
@@ -40,12 +40,12 @@ petite_maison_project/
     moderation-service/    # Modération, étape 5
   frontend/
     package.json   package-lock.json   angular.json   tsconfig.json
-    Dockerfile   .dockerignore   public/config.json
+    public/config.json   e2e/   recette/
     src/main.ts   src/index.html   src/styles.css
     src/app/app.config.ts   src/app/app.routes.ts
-    src/app/auth/   src/app/listings/   src/app/reports/
+    src/app/auth/   src/app/listings/   src/app/pages/   src/app/shared/
   infra/
-    compose.yaml   .env.example   postgres/init.sql
+    compose.yaml   compose.https.yaml   .env.example   postgres/init.sql
     keycloak/realm-pme.json   nginx/default.conf
     k8s/base/   k8s/overlays/minikube/
     monitoring/prometheus.yml
@@ -279,14 +279,14 @@ node frontend/recette/session.cjs --https
 
 Vérifier la syntaxe, les origines, le certificat et le routage puis les parcours réels dans Edge. Utiliser uniquement les comptes fictifs du realm isolé.
 
-## Parcours à réaliser avec deux membres distincts
+## Parcours à reproduire avec deux membres distincts
 
 | Test | Ce que l’on doit observer |
 |---|---|
 | Visiteur anonyme | Liste paginée et détail disponibles, publication sans jeton à 401 |
-| Alice connectée | Création 201 puis modification autorisée de son annonce |
-| Noé connecté | Modification et retrait de l’annonce d’Alice à 403, contenu inchangé |
-| Alice retire l’annonce | Disparition de la liste publique, détail à 404 |
+| Propriétaire connecté | Création 201 puis modification autorisée de son annonce |
+| Autre membre connecté | Modification et retrait de l’annonce du propriétaire à 403, contenu inchangé |
+| Le propriétaire retire l’annonce | Disparition de la liste publique, détail à 404 |
 | Clavier et mobile | Ordre du focus, libellés, erreurs annoncées, contrastes et absence de défilement horizontal injustifié |
 
 Les tests d’autorisation doivent aussi appeler directement l’API. Cacher un bouton ne prouve pas la sécurité. Documenter les tailles d’écran et les anomalies d’accessibilité. Rejouer chaque échec après correction.

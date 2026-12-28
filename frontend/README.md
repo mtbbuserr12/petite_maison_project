@@ -114,3 +114,5 @@ Le premier contrôle attend jusqu’à quatre minutes en cas de réponse tempora
 Se connecter avec pme-demo-membre, pme-demo-autre ou pme-demo-moderateur. Saisir soi-même la valeur locale du fichier correspondant dans .local/auth-recette/ (nom du compte suivi de .txt). Ne pas la partager. Fermer la fenêtre puis rejouer automatiquement le parcours dans le même terminal avec `node frontend/recette/session.cjs --https`. L’annonce de test est retirée à la fin.
 
 Dans le terminal qui définit $c, `docker @c stop` arrête uniquement cette démonstration et conserve ses données. Pour la reprendre, lancer `docker @c up -d`. Fermer le terminal dédié après les essais pour limiter la confiance Node à cette session.
+
+[Recette finale par profil et preuves de la #36](../docs/preuves/04/36/README.md) · [Architecture et séquence de connexion PKCE](../docs/05-ARCHITECTURE.md)
