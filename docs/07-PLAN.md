@@ -1,4 +1,4 @@
-# Bilan et feuille de route • 18 décembre 2026
+# Bilan et feuille de route • 27 décembre 2026
 
 Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et les tâches à venir. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
 
@@ -8,15 +8,15 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-Avant cette revue, dix commits jusqu’à 5e0b2fe. Le journal a été ajouté en a1c9d30, puis le guide en 0e85026. Le dépôt contient les documents et trois scripts Node.js. Aucun service Spring, site Angular, manifeste applicatif ou workflow CI à ce stade.
+La branche de la #19 part des 11 commits de main jusqu’à 23a4336. Le Community Service démarre localement. Angular, les manifestes applicatifs et la CI restent à construire.
 
 Poste validé → Laboratoire validé → Première règle métier → Parcours utilisateur
 
 ## Prochaine action vérifiable
 
-Rapprocher la grille de la matrice dès réception. Premier jalon technique proposé : uniquement Annonces, son Wrapper et le test du titre vide. PostgreSQL viendra après ce résultat. Aucun test Java exécuté.
+Rapprocher la grille de la matrice dès réception. Après revue et intégration de la #19, tester le titre vide dans la #20. PostgreSQL viendra ensuite.
 
-> Convention de lecture : les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Les étapes 3 à 6 sont des procédures futures. Créer les fichiers indiqués avant de lancer les commandes qui les utilisent. Si une vérification échoue, arrêter la séquence et noter le test à rejouer.
+> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de 3B, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
 # Arborescence cible • un seul dépôt
 
@@ -62,7 +62,7 @@ Le contrat HTTP appartient au service qui le fournit. Les exemples Bruno l’exe
 
 # Structure de chaque API Spring Boot
 
-Même convention dans les deux services. Remplacer MODULE par community ou moderation et adapter les noms des classes au métier. Les fichiers de configuration et les classes ci-dessous restent à créer.
+Structure cible des deux API. Remplacer MODULE par community ou moderation. La #19 fournit les packages du premier service, son point d’entrée, sa configuration et son test de contexte.
 
 ~~~text
 backend/<service>/
@@ -127,7 +127,7 @@ git rev-parse HEAD
 | JDK, compilateur, Node et npm | Java 21.0.13.1, Node 24.22.3, npm 11.19.1 | Conserver ces installations |
 | Docker et WSL | Serveur Linux 29.10.2, mode WSL 2 | Surveiller la mémoire |
 | Git et Codex | Travail local et envois GitHub vérifiés | Garder la signature locale noreply |
-| Maven | Aucun Wrapper dans le dépôt initial | Le créer avec le service à l’étape 3 |
+| Maven | Absent au diagnostic initial | Wrapper du Community Service vérifié en 3A |
 
 Le premier diagnostic restreint a renvoyé 1. La reprise sur le poste a donné 11 sur 11. Un premier push a demandé une connexion interactive, ensuite effectuée. Le mode précis de connexion à ChatGPT reste non documenté.
 
@@ -168,26 +168,18 @@ Contrôler d’abord la mémoire, le pod HTTP et la disponibilité du port 18443
 
 # Étape 3 • premier test Annonces
 
-## 3A. Préparer uniquement le service propriétaire
+## 3A. Vérifier le Community Service • #19
 
-Objectif US03 : empêcher la création d’un don sans titre. Commencer depuis main propre. Les lignes ci-dessous proposent de télécharger un squelette Spring Initializr. Avant l’exécution, contrôler les versions et les identifiants disponibles. Ne jamais extraire sur un dossier existant.
+Le projet Maven existe dans backend/community-service. Spring Initializr a fourni le Wrapper et le squelette Web MVC. Le package racine fr.cesi.pme.community regroupe les cinq packages prévus par l’architecture.
 
 ~~~powershell
 git status --short --branch
-git switch -c feature/us03-titre-obligatoire
-New-Item -ItemType Directory -Force .local,backend
-if (Test-Path backend/community-service) { throw "Dossier existant" }
-$u = 'https://start.spring.io/starter.zip?type=maven-project'
-$u += '&language=java&javaVersion=21&groupId=fr.cesi.pme'
-$u += '&artifactId=community-service&packageName=fr.cesi.pme.community'
-$u += '&dependencies=web,validation'
-Invoke-WebRequest -Uri $u -OutFile .local/annonces.zip
-Expand-Archive .local/annonces.zip backend/community-service
 Set-Location backend/community-service
 .\mvnw.cmd -v
+.\mvnw.cmd verify
 ~~~
 
-Créer la branche une seule fois. La demande télécharge le projet Maven. Contrôler le pom, la version de Spring Boot, les scripts Wrapper et leur provenance avant exécution. Le Wrapper doit afficher Java 21. Conserver les versions effectivement retenues dans Git et le suivi.
+Attendu avec Java 21 et Maven 3.10.2 • Un test de contexte réussi et un JAR exécutable dans target. Voir le README du service pour le démarrage. Rester dans ce dossier pour les tests de 3B.
 
 ## 3B. Démontrer la règle avant la base
 

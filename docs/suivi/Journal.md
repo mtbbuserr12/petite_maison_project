@@ -4,7 +4,7 @@ Journal technique • De la conception à la validation de la V1
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles. Bilan en page 2. Les fiches historiques retracent les essais du 17 décembre 2026 jusqu’au commit caafd09.
 
-Poste vérifié → Dépôt synchronisé → Identité testée → API à construire
+Poste vérifié → Dépôt synchronisé → Identité testée → Service Annonces initialisé
 
 ## Résultats de la première édition
 
@@ -461,6 +461,6 @@ Le générateur compare le nombre de fiches au nombre de pages PDF et signale le
 
 ## Prochaine étape · à réaliser
 
-US03 : écrire un test JUnit pour le titre vide, implémenter la règle dans le domaine Annonces, puis vérifier sa traduction en 400 par l’API. Le Wrapper Maven, PostgreSQL, Flyway et GitHub Actions seront introduits avec les validations correspondantes.
+Le 27 décembre 2026, le test de contexte et le démarrage du JAR ont réussi sur la branche de la #19. Voir la fiche de validation en partie 3. Après revue et intégration, la #20 couvrira le titre vide dans le domaine. La réponse HTTP 400 sera vérifiée avec l’API.
 
 > Cette édition synthétise les opérations vérifiables. Certains blocs ont été regroupés ou reformattés pour être réutilisables. Aucun secret, jeton ou chemin personnel ne doit figurer dans les preuves.
