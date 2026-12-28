@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { environment } from '../environments/environment';
 import { requireRole } from './auth/role-guard';
+import { ListingForm } from './pages/listing-form/listing-form';
 import { SessionPage } from './pages/session-page/session-page';
 import { Guide } from './pages/guide/guide';
 import { Home } from './pages/home/home';
@@ -22,9 +23,17 @@ export const routes: Routes = [
   })),
   {
     path: 'session',
+    data: { private: true },
     component: SessionPage,
     canActivate: [requireRole('membre', 'moderateur')],
     title: 'Ma session | ' + siteTitle,
+  },
+  {
+    path: 'publier',
+    component: ListingForm,
+    canActivate: [requireRole('membre')],
+    data: { private: true },
+    title: 'Publier une annonce | ' + siteTitle,
   },
   { path: 'annonces/:id', component: Listings, title: 'Détail de l’annonce | ' + siteTitle },
   { path: '**', component: NotFound, title: 'Page introuvable | ' + siteTitle },

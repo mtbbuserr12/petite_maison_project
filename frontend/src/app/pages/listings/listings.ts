@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, Subject, switchMap } from 'rxjs';
 import { ListingApi, listingError, pageSize } from '../../listings/listing-api';
+import { Session } from '../../auth/session';
 import { ListingCard } from '../../listings/listing-card';
 import { PageLayout } from '../../shared/page-layout/page-layout';
 
@@ -13,6 +14,7 @@ import { PageLayout } from '../../shared/page-layout/page-layout';
   styleUrl: './listings.css',
 })
 export class Listings {
+  protected readonly session = inject(Session);
   private readonly api = inject(ListingApi);
   private readonly route = inject(ActivatedRoute);
   protected readonly id = this.route.snapshot.paramMap.get('id');

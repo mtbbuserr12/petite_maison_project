@@ -7,6 +7,9 @@
       : 'Livres, jeux et objets de collection à donner ou à échanger, du plus récent au plus ancien.'
   "
 >
+  @if (!id && session.roles().includes('membre')) {
+    <p><a routerLink="/publier" class="action">Publier une annonce</a></p>
+  }
   @if (data.loading) {
     <p role="status">Chargement en cours…</p>
   } @else if (data.error) {

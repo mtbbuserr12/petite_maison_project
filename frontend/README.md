@@ -61,3 +61,14 @@ Sous Windows, Playwright utilise Microsoft Edge installé. Sous Linux, installer
 Les résultats locaux sont dans `coverage/` et `test-results/`. Les captures sélectionnées et le relevé de recette figurent dans [les preuves CESI](../docs/preuves/04/30/README.md). La CI conserve les fichiers générés dans l’artefact frontend-reports.
 
 Les illustrations SVG sont propres au projet. La police Fraunces est distribuée localement via @fontsource/fraunces sous licence SIL Open Font License. Aucun appel à un service de polices externe n’est requis.
+
+## Publier avec un compte membre (#33)
+
+Dans « Ma session » ou « Annonces », choisir « Publier une annonce ». Sélectionner Don ou Échange, indiquer un titre non vide et, si nécessaire, une description. Un message confirme la création et donne accès à la fiche. Le profil modérateur seul ne peut pas publier. Pour tester avec le proxy de recette, démarrer Spring depuis la racine dans un terminal dédié.
+
+~~~powershell
+$env:COMMUNITY_ISSUER = 'http://127.0.0.1:18082/realms/pme'
+node -e "require('./scripts/community.cjs').start(18083).stdout.pipe(process.stdout)"
+~~~
+
+Arrêter ce processus avant le scénario automatisé, qui utilise lui-même 18083. Le script de test crée une annonce fictive et la retire à la fin de la vérification.

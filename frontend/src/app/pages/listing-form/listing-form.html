@@ -1,0 +1,60 @@
+<app-page-layout
+  heading="Publier une annonce"
+  intro="Donnez ou échangez un objet avec les autres membres."
+>
+  @if (saved(); as listing) {
+    <div class="success">
+      <h2><span role="status">Votre annonce est publiée.</span></h2>
+      <p>{{ listing.title }}</p>
+      <a class="action" [routerLink]="['/annonces', listing.id]">Voir mon annonce</a>
+      <a routerLink="/annonces">Toutes les annonces</a>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <fieldset [disabled]="pending()">
+        <legend>Type d’annonce</legend>
+        <div class="choices">
+          <label><input type="radio" formControlName="type" value="DON" /> Don</label>
+          <label><input type="radio" formControlName="type" value="ECHANGE" /> Échange</label>
+        </div>
+        <label for="title">Titre (obligatoire)</label>
+        @let invalid = form.controls.title.invalid && form.controls.title.touched;
+        <input
+          id="title"
+          formControlName="title"
+          required
+          placeholder="Ex. Collection de fanzines"
+          [attr.aria-invalid]="invalid"
+          [attr.aria-describedby]="invalid ? 'title-error' : null"
+        />
+        @if (invalid) {
+          <p id="title-error" role="alert">
+            Indiquez un titre contenant au moins un caractère autre qu’un espace.
+          </p>
+        }
+        <label for="description">Description (facultative)</label>
+        <textarea
+          id="description"
+          rows="4"
+          formControlName="description"
+          aria-describedby="hint"
+          [placeholder]="
+            form.controls.type.value === 'DON'
+              ? 'Précisez l’état et l’édition de votre objet.'
+              : 'Précisez aussi ce que vous souhaitez en retour.'
+          "
+        ></textarea>
+        <p id="hint">L’annonce est publique. Gardez vos coordonnées privées.</p>
+        @if (message()) {
+          <p role="alert">{{ message() }}</p>
+        }
+        <div class="controls">
+          <button type="submit" class="action">
+            {{ pending() ? 'Envoi en cours…' : 'Publier' }}
+          </button>
+          <a routerLink="/annonces">Annuler</a>
+        </div>
+      </fieldset>
+    </form>
+  }
+</app-page-layout>

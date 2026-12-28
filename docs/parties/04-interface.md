@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 à #31 fusionnées, #32 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 à #32 fusionnées, #33 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -78,3 +78,11 @@ Un visiteur peut parcourir les publications, ouvrir une fiche et retrouver sa pa
 Dans `frontend/src/app/`, `listings/listing-api.ts` traduit le contrat HTTP. `listing-card.*` affiche la carte ou la fiche. `pages/listings/` suit les paramètres de route et annule une requête dépassée avec switchMap. `app.routes.ts` déclare le détail. `auth/api-token.ts` partage le contrôle de l’UUID. Les tests de `frontend/e2e/listings.spec.ts` simulent les cas reproductibles.
 
 [Procédure et résultats](../preuves/04/32/README.md)
+
+## #33 • Publication d’une annonce
+
+Depuis Ma session ou Annonces, un membre peut proposer un don ou un échange. Le formulaire contient le type, le titre et une description facultative. Spring déduit le propriétaire du jeton.
+
+Dans `frontend/src/app/`, `pages/listing-form/` utilise Reactive Forms et des libellés accessibles. `listings/listing-api.ts` envoie le POST. `app.routes.ts` réserve /publier au rôle membre et `auth/session.ts` quitte les pages privées à l’expiration. Les tests de `auth/session.spec.ts` contrôlent les deux types, le double clic et la conservation des champs après un refus.
+
+[Procédure et résultats](../preuves/04/33/README.md)

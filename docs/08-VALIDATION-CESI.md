@@ -344,3 +344,21 @@ Dans frontend/, lancer npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et npm
 Le serveur ne fournit aucun total. Une page pleine de six éléments propose la suivante, avec retour possible depuis une page vide. Les captures utilisent les données fictives de Playwright. Le contrôle réel a été rejoué après correction de l’encodage du sélecteur PowerShell.
 
 > Voir docs/preuves/04/32/.
+
+# Partie 4 • Contrôles de la #33
+
+Publication d’une annonce • 28 décembre 2026
+
+Depuis Ma session ou Annonces, un membre peut proposer un don ou un échange. Le formulaire contient le type, le titre et une description facultative. Spring déduit le propriétaire du jeton.
+
+## Reproduction
+
+Depuis frontend/, lancer npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et npm.cmd run test:e2e -- --workers=2. Avec Angular en mode recette et Keycloak sur 18082, exécuter node frontend/recette/session.cjs à la racine. Essayer un titre blanc puis publier et suivre le lien vers les annonces.
+
+## Résultats
+
+50 tests Angular et 24 scénarios Edge réussis. Couverture de 289 lignes sur 338 (85,50 %). Échange publié avec 201 après renouvellement, confirmation et visibilité vérifiées dans la liste.
+
+Le premier contrôle du retrait de la donnée de test appelait le statut Fetch comme une méthode. Le script lit désormais la propriété numérique. Ce retrait sert uniquement au nettoyage de la recette.
+
+> Voir docs/preuves/04/33/.
