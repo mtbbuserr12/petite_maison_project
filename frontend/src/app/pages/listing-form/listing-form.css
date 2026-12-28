@@ -1,0 +1,98 @@
+form,
+.success {
+  background: var(--panel);
+  margin: auto;
+  max-width: 39rem;
+  padding: clamp(1.2rem, 4vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+form {
+  text-align: left;
+}
+fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+label,
+legend {
+  display: block;
+  font-weight: 650;
+}
+.choices,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.75rem 0 1.5rem;
+}
+.choices label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  cursor: pointer;
+}
+.choices label:has(:checked) {
+  color: var(--amber);
+  border-color: currentColor;
+  background: #ffba7810;
+}
+input[type='radio'] {
+  accent-color: var(--amber);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+input:not([type='radio']),
+textarea {
+  width: 100%;
+  margin: 0.65rem 0 1.25rem;
+  border-radius: 0.6rem;
+  border: 1px solid #8e93a2;
+  background: var(--night);
+  color: var(--paper);
+  font: inherit;
+  padding: 0.9rem;
+}
+textarea {
+  resize: vertical;
+}
+::placeholder {
+  color: #bbc4d7;
+}
+p {
+  margin: -0.6rem 0 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#hint {
+  font-size: 0.92rem;
+  color: #d4dcea;
+}
+[role='alert'] {
+  color: #ffb5a2;
+  margin-top: 0.3rem;
+}
+.controls {
+  align-items: center;
+  margin: 1.5rem 0 0;
+  gap: 1.5rem;
+}
+button {
+  font: inherit;
+  font-weight: 650;
+  border: 0;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+}
+.success a {
+  margin: 0.75rem;
+}

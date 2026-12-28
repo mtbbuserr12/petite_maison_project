@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Session } from '../../auth/session';
 import { PageLayout } from '../../shared/page-layout/page-layout';
 
 @Component({
   selector: 'app-session-page',
-  imports: [PageLayout],
+  imports: [PageLayout, RouterLink],
   template: `
     <app-page-layout
       heading="Ma session"
@@ -14,6 +15,9 @@ import { PageLayout } from '../../shared/page-layout/page-layout';
         <h2 id="access">Mes accès</h2>
         @for (role of session.roles(); track role) {
           <p>{{ role === 'membre' ? 'Membre' : 'Modérateur' }}</p>
+        }
+        @if (session.roles().includes('membre')) {
+          <p><a routerLink="/publier">Publier une annonce</a></p>
         }
         <button
           type="button"

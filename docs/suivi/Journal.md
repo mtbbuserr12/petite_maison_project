@@ -584,3 +584,19 @@ Un visiteur peut parcourir les publications, ouvrir une fiche et retrouver sa pa
 Le serveur ne fournit aucun total. Une page pleine de six éléments propose la suivante, avec retour possible depuis une page vide. Les captures utilisent les données fictives de Playwright. Le contrôle réel a été rejoué après correction de l’encodage du sélecteur PowerShell.
 
 > Procédure et preuves dans docs/preuves/04/32/.
+
+# Partie 4 • Publication d’une annonce
+
+28 décembre 2026 • Issue #33 • feature/33-create-listing
+
+Depuis Ma session ou Annonces, un membre peut proposer un don ou un échange. Le formulaire contient le type, le titre et une description facultative. Spring déduit le propriétaire du jeton.
+
+![Formulaire dans Edge](../preuves/04/33/form.png)
+
+## Recette
+
+50 tests Angular et 24 scénarios Edge réussis. Couverture de 289 lignes sur 338 (85,50 %). Échange publié avec 201 après renouvellement, confirmation et visibilité vérifiées dans la liste.
+
+Le premier contrôle du retrait de la donnée de test appelait le statut Fetch comme une méthode. Le script lit désormais la propriété numérique. Ce retrait sert uniquement au nettoyage de la recette.
+
+> Procédure et preuves dans docs/preuves/04/33/.

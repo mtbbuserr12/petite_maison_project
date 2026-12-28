@@ -35,3 +35,10 @@ test('un retour non sollicité ne crée aucune session', async ({ page }) => {
   await expect(page.getByRole('alert')).toBeVisible();
   expect(calls).toEqual([]);
 });
+
+test('la publication exige une connexion', async ({ page }) => {
+  await page.goto('/publier');
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('alert')).toContainText('Connectez-vous');
+  await expect(page.locator('form')).toHaveCount(0);
+});

@@ -215,4 +215,62 @@ describe('Session et requêtes HTTP', () => {
     expect(session.message()).toContain('expiré');
     expect(client.clearToken).toHaveBeenCalled();
   });
+
+  it('écarte le modérateur sans rôle membre du formulaire', async () => {
+    client.hasRealmRole.mockImplementation((role) => role === 'moderateur');
+    await session.initialize();
+    await router.navigateByUrl('/publier');
+    expect(router.url).toBe('/');
+    expect(session.message()).toContain('rôle');
+  });
+
+  it.each(['DON', 'ECHANGE'])('publie un %s et évite les doubles envois', async (type) => {
+    await session.initialize();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await router.navigateByUrl('/publier');
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const title = page.querySelector<HTMLInputElement>('#title')!;
+    const submit = page.querySelector<HTMLButtonElement>('main button')!;
+    title.value = '  ';
+    title.dispatchEvent(new Event('input'));
+    submit.click();
+    await fixture.whenStable();
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('titre');
+    title.value = '  Le manoir  ';
+    title.dispatchEvent(new Event('input'));
+    page.querySelector<HTMLInputElement>('input[value="' + type + '"]')!.click();
+    submit.click();
+    submit.click();
+    await fixture.whenStable();
+    const req = requests.expectOne('/api/listings');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.headers.has('Authorization')).toBe(true);
+    expect(req.request.body).toEqual({ title: 'Le manoir', description: null, type });
+    req.flush(
+      { id: '12345678-0000-0000-0000-123456789abc', ...req.request.body },
+      { status: 201, statusText: 'Created' },
+    );
+    await fixture.whenStable();
+    expect(page.querySelector('[role=status]')?.textContent).toContain('publiée');
+  });
+
+  it('conserve la saisie après une erreur du serveur', async () => {
+    await session.initialize();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await router.navigateByUrl('/publier');
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const title = page.querySelector<HTMLInputElement>('#title')!;
+    title.value = 'Roman';
+    title.dispatchEvent(new Event('input'));
+    page.querySelector<HTMLButtonElement>('main button')!.click();
+    await fixture.whenStable();
+    requests.expectOne('/api/listings').flush(null, { status: 400, statusText: 'Bad Request' });
+    await fixture.whenStable();
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('Vérifiez');
+    expect(title.value).toBe('Roman');
+  });
 });

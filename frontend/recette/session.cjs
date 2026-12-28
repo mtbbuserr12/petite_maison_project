@@ -12,6 +12,50 @@ const apiURL = baseURL + '/api/listings/mine';
 const output = path.join(__dirname, '../../.local/auth-recette');
 let stage = 'démarrage';
 
+async function publish(page, access) {
+  stage = 'publication';
+  await page.getByRole('link', { name: 'Publier une annonce' }).click();
+  const title = 'Le cabinet des ombres';
+  await page.getByLabel('Titre (obligatoire)').fill('   ');
+  await page.getByRole('button', { name: 'Publier' }).click();
+  await expect(page.getByRole('alert')).toContainText('titre');
+  await page.getByLabel('Titre (obligatoire)').fill(title);
+  await page.getByLabel('Échange', { exact: true }).check();
+  await page
+    .locator('textarea')
+    .fill('Roman illustré en bon état, à échanger contre un recueil de nouvelles.');
+  await page.screenshot({ path: path.join(output, 'form.png'), fullPage: true });
+  const audit = await new AxeBuilder({ page }).analyze();
+  if (audit.violations.length) {
+    console.log(audit.violations.map((v) => v.id));
+    throw Error();
+  }
+  const posted = page.waitForResponse(
+    (r) => r.request().method() === 'POST' && r.url() === baseURL + '/api/listings',
+  );
+  await page.getByRole('button', { name: 'Publier' }).click();
+  const result = await posted;
+  if (result.status() !== 201) throw Error();
+  const item = await result.json();
+  if (item.title !== title || item.type !== 'ECHANGE' || !/^[a-f0-9-]{36}$/.test(item.id))
+    throw Error();
+  await expect(page.getByRole('status')).toContainText('publiée');
+  await page.screenshot({ path: path.join(output, 'published.png'), fullPage: true });
+  await page.getByText('Toutes les annonces').click();
+  await expect(page.locator('a[href="/annonces/' + item.id + '"]')).toBeVisible();
+  console.log('Publication 201, confirmation et visibilité vérifiées.');
+  // Retirer seulement la donnée fictive créée par ce scénario.
+  stage='retrait de la donnée de recette';
+  const cleanup = await fetch(baseURL + '/api/listings/' + item.id, {
+    method: 'DELETE',
+    redirect: 'error',
+    headers: { Authorization: 'Bearer ' + access },
+  });
+  if (cleanup.status !== 204) throw Error();
+  console.log('Annonce de recette retirée, HTTP 204.');
+  await page.getByRole('link', { name: 'Ma session' }).click();
+}
+
 async function verify(browser, role) {
   const name = 'pme-demo-' + role;
   const member = role === 'membre';
@@ -104,6 +148,7 @@ async function verify(browser, role) {
     if (!refreshed.ok()) throw Error();
     await expect(badge).toBeVisible();
     console.log('Renouvellement accepté.');
+    await publish(page, (await refreshed.json()).access_token);
   }
   stage = 'déconnexion ' + role;
   await page.getByRole('button', { name: 'Se déconnecter' }).click();

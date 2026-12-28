@@ -115,7 +115,7 @@ export class Session {
   }
 
   private leavePrivatePage() {
-    if (this.router.url.split(/[?#]/)[0] === '/session') {
+    if (this.router.routerState.snapshot.root.firstChild?.data['private']) {
       void this.router.navigateByUrl('/', { replaceUrl: true });
     }
   }

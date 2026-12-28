@@ -11,6 +11,8 @@ export interface Listing {
   status: 'PUBLISHED' | 'WITHDRAWN' | 'HIDDEN';
 }
 
+export type ListingInput = Pick<Listing, 'title' | 'type' | 'description'>;
+
 export const pageSize = 6;
 export const listingId = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 
@@ -18,6 +20,10 @@ export const listingId = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 export class ListingApi {
   private readonly http = inject(HttpClient);
   private readonly url = '/api/listings';
+
+  create(input: ListingInput) {
+    return this.http.post<Listing>(this.url, input, { timeout: 10000 });
+  }
 
   list(page: number) {
     return this.http.get<Listing[]>(this.url, { params: { page, size: pageSize }, timeout: 10000 });
