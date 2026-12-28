@@ -1,0 +1,56 @@
+'use strict';
+// Instance de recette jetable, indépendante du volume PostgreSQL du projet.
+const {execFileSync} = require('node:child_process');
+const {randomBytes} = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const realm = require('../infra/keycloak/realm-pme.json');
+const config = require('../frontend/src/recette/config.json');
+const local = path.join(__dirname, '../.local/auth-recette');
+const file = path.join(local, 'pme-realm.json');
+const name = 'pme-auth-recette';
+
+function docker(...args) {
+  return execFileSync('docker', args, {encoding: 'utf8'}).trim();
+}
+
+function account(role) {
+  const username = 'pme-demo-' + role;
+  const target = path.join(local, username + '.txt');
+  if (!fs.existsSync(target)) {
+    fs.writeFileSync(target, randomBytes(24).toString('base64url'), {flag: 'wx', mode: 0o600});
+  }
+  return {
+    username, firstName: 'Démo', lastName: role, email: username + '@example.test',
+    emailVerified: true, enabled: true, realmRoles: [role],
+    credentials: [{type: 'password', temporary: false, value: fs.readFileSync(target,'utf8').trim()}]
+  };
+}
+
+async function start() {
+  const server = config['auth-server-url'];
+  if (server !== 'http://127.0.0.1:18082') throw Error('Origine de recette incorrecte');
+  if (!docker('ps','--filter','name=^/' + name + '$','--format','{{.Names}}')) {
+    fs.mkdirSync(local, {recursive:true});
+    const clients = realm.clients.filter(c => c.clientId === config.resource && c.publicClient);
+    if (clients.length !== 1) throw Error('Client public de recette manquant');
+    const users = ['membre','moderateur'].map(account);
+    // Durée courte pour observer le renouvellement dans le navigateur.
+    fs.writeFileSync(file, JSON.stringify({...realm, clients, users, accessTokenLifespan: 60}), {mode:0o600});
+    docker('run','--rm','--detach','--name',name,'--publish','127.0.0.1:18082:8080',
+      '--env','KC_HOSTNAME=' + server,'--mount','type=bind,source=' + file + ',target=/opt/keycloak/data/import/pme-realm.json,readonly',
+      'quay.io/keycloak/keycloak:26.8.3','start-dev','--import-realm');
+  }
+  const issuer = server + '/realms/' + config.realm;
+  for (let i=0;i<90;i++) {
+    const response = await fetch(issuer + '/.well-known/openid-configuration', {signal: AbortSignal.timeout(2000)}).catch(()=>null);
+    if (response?.ok && (await response.json()).issuer === issuer) {
+      console.log('Realm de recette disponible sur ' + issuer);
+      return;
+    }
+    await new Promise(resolve=>setTimeout(resolve,1000));
+  }
+  throw Error('Démarrage de la recette à vérifier');
+}
+
+start().catch(error => {console.error(error.message);process.exitCode=1;});

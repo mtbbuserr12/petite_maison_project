@@ -115,4 +115,41 @@ flowchart LR
 
 `src/main.ts` initialise le composant racine. La liste de navigation dans `app.routes.ts` alimente le menu et définit les routes avec leurs titres. Le routeur affiche la page dans la zone principale. App y déplace le focus après un changement de page. SiteHeader gère le menu repliable et PageLayout harmonise les titres et introductions des pages intérieures. Les ressources graphiques sont servies localement. Le serveur de développement utilise le port 4200 et les tests le port 4329.
 
-La navigation de la #30 n’envoie aucune requête métier et ne gère aucun jeton. L’intégration OIDC avec PKCE est prévue en #31. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.
+La #30 a établi la navigation. La #31 y ajoute une page protégée de session. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.
+
+## Partie 04 • Connexion et autorisations (#31)
+
+~~~mermaid
+sequenceDiagram
+    actor V as Visiteur
+    participant A as Angular et keycloak-js
+    participant K as Keycloak
+    participant C as Community Service
+    V->>A: Connexion
+    A->>K: Code demandé avec challenge PKCE S256
+    V->>K: Identifiants sur le formulaire Keycloak
+    K-->>A: Retour sur /session avec code et état
+    A->>K: Code et vérificateur PKCE
+    K-->>A: Jetons en mémoire
+    A->>A: Lecture des rôles et garde de route
+    opt Appel protégé du contrat
+        A->>K: Renouvellement si nécessaire
+        A->>C: Requête autorisée avec Bearer
+        C->>C: Signature, émetteur, audience, date et rôle
+        C-->>A: Résultat ou refus
+    end
+    V->>A: Déconnexion
+    A->>K: Fin de session par POST
+    K-->>A: Retour à la racine
+~~~
+
+Le client public `pme-angular` n’a aucun secret. Les origines et les retours sont limités à 127.0.0.1 ou localhost sur le port 4200. La route `/session` est réservée aux rôles de realm `membre` et `moderateur`. Le serveur reste responsable des droits. La lecture des annonces personnelles exige spécifiquement `membre`.
+
+L’intercepteur Angular limite ses ajouts de jeton aux chemins relatifs du contrat des annonces. L’intégration de la liste à l’interface relève de la #32. Pour la #31, le test local contrôle le contrat sur une instance Spring temporaire distincte. Voir la [recette OIDC](preuves/04/31/README.md).
+
+| Contexte | Client | Émetteur local | Service |
+|---|---|---|---|
+| Projet avec realm configuré | Angular 4200 | http://127.0.0.1:18081/realms/pme | Community Service 18080 |
+| Recette isolée de la #31 | Angular 4200 en configuration recette | http://127.0.0.1:18082/realms/pme | Processus de test 18083 |
+
+Les deux configurations utilisent alternativement le port 4200. La recette isole le fournisseur d’identité. Le processus Spring utilise la base annonces existante pour le contrôle en lecture. HTTPS et les adresses de déploiement restent prévus en #35.

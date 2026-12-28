@@ -30,6 +30,12 @@
             ]
           },
           "configurations": {
+            "recette": {
+              "assets": [
+                { "glob": "**/*", "input": "public", "ignore": ["config.json"] },
+                { "glob": "config.json", "input": "src/recette", "output": "/" }
+              ]
+            },
             "production": {
               "budgets": [
                 {
@@ -62,11 +68,16 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
+            "recette": {
+              "buildTarget": "frontend:build:development,recette",
+              "proxyConfig": "recette/proxy.conf.json"
+            },
             "production": {
               "buildTarget": "frontend:build:production"
             },
             "development": {
-              "buildTarget": "frontend:build:development"
+              "buildTarget": "frontend:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

@@ -549,4 +549,22 @@ Dans frontend/, npm.cmd run build compile Angular. npm.cmd run test:ci valide hu
 
 Sur téléphone, ouvrir le menu avec Entrée et le fermer avec Échap. Le focus revient au bouton. Après un premier échec, le test attend la réouverture effective du menu avant de poursuivre avec Tab. Trois répétitions réussies.
 
-> GitHub Actions • Angular et Java validés sur 0f60101. Preuves dans docs/preuves/04/30/. La fusion reste soumise à validation.
+> GitHub Actions • Angular et Java validés sur 0f60101. Preuves dans docs/preuves/04/30/. PR #70 fusionnée en 3d3b64f. CI de main réussie.
+
+# Partie 4 • Connexion avec Keycloak
+
+28 décembre 2026 • Issue #31 • feature/31-keycloak-authentication • 812e1b1 • PR #71
+
+## De la connexion à la page privée
+
+Le client public Angular utilise le code d’autorisation avec PKCE. Keycloak reçoit les identifiants. Angular conserve les jetons en mémoire et adapte le menu au rôle. Le serveur décide de chaque accès privé.
+
+![Ma session dans Edge, compte fictif membre](../preuves/04/31/membre.png)
+
+## Ce que montre la recette
+
+Le realm existant refuse les paramètres initiaux d’administration. Pour préserver les données, une instance isolée importe le même client. Depuis la racine, node scripts/auth-recipe.cjs la démarre sur 18082. La procédure de frontend/README.md lance Angular puis le test avec Spring.
+
+L’API privée répond 401 sans jeton, 403 pour le modérateur seul et 200 pour le membre. Le rechargement, le renouvellement et la déconnexion réussissent.
+
+> CI • Angular et Java validés sur 812e1b1. Preuves dans docs/preuves/04/31/. Import du client sur le realm existant à confirmer. HTTPS prévu en #35.

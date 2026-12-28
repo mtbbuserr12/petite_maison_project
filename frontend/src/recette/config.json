@@ -1,0 +1,5 @@
+{
+  "auth-server-url": "http://127.0.0.1:18082",
+  "realm": "pme",
+  "resource": "pme-angular"
+}

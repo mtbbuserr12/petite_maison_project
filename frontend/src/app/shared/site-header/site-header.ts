@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Session } from '../../auth/session';
 import { navigation } from '../../app.routes';
 
 @Component({
@@ -9,6 +10,7 @@ import { navigation } from '../../app.routes';
   styleUrl: './site-header.css',
 })
 export class SiteHeader {
+  protected readonly session = inject(Session);
   protected readonly links = navigation;
   protected readonly open = signal(false);
 

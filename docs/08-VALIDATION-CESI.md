@@ -304,3 +304,25 @@ Production compilée. Huit tests Vitest réussis et 102 lignes mesurées sur 103
 Le menu a été rejoué trois fois sur téléphone après ajout d’une vérification de son ouverture avant la tabulation. Les commandes et les captures figurent dans docs/preuves/04/30/.
 
 > La liste réelle, la connexion et les autorisations restent à vérifier lors des Issues suivantes. Les contrôles automatisés ne couvrent pas toute l’expérience avec un lecteur d’écran.
+
+# Partie 4 • Connexion et autorisations
+
+28 décembre 2026 • Issue #31 • Contribution à US02
+
+## Recette sur le fournisseur d’identité isolé
+
+| Critère | Preuve |
+|---|---|
+| Connexion et déconnexion | Formulaire Keycloak en français. Identifiants invalides refusés. Deux profils acceptés. Retour au formulaire après déconnexion. |
+| Rôles | La page Ma session distingue membre et modérateur. La route privée refuse un visiteur. |
+| Envoi du jeton | Les tests de l’intercepteur couvrent les quatre opérations privées. Les lectures publiques, chemins hors contrat et destinations externes ne reçoivent aucun jeton de l’application. |
+| Session | Retour sur le guide après rechargement, renouvellement réel et simulation du refus de renouvellement. |
+| Décision du serveur | GET /api/listings/mine via le proxy local. Sans jeton 401, rôle modérateur seul 403, rôle membre 200. |
+
+## Mesures et limites
+
+Deux compilations, 35 tests Angular et 15 tests Edge réussis. V8 mesure 215 lignes couvertes sur 221. Le contrôle complémentaire avec Keycloak et Spring utilise des comptes fictifs locaux.
+
+Les captures et les étapes sont dans docs/preuves/04/31/. Le realm existant sur 18081 nécessite un import administrateur. Les essais ont été réalisés sur 18082 sans remplacer les données existantes.
+
+> US02 reste ouverte. HTTPS relève de la #35 et la recette complète de la #36.
