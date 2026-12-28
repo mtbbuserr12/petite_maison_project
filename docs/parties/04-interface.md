@@ -2,12 +2,12 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 en revue.** Les #30 à #36 restent à réaliser. [Démarrage](../../frontend/README.md) · [Preuves en images](../preuves/04/29/README.md)
+**#29 fusionnée, #30 en revue.** Les #31 à #36 restent à réaliser. [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
 | [#29](https://github.com/mtbbuserr12/petite_maison_project/issues/29) | Initialiser Angular | Angular 22 et TypeScript strict. Premier écran compilé et affiché dans Edge. | frontend/package.json, angular.json et src/main.ts. Compiler puis charger la page d’accueil. |
-| [#30](https://github.com/mtbbuserr12/petite_maison_project/issues/30) | Organiser les pages | Après #29, définir navigation, en-têtes et routes accessibles. | frontend/src/app/app.routes.ts et composants de navigation. Tester mobile, clavier et page inconnue. |
+| [#30](https://github.com/mtbbuserr12/petite_maison_project/issues/30) | Organiser les pages | Navigation responsive, en-tête partagé et routes accessibles au clavier. | frontend/src/app/app.routes.ts et composants de navigation. Tester mobile, clavier et page inconnue. |
 | [#31](https://github.com/mtbbuserr12/petite_maison_project/issues/31) | Intégrer Keycloak | Après #29 et #24, créer le client navigateur public avec Authorization Code et PKCE. | src/app/auth/ et public/config.json sous frontend. Tester connexion, déconnexion, expiration, rôles et absence de jeton hors API autorisée. |
 | [#32](https://github.com/mtbbuserr12/petite_maison_project/issues/32) | Consulter les annonces | Après #30 et #25, afficher liste paginée et détail via le contrat OpenAPI. | frontend/src/app/listings/. Vérifier 200, liste vide, chargement, erreur réseau et détail 404. |
 | [#33](https://github.com/mtbbuserr12/petite_maison_project/issues/33) | Publier un don ou échange | Après #31 et #32, relier le formulaire accessible au POST. | Composant de création dans listings/. Vérifier 201, 400, annonce visible et 401 après perte de session. |
@@ -35,4 +35,17 @@ Suivre les [commandes PowerShell](../../frontend/README.md). Ouvrir la racine du
 
 [Ordinateur](../preuves/04/29/desktop.png) · [Tablette](../preuves/04/29/tablet.png) · [Téléphone](../preuves/04/29/mobile.png) · [Relevé de tests](../preuves/04/29/README.md)
 
-La prochaine validation porte sur cette seule page. La barre de navigation et les composants communs relèvent de la #30.
+La validation a permis la fusion de la PR #69 dans `main` au commit `a32fefc`. La #29 est clôturée.
+
+## #30 • Navigation et composants communs
+
+[Commit 0f60101](https://github.com/mtbbuserr12/petite_maison_project/commit/0f60101cb489049174fc9a3d646e0af9fb231cd5) · [PR #70](https://github.com/mtbbuserr12/petite_maison_project/pull/70) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52279635145)
+
+Le visiteur peut distinguer un don d’un échange, lire le guide et retrouver l’accueil. La page Annonces indique que la liste n’est pas encore disponible. Elle ne contient aucune donnée fictive présentée comme une annonce réelle.
+
+1. Dans `frontend/src/app/`, `app.routes.ts` définit les liens, les titres et la route de secours. `app.config.ts` rétablit le haut de page. `app.ts`, `app.html` et `app.css` proposent un lien d’évitement et déplacent le focus vers le contenu après navigation.
+2. `shared/site-header/` construit les liens à partir des routes publiques. Le lien actif est signalé par un trait et par aria-current. À 52 rem ou moins, le bouton indique l’état du menu. Échap le ferme et rend le focus au bouton. `shared/page-layout/` fournit le titre et l’introduction des pages intérieures.
+3. `pages/home/` propose deux accès directs. `pages/listings/` présente les dons et échanges. Les questions du guide dans `pages/guide/` utilisent les éléments natifs details et summary. `pages/not-found/` fournit un retour depuis une adresse inconnue. Les couleurs, les liens d’action et le focus sont partagés dans `frontend/src/styles.css`.
+4. `app.spec.ts` vérifie les titres, le menu et le focus. `frontend/e2e/navigation.spec.ts` complète le test de l’accueil avec les parcours clavier, les liens, le retour arrière, le guide et la page inconnue.
+
+[Schéma Angular](../05-ARCHITECTURE.md) · [Commandes et recette manuelle](../../frontend/README.md) · [Résultats, corrections et captures](../preuves/04/30/README.md)

@@ -6,6 +6,9 @@
   --night: #101829;
   --paper: #fff3da;
   --amber: #ffba78;
+  --line: rgb(255 204 146 / 32%);
+  --panel: #1b263c;
+
   font-family: system-ui, sans-serif;
   background: var(--night);
   color: var(--paper);
@@ -19,4 +22,46 @@
 
 body {
   margin: 0;
+}
+
+main {
+  --page-height: calc(100svh - var(--header-height));
+}
+
+a {
+  color: var(--amber);
+  text-underline-offset: 0.3em;
+}
+a:hover {
+  color: var(--paper);
+}
+:focus-visible {
+  outline: 3px solid #ffd79c;
+  outline-offset: 4px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 2rem;
+  background: var(--amber);
+  color: var(--night);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.action::after {
+  content: '';
+  width: 1.1rem;
+  height: 1.1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23101829' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10h16m-7-7 7 7-7 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.action:hover {
+  background: var(--paper);
+  color: var(--night);
 }

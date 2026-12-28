@@ -531,4 +531,22 @@ Depuis frontend/, npm.cmd ci installe les versions du verrou, npm.cmd run build 
 
 Les deux tests Vitest et les trois contrôles Playwright réussissent. Les captures tablette et téléphone sont dans docs/preuves/04/29/. La page permet de présenter le projet et de vérifier le rendu. Le menu et la gestion des annonces arriveront dans les Issues suivantes.
 
-> GitHub Actions • Vérifications Java et Angular réussies sur la PR #69 du commit 2403010. Attendre la validation de la fusion avant la navigation en #30.
+> GitHub Actions • Vérifications Java et Angular réussies sur la PR #69 du commit 2403010. PR validée et fusionnée dans a32fefc. La CI de main a réussi.
+
+# Partie 4 • Navigation publique
+
+28 décembre 2026 • Issue #30 • feature/30-ui-navigation • 0f60101 • PR #70
+
+## Depuis la page d’accueil
+
+Après la clôture de la #29, création de la branche depuis a32fefc. La liste des routes publiques alimente aussi le menu. Le visiteur peut comparer le don et l’échange, lire le guide puis retrouver l’accueil depuis une adresse inconnue.
+
+![Navigation de la page d’accueil dans Edge, 1440 × 900](../preuves/04/30/desktop.png)
+
+## Vérifier le parcours
+
+Dans frontend/, npm.cmd run build compile Angular. npm.cmd run test:ci valide huit tests et 102 lignes couvertes sur 103. npm.cmd run test:e2e lance les neuf parcours dans Edge avec axe. Tous ont réussi sur les trois formats.
+
+Sur téléphone, ouvrir le menu avec Entrée et le fermer avec Échap. Le focus revient au bouton. Après un premier échec, le test attend la réouverture effective du menu avant de poursuivre avec Tab. Trois répétitions réussies.
+
+> GitHub Actions • Angular et Java validés sur 0f60101. Preuves dans docs/preuves/04/30/. La fusion reste soumise à validation.

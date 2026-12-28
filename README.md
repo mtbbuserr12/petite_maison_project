@@ -6,9 +6,9 @@ Projet individuel CESI · Superviser et assurer le développement des applicatio
 
 La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées. Un membre peut publier un don ou un échange, consulter ses annonces, les modifier et les retirer. Les opérations privées sont vérifiées avec deux identités techniques Keycloak.
 
-**[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/29/desktop.png)
+**[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/30/desktop.png)
 
-La #29 fournit le premier écran en français. Depuis la racine dans PowerShell, exécuter `Set-Location frontend`, puis `npm.cmd ci` et `npm.cmd start`. Ouvrir [localhost:4200](http://localhost:4200/). Les opérations sur les annonces restent accessibles par l’API pendant la construction des parcours navigateur.
+La #30 relie l’accueil, la présentation des dons et échanges et le guide. [Voir la recette du menu et du clavier](docs/preuves/04/30/README.md). Depuis la racine dans PowerShell, exécuter `Set-Location frontend`, puis `npm.cmd ci` et `npm.cmd start`. Ouvrir [localhost:4200](http://localhost:4200/). Les opérations sur les annonces restent accessibles par l’API pendant la construction des parcours navigateur.
 
 **[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
 
