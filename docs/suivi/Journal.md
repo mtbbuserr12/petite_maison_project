@@ -568,3 +568,19 @@ Le realm existant refuse les paramètres initiaux d’administration. Pour prés
 L’API privée répond 401 sans jeton, 403 pour le modérateur seul et 200 pour le membre. Le rechargement, le renouvellement et la déconnexion réussissent.
 
 > CI • Angular et Java validés sur 812e1b1. Preuves dans docs/preuves/04/31/. Import du client sur le realm existant à confirmer. HTTPS prévu en #35.
+
+# Partie 4 • Consultation publique
+
+28 décembre 2026 • Issue #32 • feature/32-public-listings
+
+Un visiteur peut parcourir les publications, ouvrir une fiche et retrouver sa page sans se connecter. Les cartes indiquent le don ou l’échange, la date et un extrait.
+
+![Catalogue sur ordinateur](../preuves/04/32/catalogue.png)
+
+## Recette
+
+46 tests Angular et 21 scénarios Edge réussis. Couverture de 233 lignes sur 281 (82,91 %). Liste, détail et retour vérifiés contre Spring avec trois réponses 200.
+
+Le serveur ne fournit aucun total. Une page pleine de six éléments propose la suivante, avec retour possible depuis une page vide. Les captures utilisent les données fictives de Playwright. Le contrôle réel a été rejoué après correction de l’encodage du sélecteur PowerShell.
+
+> Procédure et preuves dans docs/preuves/04/32/.

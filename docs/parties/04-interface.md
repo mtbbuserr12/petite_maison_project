@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 et #30 fusionnées, #31 en revue.** Les #32 à #36 restent à réaliser. [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 à #31 fusionnées, #32 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -70,3 +70,11 @@ La #31 traite la connexion de l’US02 après la #24 (contrôles serveur) et la 
 Le jeton d’accès reste en mémoire. L’application mémorise dans l’onglet un indicateur de session et, pendant une restauration, un chemin local. La bibliothèque gère son propre état transitoire de connexion. Lors d’un rechargement, Keycloak vérifie à nouveau la session. En cas de refus du renouvellement, l’interface efface les droits et quitte la page privée.
 
 [Schéma et ports](../05-ARCHITECTURE.md) · [Reproduire](../../frontend/README.md) · [Résultats et limites](../preuves/04/31/README.md) · [Guide officiel de l’adaptateur](https://www.keycloak.org/securing-apps/javascript-adapter)
+
+## #32 • Consultation publique
+
+Un visiteur peut parcourir les publications, ouvrir une fiche et retrouver sa page sans se connecter. Les cartes indiquent le don ou l’échange, la date et un extrait.
+
+Dans `frontend/src/app/`, `listings/listing-api.ts` traduit le contrat HTTP. `listing-card.*` affiche la carte ou la fiche. `pages/listings/` suit les paramètres de route et annule une requête dépassée avec switchMap. `app.routes.ts` déclare le détail. `auth/api-token.ts` partage le contrôle de l’UUID. Les tests de `frontend/e2e/listings.spec.ts` simulent les cas reproductibles.
+
+[Procédure et résultats](../preuves/04/32/README.md)

@@ -1,6 +1,6 @@
 # Interface Angular • La Petite Maison de l’Épouvante
 
-La [fiche des Issues #29 à #31](../docs/parties/04-interface.md) explique l’organisation. Le site se visite sans connexion. La page Annonces présente les deux types de partage. La liste alimentée par l’API arrivera en #32.
+La [fiche des Issues #29 à #31](../docs/parties/04-interface.md) explique l’organisation. Le site se visite sans connexion. La page Annonces affiche les publications du Community Service. La [recette #32](../docs/preuves/04/32/README.md) explique la pagination et le détail.
 
 ## Démarrer depuis un clone
 
@@ -43,7 +43,7 @@ npm.cmd start -- --configuration recette --host 127.0.0.1
 4. Dans un second terminal à la racine, `node frontend/recette/session.cjs` rejoue les parcours avec Edge et teste le Community Service en lecture sur 18083. Ce contrôle exige la base annonces démarrée et le JAR de la [partie 03](../backend/community-service/README.md). Le processus Spring de recette s’arrête en fin de test.
 5. Pour arrêter la démonstration, utiliser Ctrl+C dans le terminal Angular puis `docker stop pme-auth-recette`. Ce conteneur temporaire est supprimé à son arrêt. Les fichiers de recette locaux sont conservés.
 
-Le mode recette utilise HTTP exclusivement en boucle locale. Il n’active ni la liste des annonces (#32) ni le déploiement HTTPS (#35). [Résultats et captures](../docs/preuves/04/31/README.md).
+Le mode recette utilise HTTP exclusivement en boucle locale. Le proxy attend l’API sur 18083 dans ce mode. HTTPS est prévu en #35. [Résultats et captures](../docs/preuves/04/31/README.md).
 
 ## Compiler et tester
 

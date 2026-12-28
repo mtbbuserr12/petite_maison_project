@@ -26,5 +26,6 @@ export const routes: Routes = [
     canActivate: [requireRole('membre', 'moderateur')],
     title: 'Ma session | ' + siteTitle,
   },
+  { path: 'annonces/:id', component: Listings, title: 'Détail de l’annonce | ' + siteTitle },
   { path: '**', component: NotFound, title: 'Page introuvable | ' + siteTitle },
 ];
