@@ -380,3 +380,21 @@ Dans frontend/, exécuter npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et 
 Les deux cartes similaires viennent de deux essais. Le test utilise désormais l’identifiant et le titre visible pour distinguer la bonne carte du texte de confirmation. La recette réelle est exécutée séparément pour éviter un délai dépassé à la connexion.
 
 > Voir docs/preuves/04/34/.
+
+# Partie 4 • Contrôles de la #35
+
+Nginx et HTTPS local • 28 décembre 2026
+
+Le navigateur utilise une seule origine HTTPS sur localhost:18443. Seul Nginx est publié. Le realm historique et ses données restent indépendants.
+
+## Reproduction
+
+Depuis la racine, suivre « Démarrer en HTTPS » dans frontend/README.md. Exécuter node scripts/test-https.cjs avec le certificat local puis node frontend/recette/session.cjs --https pour vérifier les droits dans Edge.
+
+## Résultats
+
+21 tests Java, 53 tests Angular et 27 scénarios Edge réussis. Nginx valide. Liste 200, accès privé anonyme 401, origine étrangère 403. Connexion, renouvellement, publication et retrait vérifiés en HTTPS.
+
+Le premier POST Keycloak a reçu 403. La politique strict-origin conserve l’origine du formulaire. Les origines opaques et étrangères restent refusées. Certificat auto-signé de recette.
+
+> Voir docs/preuves/04/35/.

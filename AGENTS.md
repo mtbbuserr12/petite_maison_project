@@ -34,3 +34,5 @@ Les étapes suivantes seront déclenchées par la demande de l’utilisatrice. N
 Pour la navigation, maintenir ensemble les entrées du menu et les routes publiques dans frontend/src/app/app.routes.ts. Rejouer le parcours au clavier sur ordinateur, tablette et téléphone. Vérifier la page active, le retour du focus, le repli sur page inconnue et les captures avant de les archiver.
 
 Pour la #31, distinguer le realm du projet (18081) et la recette isolée (18082). Les commandes et prérequis sont dans frontend/README.md. Les fichiers de .local/auth-recette/ sont confidentiels, y compris le JSON d’import. Sélectionner uniquement les captures vérifiées. Tester les opérations privées du contrat et garder les lectures publiques sans jeton.
+
+Pour la recette HTTPS de la partie 04, utiliser le projet isolé pme-https et suivre frontend/README.md. Ne pas modifier le magasin de certificats Windows. Ne jamais publier .local/https/, ses clés, ses imports ou les identifiants fictifs. Vérifier le routage, les origines et les droits en plus des tests Angular.

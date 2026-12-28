@@ -8,7 +8,7 @@ La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées
 
 **[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/30/desktop.png)
 
-La #30 relie l’accueil, la présentation des dons et échanges et le guide. La #31 ajoute la connexion Keycloak et la page Ma session. [Voir la recette du menu et du clavier](docs/preuves/04/30/README.md). Depuis la racine dans PowerShell, exécuter `Set-Location frontend`, puis `npm.cmd ci` et `npm.cmd start`. Ouvrir [localhost:4200](http://localhost:4200/). Les opérations sur les annonces restent accessibles par l’API pendant la construction des parcours navigateur.
+**[Démarrer la démonstration HTTPS](frontend/README.md#démarrer-en-https)** sur [localhost:18443](https://localhost:18443/). Un visiteur consulte les annonces et leur détail. Le membre connecté peut publier, modifier et retirer ses offres dans « Mes annonces ». L’interface de développement reste disponible sur le port 4200.
 
 **[Tester la connexion sur le realm isolé](frontend/README.md#connexion-et-rôles-de-la-31)** · [Rôles, session et réponses de Spring](docs/preuves/04/31/README.md)
 

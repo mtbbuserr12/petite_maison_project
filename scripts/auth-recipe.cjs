@@ -27,16 +27,46 @@ function account(role, alias = role) {
   };
 }
 
+function prepareRealm(target, origin) {
+  fs.mkdirSync(local, {recursive:true});
+  const clients = realm.clients.filter(c => c.clientId === config.resource && c.publicClient);
+  if (clients.length !== 1) throw Error('Client public de recette manquant');
+  if (origin) {
+    clients[0].redirectUris = [origin + '/session'];
+    clients[0].webOrigins = [origin];
+    clients[0].attributes['post.logout.redirect.uris'] = origin + '/';
+  }
+  const users = [account('membre'),account('moderateur'),account('membre','autre')];
+  // Durée courte pour observer le renouvellement dans le navigateur.
+  const data = {...realm, clients, users, accessTokenLifespan: 60};
+  if (origin) data.sslRequired = 'all';
+  fs.writeFileSync(target, JSON.stringify(data), {mode:0o600});
+}
+
+function prepareHttps() {
+  const dir = path.join(local, '../https');
+  fs.mkdirSync(dir, {recursive:true});
+  const key = path.join(dir,'localhost.key');
+  const cert = path.join(dir,'localhost.crt');
+  const gitSsl = path.join(process.env.ProgramFiles || '', 'Git/usr/bin/openssl.exe');
+  const ssl = fs.existsSync(gitSsl) ? gitSsl : 'openssl';
+  if (!fs.existsSync(key) && !fs.existsSync(cert)) {
+    execFileSync(ssl, ['req','-x509','-newkey','rsa:3072','-nodes','-days','90',
+      '-subj','/CN=localhost','-addext','subjectAltName=DNS:localhost',
+      '-addext','extendedKeyUsage=serverAuth','-addext','basicConstraints=critical,CA:FALSE',
+      '-keyout',key,'-out',cert], {stdio:'ignore'});
+  }
+  execFileSync(ssl,['verify','-CAfile',cert,'-verify_hostname','localhost',cert],{stdio:'ignore'});
+  prepareRealm(path.join(dir,'pme-realm.json'),'https://localhost:18443');
+  console.log('Certificat localhost vérifié et import HTTPS prêt.');
+}
+
 async function start() {
+  if (process.argv.includes('--https')) return prepareHttps();
   const server = config['auth-server-url'];
   if (server !== 'http://127.0.0.1:18082') throw Error('Origine de recette incorrecte');
   if (!docker('ps','--filter','name=^/' + name + '$','--format','{{.Names}}')) {
-    fs.mkdirSync(local, {recursive:true});
-    const clients = realm.clients.filter(c => c.clientId === config.resource && c.publicClient);
-    if (clients.length !== 1) throw Error('Client public de recette manquant');
-    const users = [account('membre'),account('moderateur'),account('membre','autre')];
-    // Durée courte pour observer le renouvellement dans le navigateur.
-    fs.writeFileSync(file, JSON.stringify({...realm, clients, users, accessTokenLifespan: 60}), {mode:0o600});
+    prepareRealm(file);
     docker('run','--rm','--detach','--name',name,'--publish','127.0.0.1:18082:8080',
       '--env','KC_HOSTNAME=' + server,'--mount','type=bind,source=' + file + ',target=/opt/keycloak/data/import/pme-realm.json,readonly',
       'quay.io/keycloak/keycloak:26.8.3','start-dev','--import-realm');

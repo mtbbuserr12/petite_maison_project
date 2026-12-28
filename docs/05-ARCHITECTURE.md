@@ -76,7 +76,7 @@ La première fonctionnalité doit associer un besoin à un test automatisé. En 
 
 ## 4. Limites du travail actuel
 
-Le [test Docker](04-ESSAIS-KEYCLOAK.md) et le [test Minikube](06-HTTPS-MINIKUBE.md) portent sur l’identité. Le laboratoire de la partie 03 dispose de trois bases persistantes, de Keycloak et du Community Service. Le routage Nginx, la seconde API et la livraison restent à réaliser. Le paiement et les stocks sont hors du [périmètre du prototype](01-CONTEXTE.md).
+Le [test Docker](04-ESSAIS-KEYCLOAK.md) et le [test Minikube](06-HTTPS-MINIKUBE.md) portent sur l’identité. Le laboratoire de la partie 03 dispose de trois bases persistantes, de Keycloak et du Community Service. Nginx dessert la recette de la partie 04. La seconde API et la livraison restent à réaliser. Le paiement et les stocks sont hors du [périmètre du prototype](01-CONTEXTE.md).
 
 ## Partie 03 • architecture exécutée localement
 
@@ -115,7 +115,7 @@ flowchart LR
 
 `src/main.ts` initialise le composant racine. La liste de navigation dans `app.routes.ts` alimente le menu et définit les routes avec leurs titres. Le routeur affiche la page dans la zone principale. App y déplace le focus après un changement de page. SiteHeader gère le menu repliable et PageLayout harmonise les titres et introductions des pages intérieures. Les ressources graphiques sont servies localement. Le serveur de développement utilise le port 4200 et les tests le port 4329.
 
-La #30 a établi la navigation. La #31 y ajoute une page protégée de session. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.
+La #30 a établi la navigation. La #31 y ajoute une page protégée de session. Les #32 à #34 utilisent le [contrat des annonces](contrats/annonces.yaml). La #35 réunit les parcours sur une origine HTTPS.
 
 ## Partie 04 • Connexion et autorisations (#31)
 
@@ -145,11 +145,30 @@ sequenceDiagram
 
 Le client public `pme-angular` n’a aucun secret. Les origines et les retours sont limités à 127.0.0.1 ou localhost sur le port 4200. La route `/session` est réservée aux rôles de realm `membre` et `moderateur`. Le serveur reste responsable des droits. La lecture des annonces personnelles exige spécifiquement `membre`.
 
-L’intercepteur Angular limite ses ajouts de jeton aux chemins relatifs du contrat des annonces. L’intégration de la liste à l’interface relève de la #32. Pour la #31, le test local contrôle le contrat sur une instance Spring temporaire distincte. Voir la [recette OIDC](preuves/04/31/README.md).
+L’intercepteur Angular limite ses ajouts de jeton aux chemins relatifs du contrat des annonces. Pour la #31, le test local contrôle le contrat sur une instance Spring temporaire distincte. Voir la [recette OIDC](preuves/04/31/README.md).
 
 | Contexte | Client | Émetteur local | Service |
 |---|---|---|---|
 | Projet avec realm configuré | Angular 4200 | http://127.0.0.1:18081/realms/pme | Community Service 18080 |
 | Recette isolée de la #31 | Angular 4200 en configuration recette | http://127.0.0.1:18082/realms/pme | Processus de test 18083 |
 
-Les deux configurations utilisent alternativement le port 4200. La recette isole le fournisseur d’identité. Le processus Spring utilise la base annonces existante pour le contrôle en lecture. HTTPS et les adresses de déploiement restent prévus en #35.
+Les deux configurations utilisent alternativement le port 4200. La recette isole le fournisseur d’identité. Le processus Spring utilise la base annonces existante pour le contrôle en lecture. La recette HTTPS ci-dessous dispose de ses propres bases.
+
+## Partie 04 • HTTPS local (#35)
+
+```mermaid
+flowchart LR
+  B["Navigateur"] -->|HTTPS localhost 18443| N["Nginx"]
+  N -->|fichiers et config.json| A["Angular compilé"]
+  N -->|/realms/pme/ et /resources/| K["Keycloak"]
+  N -->|/api/listings| C["Community Service"]
+  C -->|clés publiques| K
+  K --> D[("PostgreSQL · keycloak")]
+  C --> E[("PostgreSQL · annonces")]
+```
+
+Le projet Compose pme-https ne publie que Nginx en boucle locale. Il termine TLS et remplace les en-têtes de transfert. L’émetteur public du JWT reste https://localhost:18443/realms/pme. Spring récupère les clés publiques par le réseau privé Docker. Le serveur vérifie la signature, l’émetteur, l’audience, les rôles et la propriété. Les ports internes utilisent HTTP dans cette recette locale.
+
+Le client public n’accepte que le retour /session et la déconnexion vers la racine de cette origine. Nginx refuse les origines étrangères, y compris les prérequêtes. La politique strict-origin conserve l’origine du formulaire Keycloak sans communiquer le chemin ni ses paramètres. Avec no-referrer, Edge envoyait une origine opaque et Nginx refusait le formulaire avec 403. L’API demeure protégée si un client omet Origin. La [procédure](../frontend/README.md) distingue ce montage local du futur déploiement.
+
+Références de configuration [Keycloak derrière un proxy](https://www.keycloak.org/server/reverseproxy), [nom public](https://www.keycloak.org/server/hostname) et [en-têtes Nginx](https://nginx.org/en/docs/http/ngx_http_proxy_module.html).

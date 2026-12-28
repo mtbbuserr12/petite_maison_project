@@ -7,7 +7,7 @@
 | [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, #15 ouverte |
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
-| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | En cours, [Recette #34](preuves/04/34/README.md) |
+| [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | En cours, [Recette #35](preuves/04/35/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | À réaliser |
 | [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
 
@@ -35,6 +35,8 @@
 [Recette #33](preuves/04/33/README.md)
 
 [Recette #34](preuves/04/34/README.md)
+
+[Recette #35](preuves/04/35/README.md)
 
 ## Huit parcours métier
 
