@@ -12,7 +12,47 @@ const apiURL = baseURL + '/api/listings/mine';
 const output = path.join(__dirname, '../../.local/auth-recette');
 let stage = 'démarrage';
 
-async function publish(page, access) {
+async function verifyOtherMember(browser, item) {
+  stage = 'second membre';
+  const context = await browser.newContext({ baseURL, locale: 'fr-FR' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Connexion' }).click();
+    const action = await page.locator('form#kc-form-login').getAttribute('action');
+    if (!action?.startsWith(issuer + '/login-actions/')) throw Error();
+    await page.locator('#username').fill('pme-demo-autre');
+    await page
+      .locator('#password')
+      .fill(fs.readFileSync(path.join(output, 'pme-demo-autre.txt'), 'utf8').trim());
+    const exchange = page.waitForResponse(
+      (r) => r.url() === endpoint + 'token' && r.request().method() === 'POST',
+    );
+    await page.locator('#kc-login').click();
+    const { access_token } = await (await exchange).json();
+    await expect(page.getByText('Membre', { exact: true })).toBeVisible();
+    const headers = { Authorization: 'Bearer ' + access_token, 'Content-Type': 'application/json' };
+    const mine = await fetch(apiURL, { headers, redirect: 'error' });
+    if (mine.status !== 200 || (await mine.json()).some((entry) => entry.id === item.id))
+      throw Error();
+    for (const method of ['PUT', 'DELETE']) {
+      const response = await fetch(baseURL + '/api/listings/' + item.id, {
+        method,
+        headers,
+        redirect: 'error',
+        body: method === 'PUT' ? JSON.stringify({ title: 'Autre titre', type: 'DON' }) : undefined,
+      });
+      console.log('Autre membre, ' + method + ' HTTP ' + response.status);
+      if (response.status !== 403) throw Error();
+    }
+    await page.getByRole('button', { name: 'Se déconnecter' }).click();
+    await expect(page).toHaveURL('/');
+  } finally {
+    await context.close();
+  }
+}
+
+async function publish(page, browser) {
   stage = 'publication';
   await page.getByRole('link', { name: 'Publier une annonce' }).click();
   const title = 'Le cabinet des ombres';
@@ -44,15 +84,55 @@ async function publish(page, access) {
   await page.getByText('Toutes les annonces').click();
   await expect(page.locator('a[href="/annonces/' + item.id + '"]')).toBeVisible();
   console.log('Publication 201, confirmation et visibilité vérifiées.');
-  // Retirer seulement la donnée fictive créée par ce scénario.
-  stage='retrait de la donnée de recette';
-  const cleanup = await fetch(baseURL + '/api/listings/' + item.id, {
-    method: 'DELETE',
-    redirect: 'error',
-    headers: { Authorization: 'Bearer ' + access },
-  });
-  if (cleanup.status !== 204) throw Error();
-  console.log('Annonce de recette retirée, HTTP 204.');
+  await verifyOtherMember(browser, item);
+  stage = 'gestion personnelle';
+  await page.getByRole('link', { name: 'Mes annonces' }).click();
+  const card = page.locator('[data-listing-id="' + item.id + '"]');
+  await card.getByRole('button', { name: 'Modifier' }).click();
+  const edited = title + ' — édition illustrée';
+  await expect(page.locator('#title')).toHaveValue(title);
+  await page.locator('#title').fill(edited);
+  stage = 'modification du type';
+  await page.getByLabel('Don', { exact: true }).check();
+  const updated = page.waitForResponse(
+    (r) => r.request().method() === 'PUT' && r.url().endsWith(item.id),
+  );
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  stage = 'enregistrement';
+  if ((await updated).status() !== 200) throw Error();
+  stage = 'titre mis à jour';
+  await expect(card.getByRole('heading', { name: edited, exact: true })).toBeVisible();
+  await page.screenshot({ path: path.join(output, 'mine.png'), fullPage: true });
+  const visible = await fetch(baseURL + '/api/listings/' + item.id);
+  if (!visible.ok || (await visible.json()).title !== edited) throw Error();
+  console.log('Modification 200 et détail actualisé.');
+  stage = 'confirmation du retrait';
+  const remove = card.getByRole('button', { name: 'Retirer', exact: true });
+  await remove.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await remove.click();
+  await page.screenshot({ path: path.join(output, 'withdraw.png'), fullPage: true });
+  const auditDialog = await new AxeBuilder({ page }).analyze();
+  if (auditDialog.violations.length) {
+    console.log(auditDialog.violations.map((v) => v.id));
+    throw Error();
+  }
+  const removed = page.waitForResponse(
+    (r) => r.request().method() === 'DELETE' && r.url().endsWith(item.id),
+  );
+  await dialog.getByRole('button', { name: 'Confirmer le retrait' }).click();
+  if ((await removed).status() !== 204) throw Error();
+  await expect(card.getByText('Retirée', { exact: true })).toBeVisible();
+  if ((await fetch(baseURL + '/api/listings/' + item.id)).status !== 404) throw Error();
+  const refreshedList = page.waitForResponse((r) => r.url().startsWith(baseURL + '/api/listings?'));
+  await page.getByRole('link', { name: 'Toutes les annonces' }).click();
+  if ((await refreshedList).status() !== 200) throw Error();
+  await expect(page.getByText('Chargement en cours…')).toHaveCount(0);
+  await expect(page.locator('a[href="/annonces/' + item.id + '"]')).toHaveCount(0);
+  console.log('Retrait 204, détail 404 et disparition publique.');
   await page.getByRole('link', { name: 'Ma session' }).click();
 }
 
@@ -65,10 +145,12 @@ async function verify(browser, role) {
     viewport: member ? { width: 1440, height: 900 } : { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(30000);
   const openLogin = async () => {
+    stage = 'navigation vers le formulaire ' + role;
     if (!member) await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('button', { name: 'Connexion' }).click();
+    stage = 'formulaire Keycloak ' + role;
     await page.locator('#username').waitFor();
     const url = new URL(page.url());
     if (
@@ -148,7 +230,7 @@ async function verify(browser, role) {
     if (!refreshed.ok()) throw Error();
     await expect(badge).toBeVisible();
     console.log('Renouvellement accepté.');
-    await publish(page, (await refreshed.json()).access_token);
+    await publish(page, browser);
   }
   stage = 'déconnexion ' + role;
   await page.getByRole('button', { name: 'Se déconnecter' }).click();

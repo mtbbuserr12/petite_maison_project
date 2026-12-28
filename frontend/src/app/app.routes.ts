@@ -35,6 +35,13 @@ export const routes: Routes = [
     data: { private: true },
     title: 'Publier une annonce | ' + siteTitle,
   },
+  {
+    path: 'mes-annonces',
+    component: Listings,
+    canActivate: [requireRole('membre')],
+    data: { private: true, mine: true },
+    title: 'Mes annonces | ' + siteTitle,
+  },
   { path: 'annonces/:id', component: Listings, title: 'Détail de l’annonce | ' + siteTitle },
   { path: '**', component: NotFound, title: 'Page introuvable | ' + siteTitle },
 ];

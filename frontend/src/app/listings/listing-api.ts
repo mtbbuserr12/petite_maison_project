@@ -25,8 +25,19 @@ export class ListingApi {
     return this.http.post<Listing>(this.url, input, { timeout: 10000 });
   }
 
-  list(page: number) {
-    return this.http.get<Listing[]>(this.url, { params: { page, size: pageSize }, timeout: 10000 });
+  update(id: string, input: ListingInput) {
+    return this.http.put<Listing>(this.url + '/' + id, input, { timeout: 10000 });
+  }
+
+  withdraw(id: string) {
+    return this.http.delete<void>(this.url + '/' + id, { timeout: 10000 });
+  }
+
+  list(page: number, mine = false) {
+    return this.http.get<Listing[]>(this.url + (mine ? '/mine' : ''), {
+      params: { page, size: pageSize },
+      timeout: 10000,
+    });
   }
 
   detail(id: string) {

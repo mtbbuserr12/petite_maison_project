@@ -1,5 +1,5 @@
 <app-page-layout
-  heading="Publier une annonce"
+  [heading]="original() ? 'Modifier mon annonce' : 'Publier une annonce'"
   intro="Donnez ou échangez un objet avec les autres membres."
 >
   @if (saved(); as listing) {
@@ -50,9 +50,13 @@
         }
         <div class="controls">
           <button type="submit" class="action">
-            {{ pending() ? 'Envoi en cours…' : 'Publier' }}
+            {{ pending() ? 'Envoi en cours…' : original() ? 'Enregistrer' : 'Publier' }}
           </button>
-          <a routerLink="/annonces">Annuler</a>
+          @if (original()) {
+            <button type="button" class="cancel" (click)="finished.emit(false)">Annuler</button>
+          } @else {
+            <a routerLink="/annonces">Annuler</a>
+          }
         </div>
       </fieldset>
     </form>

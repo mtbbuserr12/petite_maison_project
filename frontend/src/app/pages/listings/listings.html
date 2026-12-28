@@ -1,58 +1,126 @@
-@let data = state();
-<app-page-layout
-  [heading]="id ? 'Détail de l’annonce' : 'Annonces'"
-  [intro]="
-    id
-      ? 'Les informations partagées par le membre.'
-      : 'Livres, jeux et objets de collection à donner ou à échanger, du plus récent au plus ancien.'
-  "
->
-  @if (!id && session.roles().includes('membre')) {
-    <p><a routerLink="/publier" class="action">Publier une annonce</a></p>
-  }
-  @if (data.loading) {
-    <p role="status">Chargement en cours…</p>
-  } @else if (data.error) {
-    <p role="alert">{{ data.error }}</p>
-    <button class="action" (click)="retry.next()">Réessayer</button>
-  } @else if (!data.items.length) {
-    <p role="status">
-      {{
-        data.page === 1
-          ? 'Aucune annonce publiée pour le moment.'
-          : 'Aucune autre annonce sur cette page.'
-      }}
-    </p>
-  } @else {
-    <div [class.grid]="!id">
-      @for (item of data.items; track item.id) {
-        <app-listing-card [item]="item" [expanded]="!!id">
-          @if (!id) {
+@if (editing(); as current) {
+  <app-listing-form [original]="current" (finished)="edit(null, $event)" />
+} @else {
+  @let data = state();
+  <app-page-layout
+    [heading]="mine ? 'Mes annonces' : id ? 'Détail de l’annonce' : 'Annonces'"
+    [intro]="
+      mine
+        ? 'Retrouvez vos publications et leur état. Vous pouvez modifier ou retirer une annonce publiée.'
+        : id
+          ? 'Les informations partagées par le membre.'
+          : 'Livres, jeux et objets de collection à donner ou à échanger, du plus récent au plus ancien.'
+    "
+  >
+    @if (!id && session.roles().includes('membre')) {
+      <div class="tools">
+        <a routerLink="/publier" class="action">Publier une annonce</a>
+        @if (!mine) {
+          <a routerLink="/mes-annonces">Mes annonces</a>
+        } @else {
+          <a routerLink="/annonces">Toutes les annonces</a>
+        }
+      </div>
+    }
+    @if (notice()) {
+      <p role="status">{{ notice() }}</p>
+    }
+    @if (failure()) {
+      <p role="alert">{{ failure() }}</p>
+    }
+    @if (data.loading) {
+      <p role="status">Chargement en cours…</p>
+    } @else if (data.error) {
+      <p role="alert">{{ data.error }}</p>
+      <button class="action" (click)="retry.next()">Réessayer</button>
+    } @else if (!data.items.length) {
+      <p role="status">
+        {{
+          data.page === 1
+            ? 'Aucune annonce publiée pour le moment.'
+            : 'Aucune autre annonce sur cette page.'
+        }}
+      </p>
+    } @else {
+      <div [class.grid]="!id">
+        @for (item of data.items; track item.id) {
+          <app-listing-card [attr.data-listing-id]="item.id" [item]="item" [expanded]="!!id">
+            @if (mine) {
+              @if (item.status === 'PUBLISHED') {
+                <div class="tools">
+                  <button type="button" class="action" (click)="edit(item)">Modifier</button>
+                  <button type="button" class="secondary" (click)="confirmation.showModal()">
+                    Retirer
+                  </button>
+                </div>
+                <dialog
+                  #confirmation
+                  [attr.aria-labelledby]="'confirm-' + item.id"
+                  (cancel)="!removing() || $event.preventDefault()"
+                >
+                  <h3 [id]="'confirm-' + item.id">Retirer cette annonce ?</h3>
+                  <p>
+                    « {{ item.title }} » ne sera plus visible publiquement. Ce retrait est
+                    définitif.
+                  </p>
+                  <div class="tools">
+                    <button
+                      class="secondary"
+                      type="button"
+                      autofocus
+                      [disabled]="removing()"
+                      (click)="confirmation.close()"
+                    >
+                      Annuler
+                    </button>
+                    <button
+                      class="action"
+                      type="button"
+                      [disabled]="removing()"
+                      (click)="withdraw(item, confirmation)"
+                    >
+                      Confirmer le retrait
+                    </button>
+                  </div>
+                </dialog>
+              } @else {
+                <strong>{{ item.status === 'WITHDRAWN' ? 'Retirée' : 'Masquée' }}</strong>
+              }
+            } @else if (!id) {
+              <a
+                [routerLink]="['/annonces', item.id]"
+                queryParamsHandling="preserve"
+                [attr.aria-label]="'Voir l’annonce ' + item.title"
+                >Voir l’annonce →</a
+              >
+            }
+          </app-listing-card>
+        }
+      </div>
+    }
+    @if (id) {
+      <p><a routerLink="/annonces" queryParamsHandling="preserve">← Retour aux annonces</a></p>
+    } @else {
+      @if (data.page > 1 || data.items.length === pageSize) {
+        <nav aria-label="Pagination">
+          @if (data.page > 1) {
             <a
-              [routerLink]="['/annonces', item.id]"
-              queryParamsHandling="preserve"
-              [attr.aria-label]="'Voir l’annonce ' + item.title"
-              >Voir l’annonce →</a
+              [routerLink]="mine ? '/mes-annonces' : '/annonces'"
+              [queryParams]="{ page: data.page - 1 }"
+              >Précédente</a
             >
           }
-        </app-listing-card>
+          <span aria-current="page">Page {{ data.page }}</span>
+          @if (data.items.length === pageSize) {
+            <a
+              [routerLink]="mine ? '/mes-annonces' : '/annonces'"
+              [queryParams]="{ page: data.page + 1 }"
+              >Suivante</a
+            >
+          }
+        </nav>
       }
-    </div>
-  }
-  @if (id) {
-    <p><a routerLink="/annonces" queryParamsHandling="preserve">← Retour aux annonces</a></p>
-  } @else {
-    @if (data.page > 1 || data.items.length === pageSize) {
-      <nav aria-label="Pagination">
-        @if (data.page > 1) {
-          <a routerLink="/annonces" [queryParams]="{ page: data.page - 1 }">Précédente</a>
-        }
-        <span aria-current="page">Page {{ data.page }}</span>
-        @if (data.items.length === pageSize) {
-          <a routerLink="/annonces" [queryParams]="{ page: data.page + 1 }">Suivante</a>
-        }
-      </nav>
+      <p><a routerLink="/guide">Lire le guide des échanges</a></p>
     }
-    <p><a routerLink="/guide">Lire le guide des échanges</a></p>
-  }
-</app-page-layout>
+  </app-page-layout>
+}

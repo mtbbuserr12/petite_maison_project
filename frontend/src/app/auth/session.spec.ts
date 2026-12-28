@@ -273,4 +273,72 @@ describe('Session et requêtes HTTP', () => {
     expect(page.querySelector('[role=alert]')?.textContent).toContain('Vérifiez');
     expect(title.value).toBe('Roman');
   });
+
+  it('modifie sa publication et actualise la liste privée', async () => {
+    await session.initialize();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await router.navigateByUrl('/mes-annonces');
+    await fixture.whenStable();
+    const item = {
+      id: '12345678-0000-0000-0000-123456789abc',
+      title: 'Livre',
+      description: 'Bon état',
+      type: 'DON',
+      status: 'PUBLISHED',
+      createdAt: '2026-12-01T10:00:00Z',
+    };
+    const path = '/api/listings/mine?page=0&size=6';
+    requests.expectOne(path).flush([item]);
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    page.querySelector<HTMLButtonElement>('article button')!.click();
+    await fixture.whenStable();
+    const title = page.querySelector<HTMLInputElement>('#title')!;
+    expect(title.value).toBe(item.title);
+    title.value = 'Jeu';
+    title.dispatchEvent(new Event('input'));
+    page.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+    await fixture.whenStable();
+    const update = requests.expectOne('/api/listings/' + item.id);
+    expect(update.request.method).toBe('PUT');
+    expect(update.request.body).toEqual({ title: 'Jeu', description: 'Bon état', type: 'DON' });
+    update.flush({ ...item, title: 'Jeu' });
+    await fixture.whenStable();
+    requests.expectOne(path).flush([{ ...item, title: 'Jeu' }]);
+    await fixture.whenStable();
+    expect(page.querySelector('article h2')?.textContent).toBe('Jeu');
+  });
+  it.each([204, 403])('traite le retrait et le statut %i', async (status) => {
+    await session.initialize();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await router.navigateByUrl('/mes-annonces');
+    await fixture.whenStable();
+    const item = {
+      id: '12345678-0000-0000-0000-123456789abc',
+      type: 'DON',
+      title: 'Album',
+      status: 'PUBLISHED',
+    };
+    const path = '/api/listings/mine?page=0&size=6';
+    requests.expectOne(path).flush([item]);
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const dialog = page.querySelector('dialog')!;
+    dialog.close = vi.fn();
+    dialog.querySelector<HTMLButtonElement>('.action')!.click();
+    await fixture.whenStable();
+    const remove = requests.expectOne('/api/listings/' + item.id);
+    expect(remove.request.method).toBe('DELETE');
+    remove.flush(null, { status, statusText: 'Réponse' });
+    await fixture.whenStable();
+    expect(dialog.close).toHaveBeenCalled();
+    if (status === 204) {
+      requests.expectOne(path).flush([{ ...item, status: 'WITHDRAWN' }]);
+      await fixture.whenStable();
+      expect(page.querySelector('article')?.textContent).toContain('Retirée');
+      expect(page.querySelector('article button')).toBeNull();
+    } else expect(page.querySelector('[role=alert]')?.textContent).toContain('droits');
+  });
 });

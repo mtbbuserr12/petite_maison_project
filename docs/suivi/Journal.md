@@ -600,3 +600,19 @@ Depuis Ma session ou Annonces, un membre peut proposer un don ou un échange. Le
 Le premier contrôle du retrait de la donnée de test appelait le statut Fetch comme une méthode. Le script lit désormais la propriété numérique. Ce retrait sert uniquement au nettoyage de la recette.
 
 > Procédure et preuves dans docs/preuves/04/33/.
+
+# Partie 4 • Mes annonces et contrôle de propriété
+
+28 décembre 2026 • Issue #34 • feature/34-personal-listings
+
+Le membre retrouve ses annonces, modifie une publication et peut confirmer son retrait. Les annonces retirées et masquées restent dans son historique, sans commande de modification.
+
+![Liste personnelle](../preuves/04/34/mine.png)
+
+## Recette
+
+53 tests Angular et 27 scénarios Edge réussis. Couverture de 381 lignes sur 416 (91,58 %). Autre membre refusé sur PUT et DELETE (403). Propriétaire accepté (200 et 204), détail retiré en 404.
+
+Les deux cartes similaires viennent de deux essais. Le test utilise désormais l’identifiant et le titre visible pour distinguer la bonne carte du texte de confirmation. La recette réelle est exécutée séparément pour éviter un délai dépassé à la connexion.
+
+> Procédure et preuves dans docs/preuves/04/34/.
