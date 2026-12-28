@@ -2,11 +2,13 @@
 // Parcours local réservé aux comptes fictifs de l’instance de recette.
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium, expect } = require('@playwright/test');
+const { expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { start } = require('../../scripts/community.cjs');
-const baseURL = 'http://127.0.0.1:4200';
-const issuer = 'http://127.0.0.1:18082/realms/pme';
+const { launch } = require('./browser.cjs');
+const https = process.argv.includes('--https');
+const baseURL = https ? 'https://localhost:18443' : 'http://127.0.0.1:4200';
+const issuer = https ? baseURL + '/realms/pme' : 'http://127.0.0.1:18082/realms/pme';
 const endpoint = issuer + '/protocol/openid-connect/';
 const apiURL = baseURL + '/api/listings/mine';
 const output = path.join(__dirname, '../../.local/auth-recette');
@@ -244,12 +246,12 @@ async function run() {
   const config = await (await fetch(baseURL + '/config.json')).json();
   if (config['auth-server-url'] + '/realms/' + config.realm !== issuer) throw Error();
   process.env.COMMUNITY_ISSUER = issuer;
-  const api = start(18083);
-  api.stdout.resume();
+  const api = https ? null : start(18083);
+  api?.stdout.resume();
   let browser;
   try {
     stage = 'API locale de recette';
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; api && i < 60; i++) {
       if (api.exitCode !== null) throw Error();
       const res = await fetch('http://127.0.0.1:18083/api/listings/mine', {
         redirect: 'error',
@@ -260,12 +262,10 @@ async function run() {
     }
     if ((await fetch(apiURL, { redirect: 'error' })).status !== 401) throw Error();
     console.log('Accès sans jeton refusé, HTTP 401.');
-    browser = await chromium.launch({
-      channel: process.platform === 'win32' ? 'msedge' : undefined,
-    });
+    browser = await launch(https);
     for (const role of ['moderateur', 'membre']) await verify(browser, role);
   } finally {
-    api.kill();
+    api?.kill();
     await browser?.close();
   }
 }

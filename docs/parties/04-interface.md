@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 à #33 fusionnées, #34 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 à #34 fusionnées, #35 en revue.** [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | [#32](https://github.com/mtbbuserr12/petite_maison_project/issues/32) | Consulter les annonces | Après #30 et #25, afficher liste paginée et détail via le contrat OpenAPI. | frontend/src/app/listings/. Vérifier 200, liste vide, chargement, erreur réseau et détail 404. |
 | [#33](https://github.com/mtbbuserr12/petite_maison_project/issues/33) | Publier un don ou échange | Après #31 et #32, relier le formulaire accessible au POST. | Composant de création dans listings/. Vérifier 201, 400, annonce visible et 401 après perte de session. |
 | [#34](https://github.com/mtbbuserr12/petite_maison_project/issues/34) | Gérer ses annonces | Après #31, #32 et #25, utiliser mine, PUT et DELETE. | Espace membre dans listings/. Confirmer le retrait, vérifier la disparition publique et le 403 entre deux comptes. |
-| [#35](https://github.com/mtbbuserr12/petite_maison_project/issues/35) | Configurer Nginx et HTTPS | Après #29 et #25, servir Angular et router les API sur une origine HTTPS. | infra/nginx/default.conf, frontend/Dockerfile et infra/compose.yaml. Tester certificat, repli Angular, CORS limité et blocage des routes internes. |
+| [#35](https://github.com/mtbbuserr12/petite_maison_project/issues/35) | Configurer Nginx et HTTPS | Après #29 et #25, servir Angular et router les API sur une origine HTTPS. | infra/nginx/default.conf et infra/compose.https.yaml. Tester certificat, repli Angular, CORS limité et blocage des routes internes. |
 | [#36](https://github.com/mtbbuserr12/petite_maison_project/issues/36) | Valider US01 à US04 | Après #31 à #35, confronter le navigateur aux critères et consigner les écarts. | Tests Angular et E2E à créer. Capturer les parcours anonymes et authentifiés, clavier, focus, contrastes et refus 401/403. |
 
 ## #29 • Initialisation et architecture
@@ -94,3 +94,11 @@ Le membre retrouve ses annonces, modifie une publication et peut confirmer son r
 Sous `frontend/src/app/`, `app.routes.ts` protège /mes-annonces. `listings/listing-api.ts` appelle mine, PUT et DELETE. Les pages `pages/listings/` et `pages/listing-form/` réutilisent la pagination et la validation de la création. `pages/session-page/` donne accès à la liste privée. `scripts/auth-recipe.cjs` fournit le second compte membre, distinct du modérateur.
 
 [Procédure et résultats](../preuves/04/34/README.md)
+
+## #35 • Nginx et HTTPS local
+
+Le navigateur utilise une seule origine HTTPS sur localhost:18443. Seul Nginx est publié. Le realm historique et ses données restent indépendants.
+
+`infra/compose.https.yaml` isole PostgreSQL, Keycloak, le JAR et Nginx. `infra/nginx/default.conf` dessert Angular, `/api/listings`, les ressources et le realm pme. `scripts/build-https.cjs` évite le verrou du JAR déjà utilisé sur Windows. `scripts/auth-recipe.cjs --https` limite les retours du client et prépare le certificat. `frontend/recette/browser.cjs` limite l’exception de confiance à la clé locale. Voir les [flux réseau](../05-ARCHITECTURE.md).
+
+[Procédure et résultats](../preuves/04/35/README.md)

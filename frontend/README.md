@@ -43,7 +43,7 @@ npm.cmd start -- --configuration recette --host 127.0.0.1
 4. Dans un second terminal à la racine, `node frontend/recette/session.cjs` rejoue les parcours avec Edge et teste le Community Service en lecture sur 18083. Ce contrôle exige la base annonces démarrée et le JAR de la [partie 03](../backend/community-service/README.md). Le processus Spring de recette s’arrête en fin de test.
 5. Pour arrêter la démonstration, utiliser Ctrl+C dans le terminal Angular puis `docker stop pme-auth-recette`. Ce conteneur temporaire est supprimé à son arrêt. Les fichiers de recette locaux sont conservés.
 
-Le mode recette utilise HTTP exclusivement en boucle locale. Le proxy attend l’API sur 18083 dans ce mode. HTTPS est prévu en #35. [Résultats et captures](../docs/preuves/04/31/README.md).
+Le mode recette utilise HTTP exclusivement en boucle locale. Le proxy attend l’API sur 18083 dans ce mode. La recette HTTPS ci-dessous est indépendante. [Résultats et captures](../docs/preuves/04/31/README.md).
 
 ## Compiler et tester
 
@@ -78,3 +78,39 @@ Arrêter ce processus avant le scénario automatisé, qui utilise lui-même 1808
 Choisir « Mes annonces » depuis la liste ou la session. Le serveur identifie le membre à partir du jeton. L’historique conserve les annonces retirées et masquées. Sur une publication active, choisir « Modifier » puis « Enregistrer ». « Retirer » ouvre une boîte de confirmation. Échap ou Annuler laisse la publication en ligne.
 
 La recette automatisée ajoute `pme-demo-autre`, un deuxième membre fictif. Si l’instance temporaire de la #31 tourne encore avec deux comptes, arrêter uniquement `pme-auth-recette` puis relancer `node scripts/auth-recipe.cjs` depuis la racine. Le scénario vérifie les refus du serveur pour l’autre membre et les succès du propriétaire sur la seule annonce du test.
+
+## Démarrer en HTTPS
+
+Depuis la racine du dépôt sous PowerShell, prévoir Docker Desktop en mode Linux, Java 21, Node 24, npm 11, Git pour Windows avec OpenSSL et Microsoft Edge. Libérer uniquement le port 18443. Chaque commande doit réussir avant la suivante.
+
+~~~powershell
+node scripts/init-dev.cjs
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+node scripts/build-https.cjs
+node scripts/auth-recipe.cjs --https
+$c = @('compose','--env-file','.local/dev.env','-f','infra/compose.https.yaml')
+docker @c config --quiet
+docker @c up -d
+docker @c ps
+docker @c exec -T web nginx -t
+~~~
+
+1. Le premier script conserve les valeurs locales si elles existent. npm utilise le verrou de versions et produit le site optimisé.
+2. Le script de compilation copie le code Java dans un répertoire neuf de .local/https/, exécute Maven verify avec PostgreSQL de test puis copie uniquement le JAR validé vers community.jar. Les compilations précédentes restent locales. Arrêter la recette avant de reconstruire les artefacts montés.
+3. Le script d’identité crée un certificat localhost auto-signé pour 90 jours et un import Keycloak. La clé reste dans .local/https/. Pour renouveler un certificat expiré, arrêter cette recette et archiver ensemble localhost.crt et localhost.key hors Git avant de relancer le script.
+4. Compose démarre pme-https avec ses propres bases persistantes. Keycloak importe le realm uniquement au premier démarrage. Aucun accès administrateur au realm sur 18081 n’est nécessaire.
+
+Attendre le démarrage des deux services Java. Dans un terminal PowerShell dédié, toujours à la racine, vérifier le certificat et les routes puis ouvrir une fenêtre Edge temporaire.
+
+~~~powershell
+$env:NODE_EXTRA_CA_CERTS = (Resolve-Path .local/https/localhost.crt).Path
+node scripts/test-https.cjs
+node frontend/recette/browser.cjs
+~~~
+
+Le premier contrôle attend jusqu’à quatre minutes en cas de réponse temporaire 502, 503 ou 504 pendant le démarrage des services. Il doit réussir avant la démonstration. Le lanceur ouvre https://localhost:18443/ avec une exception limitée à la clé publique locale. Réserver cette fenêtre à la démonstration. Un navigateur ordinaire ne fait pas confiance à ce certificat de recette. Ne désactiver aucune vérification globale.
+
+Se connecter avec pme-demo-membre, pme-demo-autre ou pme-demo-moderateur. Saisir soi-même la valeur locale du fichier correspondant dans .local/auth-recette/ (nom du compte suivi de .txt). Ne pas la partager. Fermer la fenêtre puis rejouer automatiquement le parcours dans le même terminal avec `node frontend/recette/session.cjs --https`. L’annonce de test est retirée à la fin.
+
+Dans le terminal qui définit $c, `docker @c stop` arrête uniquement cette démonstration et conserve ses données. Pour la reprendre, lancer `docker @c up -d`. Fermer le terminal dédié après les essais pour limiter la confiance Node à cette session.

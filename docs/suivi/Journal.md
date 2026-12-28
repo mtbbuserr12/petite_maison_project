@@ -616,3 +616,19 @@ Le membre retrouve ses annonces, modifie une publication et peut confirmer son r
 Les deux cartes similaires viennent de deux essais. Le test utilise désormais l’identifiant et le titre visible pour distinguer la bonne carte du texte de confirmation. La recette réelle est exécutée séparément pour éviter un délai dépassé à la connexion.
 
 > Procédure et preuves dans docs/preuves/04/34/.
+
+# Partie 4 • Nginx et HTTPS local
+
+28 décembre 2026 • Issue #35 • feature/35-nginx-https
+
+Le navigateur utilise une seule origine HTTPS sur localhost:18443. Seul Nginx est publié. Le realm historique et ses données restent indépendants.
+
+![Session mobile via Nginx en HTTPS](../preuves/04/35/moderateur.png)
+
+## Recette
+
+21 tests Java, 53 tests Angular et 27 scénarios Edge réussis. Nginx valide. Liste 200, accès privé anonyme 401, origine étrangère 403. Connexion, renouvellement, publication et retrait vérifiés en HTTPS.
+
+Le premier POST Keycloak a reçu 403. La politique strict-origin conserve l’origine du formulaire. Les origines opaques et étrangères restent refusées. Certificat auto-signé de recette.
+
+> Procédure et preuves dans docs/preuves/04/35/.

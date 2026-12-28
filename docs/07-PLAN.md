@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Valider la propriété puis sécuriser l’accès HTTPS en #35. Voir docs/preuves/04/34/.
+Vérifier ensemble les quatre parcours en #36. Voir docs/preuves/04/35/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
@@ -256,7 +256,7 @@ Ouvrir localhost:4200 puis arrêter le serveur avec Ctrl+C. La CI lance la compi
 | src/app/listings/ et app.routes.ts | Liste paginée, détail, formulaire accessible, retrait confirmé et affichage des erreurs. Tests associés .spec.ts. |
 | backend/community-service | Réutiliser les contrôles de propriété de la partie 03 et tester les refus depuis Angular. |
 | infra/nginx/default.conf | Servir Angular, repli sur index.html, conserver les chemins /api/listings, bloquer les routes internes. Certificat local valide. |
-| frontend/Dockerfile et infra/compose.yaml | Construire le client puis servir sa sortie via Nginx. Ajouter les services annonces et web. Monter les certificats hors Git. |
+| infra/compose.https.yaml | Monter la compilation Angular, le JAR et le certificat local en lecture seule. Isoler les bases de recette. |
 
 > Configurer Keycloak avec URL de retour et origine HTTPS précises. L’émetteur public doit correspondre à celui vérifié par l’API. Ne plus utiliser le flux par mot de passe du laboratoire. Le navigateur n’envoie le jeton qu’aux destinations autorisées.
 
@@ -264,18 +264,20 @@ Ouvrir localhost:4200 puis arrêter le serveur avec Ctrl+C. La CI lance la compi
 
 ## 4B. Vérifier le site assemblé
 
-Depuis la racine, après création des fichiers et des images locales. Les noms web et annonces sont les clés de services proposées pour Compose. Préparer le certificat de localhost et l’autorité locale dans .local. Prévoir un contrôle de disponibilité pour chaque dépendance.
+Depuis la racine, préparer les artefacts comme indiqué dans frontend/README.md. Les ports 443 et 8443 sont déjà utilisés. Le projet pme-https publie uniquement le port 18443.
 
 ~~~powershell
-$c = @('compose','--env-file','.local/dev.env','-f','infra/compose.yaml')
+$c = @('compose','--env-file','.local/dev.env','-f','infra/compose.https.yaml')
 docker @c config --quiet
-docker @c up -d --build postgres keycloak annonces web
+docker @c up -d
 docker @c ps
-docker @c exec web nginx -t
-curl.exe --cacert .local/ca.crt -i https://localhost/api/listings
+docker @c exec -T web nginx -t
+$env:NODE_EXTRA_CA_CERTS = (Resolve-Path .local/https/localhost.crt).Path
+node scripts/test-https.cjs
+node frontend/recette/session.cjs --https
 ~~~
 
-La première ligne regroupe les paramètres PowerShell. Valider le fichier avant de démarrer. Vérifier ensuite les conteneurs, la syntaxe Nginx et la lecture publique en HTTPS. Contrôler que la réponse est du JSON, sans page HTML de secours.
+Vérifier la syntaxe, les origines, le certificat et le routage puis les parcours réels dans Edge. Utiliser uniquement les comptes fictifs du realm isolé.
 
 ## Parcours à réaliser avec deux membres distincts
 
