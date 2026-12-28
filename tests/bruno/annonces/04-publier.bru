@@ -1,0 +1,27 @@
+meta {
+  name: Publier
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{process.env.API_URL}}/api/listings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{process.env.ALICE_TOKEN}}
+}
+
+body:json {
+  {"title":"Figurine","type":"DON"}
+}
+
+script:post-response {
+  bru.setVar("id", res.getBody().id);
+}
+
+assert {
+  res.status: eq 201
+}

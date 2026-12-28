@@ -1,0 +1,19 @@
+meta {
+  name: Retrait interdit
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{process.env.API_URL}}/api/listings/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{process.env.BOB_TOKEN}}
+}
+
+assert {
+  res.status: eq 403
+}

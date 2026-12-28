@@ -1,0 +1,23 @@
+meta {
+  name: Titre vide
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{process.env.API_URL}}/api/listings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{process.env.ALICE_TOKEN}}
+}
+
+body:json {
+  {"title":"  ","type":"DON"}
+}
+
+assert {
+  res.status: eq 400
+}

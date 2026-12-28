@@ -1,0 +1,15 @@
+meta {
+  name: Liste
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{process.env.API_URL}}/api/listings
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

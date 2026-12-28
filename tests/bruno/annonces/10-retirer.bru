@@ -1,0 +1,19 @@
+meta {
+  name: Retirer
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{process.env.API_URL}}/api/listings/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{process.env.ALICE_TOKEN}}
+}
+
+assert {
+  res.status: eq 204
+}
