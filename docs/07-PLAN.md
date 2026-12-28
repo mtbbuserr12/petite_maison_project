@@ -8,13 +8,13 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La #30 ajoute le menu et les pages publiques. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
+La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. La #31 traite la connexion et les rôles. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
 Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Valider le menu de la #30 et sa CI avant la fusion puis la #31. Comparer les preuves à la grille annexe dès réception.
+Valider la recette OIDC de la #31 avant la fusion puis la liste publique #32. Comparer les preuves à la grille annexe dès réception.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
@@ -248,7 +248,7 @@ npm.cmd run test:e2e -- --workers=1
 npm.cmd start
 ~~~
 
-Ouvrir localhost:4200 puis arrêter le serveur avec Ctrl+C. La CI lance la compilation et les tests Angular en parallèle de la vérification Java. Pour la #30, vérifier Tab, Entrée, Échap et une adresse inconnue sur trois formats. Voir docs/preuves/04/30/.
+Ouvrir localhost:4200 puis arrêter le serveur avec Ctrl+C. La CI lance la compilation et les tests Angular en parallèle de la vérification Java. Pour la #30, vérifier Tab, Entrée, Échap et une adresse inconnue sur trois formats. Voir docs/preuves/04/30/. Pour la connexion, suivre la recette isolée dans docs/preuves/04/31/.
 
 | Fichier ou dossier | Contenu à écrire |
 |---|---|

@@ -1,6 +1,6 @@
 # Interface Angular • La Petite Maison de l’Épouvante
 
-La [fiche des Issues #29 et #30](../docs/parties/04-interface.md) explique l’organisation. Le site se visite sans connexion. La page Annonces présente les deux types de partage. La liste alimentée par l’API arrivera en #32.
+La [fiche des Issues #29 à #31](../docs/parties/04-interface.md) explique l’organisation. Le site se visite sans connexion. La page Annonces présente les deux types de partage. La liste alimentée par l’API arrivera en #32.
 
 ## Démarrer depuis un clone
 
@@ -22,6 +22,28 @@ Ouvrir [localhost:4200](http://localhost:4200/). Le titre de l’onglet se termi
 4. Saisir `/adresse/inconnue` après le port et suivre « Retour à l’accueil ».
 
 Avant de réinstaller avec `npm.cmd ci` sous Windows, arrêter le serveur de développement pour libérer le fichier exécutable d’esbuild.
+
+## Connexion et rôles de la #31
+
+Le serveur de développement standard attend le realm `pme` sur 18081. Le client public est inclus dans `infra/keycloak/realm-pme.json` pour une installation neuve. Pour un realm existant, le redémarrage ne réimporte pas le fichier. Depuis la racine, `node scripts/setup-auth.cjs` extrait uniquement le client public vers `.local/pme-angular.json`. Un administrateur peut l’importer dans le realm pme, vérifier les origines, activer le français et attribuer les rôles aux comptes de démonstration. Ne pas supprimer le volume.
+
+### Recette isolée, sans modifier le realm existant
+
+Avec Docker démarré, Node 24 et les dépendances installées, arrêter d’abord le serveur Angular sur 4200. Depuis la racine, dans PowerShell, lancer le fournisseur d’identité de recette puis l’interface.
+
+~~~powershell
+node scripts/auth-recipe.cjs
+Set-Location frontend
+npm.cmd start -- --configuration recette --host 127.0.0.1
+~~~
+
+1. Ouvrir [l’accueil local](http://127.0.0.1:4200/) puis **Connexion**. Sur téléphone, ouvrir le menu.
+2. Sur le formulaire Keycloak local du port 18082, utiliser le compte fictif `pme-demo-membre` ou `pme-demo-moderateur`. Le script génère les mots de passe dans `.local/auth-recette/`, un fichier par identifiant avec extension `.txt`. Les consulter uniquement en privé. Le dossier contient aussi le fichier d’import confidentiel.
+3. Vérifier le rôle sur **Ma session**. Recharger la page, puis choisir **Se déconnecter**. En accès direct, `/session` doit alors ramener à l’accueil.
+4. Dans un second terminal à la racine, `node frontend/recette/session.cjs` rejoue les parcours avec Edge et teste le Community Service en lecture sur 18083. Ce contrôle exige la base annonces démarrée et le JAR de la [partie 03](../backend/community-service/README.md). Le processus Spring de recette s’arrête en fin de test.
+5. Pour arrêter la démonstration, utiliser Ctrl+C dans le terminal Angular puis `docker stop pme-auth-recette`. Ce conteneur temporaire est supprimé à son arrêt. Les fichiers de recette locaux sont conservés.
+
+Le mode recette utilise HTTP exclusivement en boucle locale. Il n’active ni la liste des annonces (#32) ni le déploiement HTTPS (#35). [Résultats et captures](../docs/preuves/04/31/README.md).
 
 ## Compiler et tester
 

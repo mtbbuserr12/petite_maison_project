@@ -32,3 +32,5 @@ Depuis frontend/, utiliser npm.cmd ci, npm.cmd run build, npm.cmd run test:ci pu
 Les étapes suivantes seront déclenchées par la demande de l’utilisatrice. Ne génère pas d’application complète par anticipation.
 
 Pour la navigation, maintenir ensemble les entrées du menu et les routes publiques dans frontend/src/app/app.routes.ts. Rejouer le parcours au clavier sur ordinateur, tablette et téléphone. Vérifier la page active, le retour du focus, le repli sur page inconnue et les captures avant de les archiver.
+
+Pour la #31, distinguer le realm du projet (18081) et la recette isolée (18082). Les commandes et prérequis sont dans frontend/README.md. Les fichiers de .local/auth-recette/ sont confidentiels, y compris le JSON d’import. Sélectionner uniquement les captures vérifiées. Tester les opérations privées du contrat et garder les lectures publiques sans jeton.

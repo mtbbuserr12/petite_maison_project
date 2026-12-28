@@ -2,13 +2,13 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**#29 fusionnée, #30 en revue.** Les #31 à #36 restent à réaliser. [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
+**#29 et #30 fusionnées, #31 en revue.** Les #32 à #36 restent à réaliser. [Démarrage](../../frontend/README.md) · [Première page](../preuves/04/29/README.md) · [Navigation](../preuves/04/30/README.md)
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
 | [#29](https://github.com/mtbbuserr12/petite_maison_project/issues/29) | Initialiser Angular | Angular 22 et TypeScript strict. Premier écran compilé et affiché dans Edge. | frontend/package.json, angular.json et src/main.ts. Compiler puis charger la page d’accueil. |
 | [#30](https://github.com/mtbbuserr12/petite_maison_project/issues/30) | Organiser les pages | Navigation responsive, en-tête partagé et routes accessibles au clavier. | frontend/src/app/app.routes.ts et composants de navigation. Tester mobile, clavier et page inconnue. |
-| [#31](https://github.com/mtbbuserr12/petite_maison_project/issues/31) | Intégrer Keycloak | Après #29 et #24, créer le client navigateur public avec Authorization Code et PKCE. | src/app/auth/ et public/config.json sous frontend. Tester connexion, déconnexion, expiration, rôles et absence de jeton hors API autorisée. |
+| [#31](https://github.com/mtbbuserr12/petite_maison_project/issues/31) | Intégrer Keycloak | Client public, Authorization Code et PKCE S256, session et rôles. | src/app/auth/ et public/config.json sous frontend. Tester connexion, déconnexion, expiration, rôles et absence de jeton hors API autorisée. |
 | [#32](https://github.com/mtbbuserr12/petite_maison_project/issues/32) | Consulter les annonces | Après #30 et #25, afficher liste paginée et détail via le contrat OpenAPI. | frontend/src/app/listings/. Vérifier 200, liste vide, chargement, erreur réseau et détail 404. |
 | [#33](https://github.com/mtbbuserr12/petite_maison_project/issues/33) | Publier un don ou échange | Après #31 et #32, relier le formulaire accessible au POST. | Composant de création dans listings/. Vérifier 201, 400, annonce visible et 401 après perte de session. |
 | [#34](https://github.com/mtbbuserr12/petite_maison_project/issues/34) | Gérer ses annonces | Après #31, #32 et #25, utiliser mine, PUT et DELETE. | Espace membre dans listings/. Confirmer le retrait, vérifier la disparition publique et le 403 entre deux comptes. |
@@ -49,3 +49,22 @@ Le visiteur peut distinguer un don d’un échange, lire le guide et retrouver l
 4. `app.spec.ts` vérifie les titres, le menu et le focus. `frontend/e2e/navigation.spec.ts` complète le test de l’accueil avec les parcours clavier, les liens, le retour arrière, le guide et la page inconnue.
 
 [Schéma Angular](../05-ARCHITECTURE.md) · [Commandes et recette manuelle](../../frontend/README.md) · [Résultats, corrections et captures](../preuves/04/30/README.md)
+
+La PR #70 a intégré la #30 en `3d3b64f`. La [CI de main](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52281378934) a réussi.
+
+## #31 • Authentifier un membre et reconnaître ses droits
+
+La #31 traite la connexion de l’US02 après la #24 (contrôles serveur) et la #29 (Angular). Depuis la branche `feature/31-keycloak-authentication`, on peut se connecter, lire ses rôles sur « Ma session », recharger la page et se déconnecter. Le formulaire de mot de passe est servi par Keycloak.
+
+| Étape | Fichiers et responsabilité |
+|---|---|
+| Déclarer le client | `infra/keycloak/realm-pme.json` ajoute pme-angular, les retours explicites, le français, PKCE S256 et l’audience community-service. `scripts/setup-auth.cjs` extrait le client pour un import manuel sur une installation existante. |
+| Isoler la recette | `scripts/auth-recipe.cjs` réutilise la définition du client et les rôles, avec deux identités de démonstration distinctes des comptes techniques. `frontend/angular.json` sélectionne la configuration publique et le proxy de développement ou de recette. |
+| Démarrer Angular | Dans `frontend/`, `package.json` et le verrou fixent keycloak-js 26.2.5. `public/config.json` et `src/recette/config.json` indiquent le serveur, le realm et le client. `src/app/app.config.ts` initialise l’adaptateur avant la première navigation et installe l’intercepteur HTTP. |
+| Gérer la session | Dans `frontend/src/app/auth/`, `session.ts` gère les retours OIDC, les rôles, le renouvellement et la fin de session. `role-guard.ts` filtre l’accès à /session. `api-token.ts` limite le jeton aux opérations privées du contrat. |
+| Adapter l’interface | Dans `frontend/src/app/`, `app.routes.ts`, `pages/session-page/`, `shared/site-header/` et `app.css` ajoutent la page de session et les commandes de compte au clavier et sur téléphone. |
+| Prouver les droits | `frontend/src/app/auth/session.spec.ts` contrôle les états et les requêtes. Les tests de `frontend/e2e/` contrôlent le navigateur sans serveur externe. `frontend/recette/session.cjs` confronte les comptes fictifs au véritable Keycloak et au Community Service. |
+
+Le jeton d’accès reste en mémoire. L’application mémorise dans l’onglet un indicateur de session et, pendant une restauration, un chemin local. La bibliothèque gère son propre état transitoire de connexion. Lors d’un rechargement, Keycloak vérifie à nouveau la session. En cas de refus du renouvellement, l’interface efface les droits et quitte la page privée.
+
+[Schéma et ports](../05-ARCHITECTURE.md) · [Reproduire](../../frontend/README.md) · [Résultats et limites](../preuves/04/31/README.md) · [Guide officiel de l’adaptateur](https://www.keycloak.org/securing-apps/javascript-adapter)

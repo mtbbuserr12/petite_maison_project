@@ -41,6 +41,8 @@ test('le clavier permet de passer le menu ou de le parcourir', async ({ page }, 
     await press('Tab');
   } else {
     await expect(menu).toBeHidden();
+    await expect(nav.getByRole('button', { name: 'Connexion' })).toBeFocused();
+    await press('Shift+Tab');
     await press('Shift+Tab');
   }
   await expect(nav.getByText('Annonces')).toBeFocused();

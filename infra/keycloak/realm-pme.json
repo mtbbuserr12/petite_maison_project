@@ -1,6 +1,9 @@
 {
   "realm": "pme",
   "enabled": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
   "sslRequired": "none",
   "roles": {
     "realm": [
@@ -13,6 +16,39 @@
     ]
   },
   "clients": [
+    {
+      "clientId": "pme-angular",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:4200/session",
+        "http://localhost:4200/session"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:4200",
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:4200/##http://localhost:4200/"
+      },
+      "protocolMappers": [
+        {
+          "name": "community-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "community-service",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
     {
       "clientId": "test-alice",
       "enabled": true,

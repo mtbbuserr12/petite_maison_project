@@ -20,7 +20,7 @@ main:focus-visible {
   outline-offset: -3px;
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 66rem) {
   :host {
     --header-height: 4.5rem;
   }
