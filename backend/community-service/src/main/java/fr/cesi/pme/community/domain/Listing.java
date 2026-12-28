@@ -30,4 +30,12 @@ public record Listing(UUID id, String owner, String title, String description, T
     public static Listing publish(String owner, String title, String description, Type type) {
         return new Listing(UUID.randomUUID(), owner, title, description, type, Status.PUBLISHED, Instant.now());
     }
+
+    public Listing edit(String newTitle, String newDescription, Type newType) {
+        return new Listing(id, owner, newTitle, newDescription, newType, status, createdAt);
+    }
+
+    public Listing withdraw() {
+        return new Listing(id, owner, title, description, type, Status.WITHDRAWN, createdAt);
+    }
 }
