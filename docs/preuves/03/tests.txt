@@ -1,0 +1,7 @@
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.02 s -- in fr.cesi.pme.community.ListingApiIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.541 s -- in fr.cesi.pme.community.ListingIT
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.389 s -- in fr.cesi.pme.community.MigrationIT
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.803 s -- in fr.cesi.pme.community.application.ListingServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.90 s -- in fr.cesi.pme.community.CommunityServiceApplicationTests
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in fr.cesi.pme.community.domain.ListingTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in fr.cesi.pme.community.security.SecurityConfigTest

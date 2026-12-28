@@ -1,0 +1,16 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+CommunityService,fr.cesi.pme.community.domain,Listing.NotOwner,0,3,0,0,0,1,0,1,0,1
+CommunityService,fr.cesi.pme.community.domain,Listing.Status,0,21,0,0,0,1,0,1,0,1
+CommunityService,fr.cesi.pme.community.domain,Listing,0,155,1,23,0,23,1,17,0,6
+CommunityService,fr.cesi.pme.community.domain,Listing.Type,0,15,0,0,0,1,0,1,0,1
+CommunityService,fr.cesi.pme.community.application,ListingService.NotFound,0,3,0,0,0,1,0,1,0,1
+CommunityService,fr.cesi.pme.community.application,ListingService,0,91,0,8,0,17,0,12,0,8
+CommunityService,fr.cesi.pme.community.security,SecurityConfig,0,146,2,6,0,19,2,11,0,9
+CommunityService,fr.cesi.pme.community,CommunityServiceApplication,5,3,0,0,2,1,1,1,1,1
+CommunityService,fr.cesi.pme.community.web,ListingController.Request,0,12,0,0,0,1,0,1,0,1
+CommunityService,fr.cesi.pme.community.web,ListingController,0,77,0,0,0,11,0,7,0,7
+CommunityService,fr.cesi.pme.community.web,ApiErrors,4,20,0,0,1,5,1,5,1,5
+CommunityService,fr.cesi.pme.community.web,JsonConfig,0,31,0,0,0,6,0,4,0,4
+CommunityService,fr.cesi.pme.community.web,ListingController.Response,0,37,0,0,0,3,0,2,0,2
+CommunityService,fr.cesi.pme.community.infrastructure,JpaListingRepository,0,81,0,2,0,16,0,9,0,8
+CommunityService,fr.cesi.pme.community.infrastructure,ListingEntity,0,56,0,0,0,13,0,4,0,4

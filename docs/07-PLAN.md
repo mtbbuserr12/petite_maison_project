@@ -8,19 +8,19 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-La branche de la #19 part des 11 commits de main jusqu’à 23a4336. Le Community Service démarre localement. Angular, les manifestes applicatifs et la CI restent à construire.
+Les 11 commits de main se terminent en 23a4336. Le Community Service, PostgreSQL et Keycloak fonctionnent localement. Les parties 04 à 06 restent à développer. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
-Poste validé → Laboratoire validé → Première règle métier → Parcours utilisateur
+Poste validé → Identité testée → API vérifiée → Revue des PR
 
 ## Prochaine action vérifiable
 
-Rapprocher la grille de la matrice dès réception. Après revue et intégration de la #19, tester le titre vide dans la #20. PostgreSQL viendra ensuite.
+Contrôler les PR de la série #19 à #28 et leurs résultats GitHub Actions. Attendre la validation de chaque fusion, puis actualiser main. Comparer les preuves à la grille annexe dès réception.
 
-> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de 3B, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
+> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
 # Arborescence cible • un seul dépôt
 
-Les dossiers applicatifs sont proposés. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
+Le service Annonces existe. Les éléments des parties 04 à 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
 
 ~~~text
 petite_maison_project/
@@ -62,16 +62,16 @@ Le contrat HTTP appartient au service qui le fournit. Les exemples Bruno l’exe
 
 # Structure de chaque API Spring Boot
 
-Structure cible des deux API. Remplacer MODULE par community ou moderation. La #19 fournit les packages du premier service, son point d’entrée, sa configuration et son test de contexte.
+Structure cible des deux API. Remplacer MODULE par community ou moderation. La structure du premier service est détaillée dans docs/parties/03-community.md.
 
 ~~~text
 backend/<service>/
   pom.xml   mvnw   mvnw.cmd   .mvn/wrapper/maven-wrapper.properties
   Dockerfile   .dockerignore
   src/main/java/fr/cesi/pme/MODULE/
-    Application.java
+    CommunityServiceApplication.java ou ModerationServiceApplication.java
     domain/           Listing.java ou Report.java, règles et états
-    application/      CreateListing.java ou SubmitReport.java
+    application/      ListingService.java ou SubmitReport.java
     application/      ListingRepository.java ou ReportRepository.java
     web/              contrôleur, requêtes, réponses, gestion des erreurs
     infrastructure/   adaptateur JPA, entités et accès PostgreSQL
@@ -82,7 +82,7 @@ backend/<service>/
   src/test/java/fr/cesi/pme/MODULE/
     domain/           ListingTest.java ou ReportTest.java
     web/              tests HTTP et autorisations
-    integration/      ListingIT.java ou ReportIT.java
+    ListingIT.java ou ReportIT.java
   src/test/resources/application-test.yml
 ~~~
 
@@ -96,7 +96,7 @@ Le domaine ne dépend ni de Spring MVC ni de PostgreSQL. Une interface de dépô
 
 ## Configuration commune prévue
 
-Le pom fixe Java 21, Spring Boot compatible, les plugins de compilation et de tests. Surefire lance les classes Test. Failsafe doit être lié aux phases integration-test et verify pour les classes IT. JaCoCo publiera les rapports. Distinguer une suite verte d’une suite sans tests exécutés.
+Le pom fixe Java 21, Spring Boot compatible, les plugins de compilation et de tests. Surefire lance les classes Test. Failsafe exécute les IT en intégration et vérification. JaCoCo agrège les résultats. Les rapports du premier service sont disponibles sous target/.
 
 > Les deux fichiers V1__init.sql s’appliquent à deux bases différentes. Une migration déjà appliquée est conservée. Chaque évolution suivante reçoit une nouvelle version dans le service propriétaire.
 
@@ -166,60 +166,71 @@ Contrôler d’abord la mémoire, le pod HTTP et la disponibilité du port 18443
 
 > Critère atteint : sorties à 0 et retour du service vérifié. Les essais n’ont pas été relancés pour rédiger le bilan. L’application finale devra encore démontrer la persistance, le parcours navigateur et les permissions 401/403.
 
-# Étape 3 • premier test Annonces
+# Étape 3 • du domaine au stockage
 
-## 3A. Vérifier le Community Service • #19
+## 3A. Reproduire le contrôle du service • #19 et #20
 
-Le projet Maven existe dans backend/community-service. Spring Initializr a fourni le Wrapper et le squelette Web MVC. Le package racine fr.cesi.pme.community regroupe les cinq packages prévus par l’architecture.
+Le Wrapper fournit Maven 3.10.2. Le test ciblé vérifie les invariants de Listing sans dépendance au serveur. Depuis la racine, contrôler le JDK et exécuter le test du domaine.
 
 ~~~powershell
 git status --short --branch
 Set-Location backend/community-service
 .\mvnw.cmd -v
-.\mvnw.cmd verify
-~~~
-
-Attendu avec Java 21 et Maven 3.10.2 • Un test de contexte réussi et un JAR exécutable dans target. Voir le README du service pour le démarrage. Rester dans ce dossier pour les tests de 3B.
-
-## 3B. Démontrer la règle avant la base
-
-Créer une classe Listing avec une fabrique de création compilable et un test ListingTest. Le test doit attendre un refus explicite pour un titre vide et accepter un titre valide. Proposer le même refus pour un titre composé d’espaces. Lancer la première ligne avant la règle puis la seconde après correction.
-
-~~~powershell
 .\mvnw.cmd "-Dtest=ListingTest" test
-.\mvnw.cmd "-Dtest=ListingTest" test
-.\mvnw.cmd verify
 Set-Location ../..
 ~~~
 
-> Premier jalon : conserver le premier échec d’assertion puis la réussite et le nombre de tests. Une erreur de téléchargement ou de compilation ne valide pas ce scénario. Livrer le Wrapper, le domaine, les tests et la preuve avant de poursuivre 3C.
+Résultat final • Dix tests du domaine. Les six échecs initiaux ont mis en évidence les titres invalides avant correction. Le domaine conserve aussi les règles de propriété lors d’une modification ou d’un retrait.
 
-# Étape 3 • API, stockage et intégration
+## 3B. Préparer PostgreSQL et Keycloak • #21 à #24
 
-## 3C. Fichiers à compléter après le premier test
-
-| Emplacement | Contenu et paramétrage prévus |
-|---|---|
-| infra/compose.yaml et postgres/init.sql | Services postgres et keycloak. Bases annonces, moderation, keycloak et comptes distincts. Volume persistant. Initialisation au premier démarrage. |
-| infra/.env.example | Noms des paramètres, aucune valeur sensible. Préparer .local/dev.env hors Git. |
-| infra/keycloak/realm-pme.json | Domaine pme, rôles membre et moderateur, audience de l’API, configuration sans compte réel. |
-| pom.xml et application.yml | Ajouter JPA, pilote PostgreSQL, Flyway avec prise en charge PostgreSQL, serveur de ressources OAuth et Testcontainers. URL, utilisateur, mot de passe et émetteur injectés. DDL en mode validate. |
-| db/migration/V1__init.sql | Table listings avec identifiant, titre obligatoire, description, type, propriétaire, état et date. Index pour la liste publique paginée. |
-| docs/contrats/annonces.yaml | GET paginé, GET par identifiant et POST /api/listings. Champs, erreurs et sécurité. |
-
-## 3D. Contrôler le stockage et l’API
+Depuis la racine, générer les paramètres locaux puis vérifier le fichier Compose sans afficher les valeurs. Démarrer les deux dépendances. Attendre la découverte du domaine pme avant les appels authentifiés.
 
 ~~~powershell
+node scripts/init-dev.cjs
 docker compose --env-file .local/dev.env -f infra/compose.yaml config --quiet
 docker compose --env-file .local/dev.env -f infra/compose.yaml up -d postgres keycloak
-Set-Location backend/community-service
-.\mvnw.cmd verify
-.\mvnw.cmd spring-boot:run
+docker compose --env-file .local/dev.env -f infra/compose.yaml ps
 ~~~
 
-Valider la configuration, démarrer les dépendances, vérifier les tests puis lancer le serveur au premier plan avec ses variables déjà injectées. Dans Bruno, utiliser tests/bruno/annonces avec des comptes fictifs. Créer, relever l’identifiant, arrêter et relancer l’API, puis relire le même objet.
+| Composant | Effet attendu |
+|---|---|
+| PostgreSQL | Seul le compte applicatif concerné accède à sa base métier. Le volume persiste après redémarrage. |
+| Flyway | La migration V1 crée listings et les index. Une seconde exécution ne crée rien de plus. |
+| JPA | Le schéma est vérifié puis les annonces sont conservées et filtrées. |
+| Keycloak | Les deux clients techniques permettent de vérifier les droits sur des données fictives. |
 
-> Validation : POST autorisé 201, vide 400, anonyme 401, GET 200 après redémarrage, liste paginée sans annonce retirée. ListingIT utilise un PostgreSQL temporaire. Ajouter .github/workflows/ci.yml pour Java 21 et verify sur branche et demande de fusion. Livrer contrat, migration, tests locaux et exécution CI verte.
+> Les paramètres de .local/dev.env ne doivent jamais être publiés. Le guide de démarrage dans backend/community-service/README.md décrit les ports et la reprise.
+
+# Étape 3 • API, tests et livraison
+
+## 3C. Rejouer les tests des #25 à #27
+
+Dans PowerShell depuis la racine, reconstruire le JAR, lancer les deux suites, contrôler le seuil de couverture et revenir à la racine. Docker est nécessaire à Testcontainers. Pour la recette externe, vérifier que les deux services de 3B sont prêts.
+
+~~~powershell
+Set-Location backend/community-service
+.\mvnw.cmd -B -ntp -itr clean verify
+if ($LASTEXITCODE) { throw "Validation Maven à reprendre" }
+Set-Location ../..
+node scripts/test-restart.cjs
+npm.cmd install --prefix .local/bruno --ignore-scripts --no-fund --no-audit @usebruno/cli@4.4.0
+node scripts/test-bruno.cjs
+~~~
+
+Le premier script vérifie la persistance entre deux démarrages du JAR. Le second lance les requêtes de tests/bruno/annonces/. Le fichier docs/contrats/annonces.yaml définit les six opérations.
+
+| Parcours | Réponse |
+|---|---|
+| Visiteur | 200 pour la liste et le détail publié. Les annonces masquées et retirées sont exclues. |
+| Membre | 201 à la création, 200 à la modification, 204 au retrait puis 404. |
+| Refus | 400 pour les données invalides, 401 sans identité valide, 403 pour le mauvais propriétaire. |
+
+## 3D. Relire les preuves • #28
+
+Depuis la racine, utiliser git status --short --branch puis git diff --check. Vérifier également les nouveaux fichiers. Les résultats filtrés et la couverture sont dans docs/preuves/03/. Le journal est généré avec node scripts/rapport.cjs --apercu.
+
+> 21 tests Java et 12 assertions Bruno réussis. Vérifier la CI sur la révision à intégrer. Chaque fusion requiert un accord explicite. La #29 reste bloquée tant que la série n’est pas validée.
 
 # Étape 4 • publier depuis Angular
 
@@ -229,7 +240,9 @@ Après intégration de l’étape 3, repartir de main synchronisée. Vérifier l
 
 ~~~powershell
 git status --short --branch
-git switch -c feature/us04-parcours-annonces
+git switch main
+git pull --ff-only
+git switch -c feature/29-init-angular
 if (Test-Path frontend) { throw "Client déjà présent" }
 npx @angular/cli@22 new frontend --routing --style=css --skip-git --skip-install
 Set-Location frontend
@@ -245,7 +258,7 @@ Le générateur prépare le routage. npm install crée le verrou à conserver. U
 |---|---|
 | frontend/public/config.json et src/app/auth/ | Émetteur, identifiant public, connexion par code avec PKCE, déconnexion. Aucun secret client dans Angular. |
 | src/app/listings/ et app.routes.ts | Liste paginée, détail, formulaire accessible, retrait confirmé et affichage des erreurs. Tests associés .spec.ts. |
-| backend/community-service | Mise à jour et retrait par propriétaire. Comparer le sujet du jeton au propriétaire enregistré. |
+| backend/community-service | Réutiliser les contrôles de propriété de la partie 03 et tester les refus depuis Angular. |
 | infra/nginx/default.conf | Servir Angular, repli sur index.html, conserver les chemins /api/listings, bloquer les routes internes. Certificat local valide. |
 | frontend/Dockerfile et infra/compose.yaml | Construire le client puis servir sa sortie via Nginx. Ajouter les services annonces et web. Monter les certificats hors Git. |
 
@@ -290,7 +303,9 @@ Reprendre la structure Maven validée et les versions du premier service. Utilis
 
 ~~~powershell
 git status --short --branch
-git switch -c feature/us05-signalements
+git switch main
+git pull --ff-only
+git switch -c feature/37-init-moderation-service
 if (Test-Path backend/moderation-service) { throw "Dossier existant" }
 $u = 'https://start.spring.io/starter.zip?type=maven-project'
 $u += '&javaVersion=21&groupId=fr.cesi.pme&language=java'
@@ -424,7 +439,7 @@ git diff --stat
 git add -- docs/02-SUIVI.md docs/07-PLAN.md docs/suivi/Journal.pdf
 git diff --cached --stat
 git diff --cached --check
-git commit -m "docs: consigner les vérifications de la fonctionnalité"
+git commit -m "docs: consigner les vérifications (#NUMERO)"
 $branche = git branch --show-current
 git push -u origin $branche
 $ref = git ls-remote origin "refs/heads/$branche"
@@ -432,7 +447,7 @@ if ($LASTEXITCODE) { throw "Lecture distante impossible" }
 ($ref -split '\s+')[0] -eq (git rev-parse HEAD)
 ~~~
 
-Adapter la sélection au changement. Séparer code testé et documentation si utile. N’envoyer que la branche prévue après accord. Comparer les références et consigner le résultat dans le relevé suivant. Une branche publiée ne prouve ni la réussite de la CI ni la fusion dans main.
+Une seule Issue par branche. Après les tests et la revue locale, commiter avec la référence de l’Issue, publier et ouvrir la PR vers main avec Closes #NUMERO. Passer en Testing. Contrôler la CI et attendre la validation explicite avant fusion. Passer en Done après intégration, puis actualiser main avant la prochaine branche.
 
 ## Règles du tableau
 

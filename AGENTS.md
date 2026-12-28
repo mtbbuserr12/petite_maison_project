@@ -8,7 +8,15 @@ Communique en français, avec des étapes courtes et vérifiables. Lis d’abord
 - Un seul dépôt et deux microservices Spring Boot. Angular, Nginx, Keycloak, PostgreSQL avec bases séparées. Pas de passerelle Java supplémentaire. Les deux vues dans `docs/PME-Microservices.drawio` font référence.
 - Favorise DRY et SOLID. Chaque règle métier a un seul propriétaire. Le contrôleur traduit HTTP, l’application coordonne et le domaine protège les règles. Ajoute une abstraction seulement si elle isole une réelle dépendance.
 - Travaille sur une fonctionnalité à la fois avec ses tests et sa documentation. Renseigne le suivi, les écarts et la prochaine action avec des observations réelles. En cas d’échec, garde la tâche ouverte et note le test à rejouer.
-- Données fictives uniquement. Ne lis ni n’affiche les secrets. Ne copie pas de jeton ou de chemin personnel dans les rapports. Aucun push, changement de visibilité, publication ou suppression sans demande explicite. Laisse la personne effectuer toute connexion interactive.
+- Données fictives uniquement. Ne lis ni n’affiche les secrets. Ne copie pas de jeton ou de chemin personnel dans les rapports. Pour les Issues du projet, le commit sur branche dédiée, le push de cette branche et la création de la PR sont autorisés selon la procédure ci-dessous. Aucun changement de visibilité, suppression ou autre publication sans demande explicite. Laisse la personne effectuer toute connexion interactive.
+
+## Cycle Git obligatoire à partir de la partie 04
+
+1. Vérifier la validation, la fusion et la clôture de la tâche précédente. Attendre la validation de toute la partie 03 avant la #29. Partir d’un répertoire propre, actualiser main avec git pull --ff-only et lire l’Issue, les critères et les dépendances via gh.
+2. Créer une branche feature/NUMERO-description depuis main, passer l’Issue en In Progress et limiter les changements à cette tâche. Aucun commit sur main.
+3. Développer, tester et documenter en français. Revoir les fichiers, les différences et les secrets. Corriger les échecs et conserver les résultats. Ne pas accumuler plusieurs Issues dans le répertoire de travail.
+4. Commiter avec le numéro de l’Issue, publier la branche, créer la PR vers main avec Closes #NUMERO puis passer en Testing. Relier les commandes et les preuves au commit testé dans la PR et le suivi.
+5. Contrôler GitHub Actions sur le dernier commit et présenter le bilan. Attendre la validation explicite de l’utilisatrice avant chaque fusion. Après fusion, vérifier main, la clôture et le passage en Done. Commencer seulement ensuite la tâche suivante.
 
 ## Étape 1 sur le PC
 
