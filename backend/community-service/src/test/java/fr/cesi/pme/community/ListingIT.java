@@ -20,13 +20,13 @@ class ListingIT {
         tx.executeWithoutResult(s -> {
             Listing saved = repository.findPublished(listing.id()).orElseThrow();
             assertThat(saved.owner()).isEqualTo("owner-it");
-            repository.update(saved.edit("BD", "Ancienne", Listing.Type.ECHANGE));
+            repository.update(saved.edit("owner-it", "BD", "Ancienne", Listing.Type.ECHANGE));
         });
         tx.executeWithoutResult(s -> {
             Listing changed = repository.findPublished(listing.id()).orElseThrow();
             assertThat(changed.title()).isEqualTo("BD");
             assertThat(changed.type()).isEqualTo(Listing.Type.ECHANGE);
-            repository.update(changed.withdraw());
+            repository.update(changed.withdraw("owner-it"));
         });
         tx.executeWithoutResult(s -> {
             assertThat(repository.findPublished(listing.id())).isEmpty();

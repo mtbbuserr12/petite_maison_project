@@ -31,11 +31,24 @@ public record Listing(UUID id, String owner, String title, String description, T
         return new Listing(UUID.randomUUID(), owner, title, description, type, Status.PUBLISHED, Instant.now());
     }
 
-    public Listing edit(String newTitle, String newDescription, Type newType) {
+    public static class NotOwner extends RuntimeException {}
+
+    private void checkOwner(String actor) {
+        if (!owner.equals(actor)) {
+            throw new NotOwner();
+        }
+        if (status != Status.PUBLISHED) {
+            throw new IllegalStateException("Annonce indisponible");
+        }
+    }
+
+    public Listing edit(String actor, String newTitle, String newDescription, Type newType) {
+        checkOwner(actor);
         return new Listing(id, owner, newTitle, newDescription, newType, status, createdAt);
     }
 
-    public Listing withdraw() {
+    public Listing withdraw(String actor) {
+        checkOwner(actor);
         return new Listing(id, owner, title, description, type, Status.WITHDRAWN, createdAt);
     }
 }

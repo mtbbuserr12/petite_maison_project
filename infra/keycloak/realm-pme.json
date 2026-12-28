@@ -1,0 +1,77 @@
+{
+  "realm": "pme",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "membre"
+      },
+      {
+        "name": "moderateur"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "test-alice",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "secret": "${ALICE_SECRET}",
+      "protocolMappers": [
+        {
+          "name": "community-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "community-service",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "test-bob",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "secret": "${BOB_SECRET}",
+      "protocolMappers": [
+        {
+          "name": "community-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "community-service",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-test-alice",
+      "enabled": true,
+      "serviceAccountClientId": "test-alice",
+      "realmRoles": [
+        "membre"
+      ]
+    },
+    {
+      "username": "service-account-test-bob",
+      "enabled": true,
+      "serviceAccountClientId": "test-bob",
+      "realmRoles": [
+        "membre"
+      ]
+    }
+  ]
+}
