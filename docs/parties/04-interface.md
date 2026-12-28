@@ -39,6 +39,8 @@ La validation a permis la fusion de la PR #69 dans `main` au commit `a32fefc`. L
 
 ## #30 • Navigation et composants communs
 
+[Commit 0f60101](https://github.com/mtbbuserr12/petite_maison_project/commit/0f60101cb489049174fc9a3d646e0af9fb231cd5) · [PR #70](https://github.com/mtbbuserr12/petite_maison_project/pull/70) · [CI de la PR](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52279635145)
+
 Le visiteur peut distinguer un don d’un échange, lire le guide et retrouver l’accueil. La page Annonces indique que la liste n’est pas encore disponible. Elle ne contient aucune donnée fictive présentée comme une annonce réelle.
 
 1. Dans `frontend/src/app/`, `app.routes.ts` définit les liens, les titres et la route de secours. `app.config.ts` rétablit le haut de page. `app.ts`, `app.html` et `app.css` proposent un lien d’évitement et déplacent le focus vers le contenu après navigation.

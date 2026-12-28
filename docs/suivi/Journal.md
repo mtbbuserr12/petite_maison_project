@@ -535,7 +535,7 @@ Les deux tests Vitest et les trois contrôles Playwright réussissent. Les captu
 
 # Partie 4 • Navigation publique
 
-28 décembre 2026 • Issue #30 • feature/30-ui-navigation
+28 décembre 2026 • Issue #30 • feature/30-ui-navigation • 0f60101 • PR #70
 
 ## Depuis la page d’accueil
 
@@ -549,4 +549,4 @@ Dans frontend/, npm.cmd run build compile Angular. npm.cmd run test:ci valide hu
 
 Sur téléphone, ouvrir le menu avec Entrée et le fermer avec Échap. Le focus revient au bouton. Après un premier échec, le test attend la réouverture effective du menu avant de poursuivre avec Tab. Trois répétitions réussies.
 
-> Preuves et commandes dans docs/preuves/04/30/. Valider cette navigation avant la fusion et le travail sur la connexion.
+> GitHub Actions • Angular et Java validés sur 0f60101. Preuves dans docs/preuves/04/30/. La fusion reste soumise à validation.
