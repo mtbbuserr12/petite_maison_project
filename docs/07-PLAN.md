@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Après fusion, persister les signalements et tester leur isolation en #39. Voir docs/preuves/05/38/.
+Après fusion, exposer le dépôt de signalement authentifié en #40. Voir docs/preuves/05/39/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 

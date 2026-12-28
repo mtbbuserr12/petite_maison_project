@@ -1,6 +1,14 @@
 spring:
   application:
     name: moderation-service
+  datasource:
+    url: ${MODERATION_URL:jdbc:postgresql://127.0.0.1:55432/moderation}
+    username: moderation
+    password: ${MODERATION_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
 server:
   address: 127.0.0.1
   port: 18084

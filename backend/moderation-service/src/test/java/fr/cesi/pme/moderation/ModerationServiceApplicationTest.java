@@ -1,7 +1,6 @@
 package fr.cesi.pme.moderation;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.net.URI;
@@ -12,9 +11,7 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        useMainMethod = SpringBootTest.UseMainMethod.ALWAYS)
-class ModerationServiceApplicationTest {
+class ModerationServiceApplicationTest extends TestDatabase {
 
     @Test
     void startsHttpServer(@LocalServerPort int port) throws Exception {

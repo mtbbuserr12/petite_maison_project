@@ -676,3 +676,17 @@ Le domaine exige un motif et deux membres distincts. Un classement termine le si
 Une nouvelle tentative identique garde la décision initiale. La garantie contre deux créations concurrentes relève de l’index PostgreSQL de la #39.
 
 > Après fusion, persister les signalements et tester leur isolation en #39.
+
+# Partie 5 • Persistance et isolation de Modération
+
+28/12/2026 • Issue #39 • feature/39-moderation-database • fb0a875
+
+PostgreSQL stocke le signalement et son éventuelle décision dans une ligne. Un index unique partiel protège les créations simultanées pour un même membre et une même annonce.
+
+## Vérification
+
+14 tests réussis, 75 lignes couvertes sur 76. Deux créations simultanées donnent une seule insertion. Un classement autorise un nouveau signalement. Flyway ne rejoue aucune migration déjà appliquée.
+
+Les deux rôles applicatifs sont privés du droit de connexion à la base de l’autre service. Les essais utilisent deux instances jetables séparées pour les phases Maven.
+
+> Après fusion, exposer le dépôt de signalement authentifié en #40.

@@ -452,3 +452,21 @@ Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify.
 Une nouvelle tentative identique garde la décision initiale. La garantie contre deux créations concurrentes relève de l’index PostgreSQL de la #39.
 
 > Preuves et fichiers dans docs/preuves/05/38/.
+
+# Partie 5 • Contrôles de la #39
+
+Persistance et isolation de Modération • 28/12/2026 • fb0a875
+
+PostgreSQL stocke le signalement et son éventuelle décision dans une ligne. Un index unique partiel protège les créations simultanées pour un même membre et une même annonce.
+
+## Reproduction
+
+Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify. Consulter les résultats sous target/ et le rapport JaCoCo dans target/site/jacoco/.
+
+## Résultats
+
+14 tests réussis, 75 lignes couvertes sur 76. Deux créations simultanées donnent une seule insertion. Un classement autorise un nouveau signalement. Flyway ne rejoue aucune migration déjà appliquée.
+
+Les deux rôles applicatifs sont privés du droit de connexion à la base de l’autre service. Les essais utilisent deux instances jetables séparées pour les phases Maven.
+
+> Preuves et fichiers dans docs/preuves/05/39/.
