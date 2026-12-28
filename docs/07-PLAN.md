@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Après fusion de la #37, développer les règles de signalement et de décision en #38. Voir docs/preuves/05/37/.
+Après fusion, persister les signalements et tester leur isolation en #39. Voir docs/preuves/05/38/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
