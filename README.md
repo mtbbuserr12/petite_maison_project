@@ -4,7 +4,11 @@ Projet individuel CESI · Superviser et assurer le développement des applicatio
 
 **[Sommaire des six parties et des 50 tâches](docs/SOMMAIRE.md)** · [Démarrer le Community Service](backend/community-service/README.md) · [Recette et couverture](docs/preuves/03/bilan.md) · [Commits, PR et CI](docs/preuves/03/git.md)
 
-La partie 03 est testée localement. Un visiteur consulte les annonces publiées. Un membre peut publier un don ou un échange, consulter ses annonces, les modifier et les retirer. Les opérations privées sont vérifiées avec deux identités techniques Keycloak.
+La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées. Un membre peut publier un don ou un échange, consulter ses annonces, les modifier et les retirer. Les opérations privées sont vérifiées avec deux identités techniques Keycloak.
+
+**[Démarrer Angular](frontend/README.md)** · [Partie 04 par Issue](docs/parties/04-interface.md) · [Voir l’accueil dans Edge](docs/preuves/04/29/desktop.png)
+
+La #29 fournit le premier écran en français. Depuis la racine dans PowerShell, exécuter `Set-Location frontend`, puis `npm.cmd ci` et `npm.cmd start`. Ouvrir [localhost:4200](http://localhost:4200/). Les opérations sur les annonces restent accessibles par l’API pendant la construction des parcours navigateur.
 
 **[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
 
@@ -47,14 +51,15 @@ Chaque ligne indique un résultat et la version détectée si disponible. Un cod
 ## Organisation du dépôt
 
 ~~~text
+frontend/                     Angular, tests Vitest et Playwright
 backend/community-service/    API Spring Boot, règles, tests et migrations
 infra/                        PostgreSQL, Keycloak et configuration Compose
 scripts/                      diagnostic, démarrage, recettes et journal
 tests/bruno/annonces/         collection HTTP ordonnée
-.github/workflows/ci.yml      compilation, tests et couverture Java
+.github/workflows/ci.yml      compilation, tests et couverture Java et Angular
 docs/                         sommaire, parties, contrats, preuves et suivi
 ~~~
 
-Le client Angular et Nginx seront développés en partie 04. Le second service Spring Boot sera développé en partie 05. La partie 06 réunira déploiement, mesures et audit.
+La partie 04 se poursuit avec la navigation, les parcours utilisateur et Nginx. Le second service Spring Boot sera développé en partie 05. La partie 06 réunira déploiement, mesures et audit.
 
 Les documents de référence sont les consignes individuelles CESI et le contexte d’entreprise du 6 mars 2025. Les documents originaux et les données de compte restent hors du dépôt.

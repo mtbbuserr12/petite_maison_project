@@ -1,4 +1,4 @@
-# Bilan et feuille de route • 27 décembre 2026
+# Bilan et feuille de route • 28 décembre 2026
 
 Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et les tâches à venir. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
 
@@ -8,13 +8,13 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 ## Ce que le dépôt prouve
 
-Les 11 commits de main se terminent en 23a4336. Le Community Service, PostgreSQL et Keycloak fonctionnent localement. Les parties 04 à 06 restent à développer. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
+La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La #29 fournit le premier écran Angular, les configurations et les tests. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
-Poste validé → Identité testée → API vérifiée → Revue des PR
+Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Contrôler les PR de la série #19 à #28 et leurs résultats GitHub Actions. Attendre la validation de chaque fusion, puis actualiser main. Comparer les preuves à la grille annexe dès réception.
+Vérifier la CI et valider la PR #29 avant de démarrer la navigation en #30. Comparer les preuves à la grille annexe dès réception.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 04, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
@@ -230,29 +230,25 @@ Le premier script vérifie la persistance entre deux démarrages du JAR. Le seco
 
 Depuis la racine, utiliser git status --short --branch puis git diff --check. Vérifier également les nouveaux fichiers. Les résultats filtrés et la couverture sont dans docs/preuves/03/. Le journal est généré avec node scripts/rapport.cjs --apercu.
 
-> 21 tests Java et 12 assertions Bruno réussis. Vérifier la CI sur la révision à intégrer. Chaque fusion requiert un accord explicite. La #29 reste bloquée tant que la série n’est pas validée.
+> 21 tests Java et 12 assertions Bruno réussis. PR #59 à #68 fusionnées le 28 décembre après validation. Chaque Issue a été clôturée puis vérifiée dans le Project.
 
 # Étape 4 • publier depuis Angular
 
 ## 4A. Construire le parcours US01 à US04
 
-Après intégration de l’étape 3, repartir de main synchronisée. Vérifier la compatibilité Angular et Node avant de retenir la version. Exemple de création initiale avec Angular 22, à exécuter une seule fois.
+La #29 a été créée depuis main synchronisée. Depuis la racine, dans PowerShell avec Node 24 et Edge, reproduire l’installation puis vérifier l’interface sans relancer le générateur.
 
 ~~~powershell
 git status --short --branch
-git switch main
-git pull --ff-only
-git switch -c feature/29-init-angular
-if (Test-Path frontend) { throw "Client déjà présent" }
-npx @angular/cli@22 new frontend --routing --style=css --skip-git --skip-install
 Set-Location frontend
-npm install
-npm test -- --watch=false
-npm run build
-Set-Location ..
+npm.cmd ci
+npm.cmd run build
+npm.cmd run test:ci
+npm.cmd run test:e2e -- --workers=1
+npm.cmd start
 ~~~
 
-Le générateur prépare le routage. npm install crée le verrou à conserver. Utiliser npm ci aux exécutions suivantes. Compléter les sources avant les tests et la compilation. Ajouter le contrôle npm ci, tests et build à ci.yml.
+Ouvrir localhost:4200 puis arrêter le serveur avec Ctrl+C. La CI lance la compilation et les tests Angular en parallèle de la vérification Java. La #30 doit attendre la validation de la #29.
 
 | Fichier ou dossier | Contenu à écrire |
 |---|---|

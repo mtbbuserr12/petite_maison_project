@@ -1,4 +1,4 @@
-name: Community Service
+name: Validation du projet
 on:
   push:
     branches: [main, 'feature/**']
@@ -35,6 +35,42 @@ jobs:
             backend/community-service/target/surefire-reports/*.txt
             backend/community-service/target/failsafe-reports/*.txt
             backend/community-service/target/site/jacoco/
+
+  frontend:
+    name: Interface Angular
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Installer les versions verrouillées
+        run: npm ci
+      - name: Compiler la version de production
+        run: npm run build
+      - name: Exécuter les tests et mesurer la couverture
+        run: npm run test:ci
+      - name: Installer Chromium pour Playwright
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Vérifier l’affichage et l’accessibilité
+        run: npm run test:e2e
+      - name: Conserver la couverture et les captures
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: frontend-reports
+          if-no-files-found: error
+          path: |
+            frontend/coverage/
+            frontend/test-results/**/*.png
 
   # Reprise unique des versions créées avant l’introduction du workflow.
   reprise:

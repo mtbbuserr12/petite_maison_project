@@ -17,9 +17,9 @@ La branche main est restée sur [23a4336](https://github.com/mtbbuserr12/petite_
 | [#25](https://github.com/mtbbuserr12/petite_maison_project/issues/25) | `feature/25-listing-rest-api` | [d64dc54](https://github.com/mtbbuserr12/petite_maison_project/commit/d64dc54cc5dd3b507ae2a155b6c950adf4714961) | [#65](https://github.com/mtbbuserr12/petite_maison_project/pull/65) | 16 | [Réussi](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52177835927/job/161348027738) |
 | [#26](https://github.com/mtbbuserr12/petite_maison_project/issues/26) | `feature/26-integration-api-tests` | [df39a5c](https://github.com/mtbbuserr12/petite_maison_project/commit/df39a5c65cbad864b0073f20a533248171d1dd28) | [#66](https://github.com/mtbbuserr12/petite_maison_project/pull/66) | 21 | [Réussi](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52177835927/job/161348027521) |
 | [#27](https://github.com/mtbbuserr12/petite_maison_project/issues/27) | `feature/27-community-ci` | [11b5119](https://github.com/mtbbuserr12/petite_maison_project/commit/11b5119aa03f6dee4010479e6e3bb1131b4e631b) | [#67](https://github.com/mtbbuserr12/petite_maison_project/pull/67) | 21 | [Réussi](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52177835927/job/161348027951) |
-| [#28](https://github.com/mtbbuserr12/petite_maison_project/issues/28) | `feature/28-validate-community` | [Historique](https://github.com/mtbbuserr12/petite_maison_project/commits/feature/28-validate-community/) | [Recherche](https://github.com/mtbbuserr12/petite_maison_project/pulls?q=is%3Apr+head%3Afeature%2F28-validate-community) | 21 | [Actions](https://github.com/mtbbuserr12/petite_maison_project/actions?query=branch%3Afeature%2F28-validate-community) |
+| [#28](https://github.com/mtbbuserr12/petite_maison_project/issues/28) | `feature/28-validate-community` | [060be0b](https://github.com/mtbbuserr12/petite_maison_project/commit/060be0b) | [#68](https://github.com/mtbbuserr12/petite_maison_project/pull/68) | 21 | [Actions](https://github.com/mtbbuserr12/petite_maison_project/actions?query=branch%3Afeature%2F28-validate-community) |
 
-Pour la #28, les liens de branche permettent de retrouver le commit et la PR générés après la rédaction de cette fiche. Ne pas additionner les tests des lignes successives, car chaque suite inclut les acquis précédents.
+Ne pas additionner les tests des lignes successives, car chaque suite inclut les acquis précédents.
 
 ## Choix de répartition et contrôles
 
@@ -42,7 +42,7 @@ gh pr checks 67
 
 Pour chaque version, vérifier la branche et le périmètre avec `git status --short --branch`, `git diff --cached --stat` et `git diff --cached --check`. Dans `backend/community-service/`, lancer `.\mvnw.cmd -B -ntp -itr clean verify` après arrêt du JAR concerné ou dans un répertoire de travail distinct. Les [instructions de recette](../../../backend/community-service/README.md) détaillent Compose et Bruno.
 
-## Ordre de revue et de fusion
+## Ordre de revue et de fusion prévu le 27 décembre
 
 Chaque PR contient un seul commit de la tâche et cible la branche précédente, sauf la première qui cible main. Cette exception de reprise isole les différences et ne vaut pas autorisation de fusion.
 
@@ -50,3 +50,13 @@ Chaque PR contient un seul commit de la tâche et cible la branche précédente,
 2. Après autorisation explicite, intégrer la PR vers main avec un commit de fusion qui conserve les SHA. Éviter le squash et le rebase sur cette série.
 3. Vérifier la clôture de la bonne Issue et le statut Done après intégration. Recibler la PR suivante vers main si nécessaire pour rendre le mot-clé Closes effectif. Recontrôler le contenu, le SHA et les résultats applicables avant chaque fusion. Une modification du code impose de retester la révision.
 4. Après la validation de la série, actualiser main localement en avance rapide. La #29 démarre alors selon [la procédure par Issue](../../../AGENTS.md).
+
+## Clôture vérifiée avant la #29 le 28 décembre 2026
+
+Après validation de l’utilisatrice, chaque PR a été intégrée vers main dans l’ordre prévu. Pour chaque fusion, l’arbre de départ correspondait au parent du commit testé et l’arbre final à son contenu. Les dix Issues ont été vérifiées en CLOSED et Done.
+
+| PR | #59 | #60 | #61 | #62 | #63 | #64 | #65 | #66 | #67 | #68 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Fusion | def0f2b | c8fe922 | 11a7efd | 7630e69 | 36376d9 | 76dad5d | 7f3144a | d318ca1 | 17e02a2 | b4e235d |
+
+La [CI de main](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52273783543) a réussi. Le poste a été synchronisé en avance rapide. Les branches ont été conservées.

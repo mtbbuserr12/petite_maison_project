@@ -93,3 +93,20 @@ PostgreSQL 17 sur 127.0.0.1:55432, volume pgdata
 Le port 18080 est celui du lancement manuel. Les tests choisissent un port libre. Le service vérifie la signature avec les clés publiques Keycloak, l’émetteur, l’audience et la validité temporelle du jeton. L’identité de l’auteur vient du sujet. Le domaine vérifie la propriété lors de chaque modification et retrait.
 
 Le [contrat des annonces](contrats/annonces.yaml) définit la frontière HTTP et le [détail par Issue](parties/03-community.md) explique la séparation des responsabilités. En local, les clients techniques fonctionnent sur la boucle locale HTTP. Le déploiement cible conserve Nginx et HTTPS.
+
+## Partie 04 • Première page Angular (#29)
+
+~~~mermaid
+flowchart LR
+  B[Navigateur] -->|GET /| S[Serveur Angular local]
+  S -->|HTML, JS, CSS et ressources locales| B
+  subgraph Application Angular
+    A[App] --> R[RouterOutlet]
+    R -->|chemin vide| H[Home]
+  end
+  B --> A
+~~~
+
+`src/main.ts` initialise le composant racine. Le routeur injecte Home dans la zone principale et choisit le titre de l’onglet suivant la configuration. Les ressources graphiques sont servies localement. Le serveur de développement utilise le port 4200 et les tests le port 4329.
+
+La #29 n’envoie aucune requête métier et ne gère aucun jeton. L’intégration OIDC avec PKCE est prévue en #31. Les vues des annonces exploiteront le [contrat existant](contrats/annonces.yaml) à partir de la #32. Nginx et HTTPS arrivent en #35.

@@ -1,0 +1,22 @@
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/fraunces/latin-500-italic.css';
+
+:root {
+  color-scheme: dark;
+  --night: #101829;
+  --paper: #fff3da;
+  --amber: #ffba78;
+  font-family: system-ui, sans-serif;
+  background: var(--night);
+  color: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
