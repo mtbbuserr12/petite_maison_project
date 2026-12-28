@@ -57,7 +57,12 @@
         [routerLink]="'/' + link.path"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: true }"
+        [routerLinkActiveOptions]="{
+          paths: link.path === 'annonces' ? 'subset' : 'exact',
+          queryParams: 'ignored',
+          fragment: 'ignored',
+          matrixParams: 'ignored',
+        }"
         (click)="open.set(false)"
         >{{ link.label }}</a
       >

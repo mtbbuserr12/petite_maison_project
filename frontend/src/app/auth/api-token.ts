@@ -1,10 +1,10 @@
 import { inject } from '@angular/core';
 import { HttpInterceptorFn } from '@angular/common/http';
 import { from, switchMap, throwError } from 'rxjs';
+import { listingId } from '../listings/listing-api';
 import { Session } from './session';
 
 // Limiter l’envoi aux quatre opérations privées du contrat des annonces.
-const listing = /^\/api\/listings\/[\da-fA-F]{8}-(?:[\da-fA-F]{4}-){3}[\da-fA-F]{12}$/;
 
 function needsToken(method: string, path: string): boolean {
   switch (method) {
@@ -14,7 +14,9 @@ function needsToken(method: string, path: string): boolean {
       return path === '/api/listings';
     case 'PUT':
     case 'DELETE':
-      return listing.test(path);
+      return (
+        path.startsWith('/api/listings/') && listingId.test(path.slice('/api/listings/'.length))
+      );
     default:
       return false;
   }

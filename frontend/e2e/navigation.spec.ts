@@ -12,6 +12,7 @@ async function checkPage(page: Page, info: TestInfo, name: string) {
 }
 
 test('le clavier permet de passer le menu ou de le parcourir', async ({ page }, info) => {
+  await page.route('**/api/listings?*', (route) => route.fulfill({ json: [] }));
   await page.goto('/');
   const press = (key: string) => page.keyboard.press(key);
   const nav = page.getByRole('navigation');
@@ -54,6 +55,7 @@ test('le clavier permet de passer le menu ou de le parcourir', async ({ page }, 
 });
 
 test('accueil, annonces, guide, historique et adresse inconnue', async ({ page }, info) => {
+  await page.route('**/api/listings?*', (route) => route.fulfill({ json: [] }));
   await page.goto('/');
   await page.getByRole('link', { name: 'Découvrir les annonces' }).click();
   await expect(page.getByRole('heading', { name: 'Annonces' })).toBeVisible();

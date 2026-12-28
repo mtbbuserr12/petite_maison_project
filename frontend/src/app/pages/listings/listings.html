@@ -1,38 +1,55 @@
+@let data = state();
 <app-page-layout
-  heading="Annonces"
-  intro="Les annonces ne sont pas encore disponibles. En attendant, découvrez les deux façons de partager un objet."
+  [heading]="id ? 'Détail de l’annonce' : 'Annonces'"
+  [intro]="
+    id
+      ? 'Les informations partagées par le membre.'
+      : 'Livres, jeux et objets de collection à donner ou à échanger, du plus récent au plus ancien.'
+  "
 >
-  <div class="categories">
-    <article>
-      <svg viewBox="0 0 140 100" aria-hidden="true">
-        <circle cx="70" cy="50" r="48" fill="currentColor" opacity=".09" stroke="none" />
-        <path
-          d="M37 53v34h66V53M32 39h76v14H32zM63 39v48h14V39M70 39C28 36 42 1 57 19q8 8 13 20c42-3 28-38 13-20q-8 8-13 20Z"
-        />
-        <path d="M45 60v19h8m41-7v8M23 15v14m-7-7h14m85 43v14m-7-7h14m-5-51v6m-3-3h6" />
-      </svg>
-      <h2>Le don</h2>
-      <p>
-        Transmettez un objet sans rien demander en retour. Ce roman qui vous a tenu éveillé fera
-        peut-être frissonner un autre lecteur.
-      </p>
-    </article>
-    <article>
-      <svg viewBox="0 0 140 100" aria-hidden="true">
-        <circle cx="70" cy="50" r="48" fill="currentColor" opacity=".09" stroke="none" />
-        <path
-          d="M40 43h50l12-10H52zM40 43a8 8 0 0 0 0 16h50V43m12-10v16L90 59M42 51h42M56 51v17l5-4 5 4V51"
-        />
-        <path
-          d="M37 30q30-30 65-10l-4-10m4 10-12 2M103 68Q78 96 37 78l6 10m-6-10 12-3M19 48v12m-6-6h12m94-16v12m-6-6h12"
-        />
-      </svg>
-      <h2>L’échange</h2>
-      <p>
-        Proposez un objet et précisez ce que vous cherchez en retour. Une figurine en double contre
-        le tome qui manque à votre collection&nbsp;?
-      </p>
-    </article>
-  </div>
-  <a class="action" routerLink="/guide">Lire le guide des échanges</a>
+  @if (data.loading) {
+    <p role="status">Chargement en cours…</p>
+  } @else if (data.error) {
+    <p role="alert">{{ data.error }}</p>
+    <button class="action" (click)="retry.next()">Réessayer</button>
+  } @else if (!data.items.length) {
+    <p role="status">
+      {{
+        data.page === 1
+          ? 'Aucune annonce publiée pour le moment.'
+          : 'Aucune autre annonce sur cette page.'
+      }}
+    </p>
+  } @else {
+    <div [class.grid]="!id">
+      @for (item of data.items; track item.id) {
+        <app-listing-card [item]="item" [expanded]="!!id">
+          @if (!id) {
+            <a
+              [routerLink]="['/annonces', item.id]"
+              queryParamsHandling="preserve"
+              [attr.aria-label]="'Voir l’annonce ' + item.title"
+              >Voir l’annonce →</a
+            >
+          }
+        </app-listing-card>
+      }
+    </div>
+  }
+  @if (id) {
+    <p><a routerLink="/annonces" queryParamsHandling="preserve">← Retour aux annonces</a></p>
+  } @else {
+    @if (data.page > 1 || data.items.length === pageSize) {
+      <nav aria-label="Pagination">
+        @if (data.page > 1) {
+          <a routerLink="/annonces" [queryParams]="{ page: data.page - 1 }">Précédente</a>
+        }
+        <span aria-current="page">Page {{ data.page }}</span>
+        @if (data.items.length === pageSize) {
+          <a routerLink="/annonces" [queryParams]="{ page: data.page + 1 }">Suivante</a>
+        }
+      </nav>
+    }
+    <p><a routerLink="/guide">Lire le guide des échanges</a></p>
+  }
 </app-page-layout>
