@@ -38,7 +38,9 @@ jobs:
         run: node --test scripts/check-delivery.test.cjs
       - name: Construire sans publier
         if: matrix.target != 'sources'
-        run: docker build -t pme/${{ matrix.target }}:check ${{ matrix.context }}
+        run: |
+          build() { docker build -t pme/${{ matrix.target }}:check ${{ matrix.context }}; }
+          build || { sleep 60; build; }
       - name: Analyser les dépendances et détecter les secrets
         run: node scripts/check-delivery.cjs ${{ matrix.target }} pme/${{ matrix.target }}:check
       - name: Conserver uniquement les résultats filtrés

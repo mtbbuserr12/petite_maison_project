@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const trivy = 'undefined';
+const trivy = 'aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36';
 const targets = ['sources', 'community', 'moderation', 'web'];
 
 function summarize(report, target) {
@@ -87,7 +87,7 @@ function scan(target, image) {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
-module.exports = { summarize };
+module.exports = { summarize, trivy };
 if (require.main === module) {
   try {
     scan(...process.argv.slice(2));

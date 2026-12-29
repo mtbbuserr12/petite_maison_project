@@ -27,3 +27,8 @@ test('bloque toute alerte critique y compris sans correctif et recense les autre
     true,
   );
 });
+
+test('vérifie la référence et l’empreinte du scanner', () => {
+  const { trivy } = require('./check-delivery.cjs');
+  assert.match(trivy, /^aquasec\/trivy:\d+\.\d+\.\d+@sha256:[a-f0-9]{64}$/);
+});
