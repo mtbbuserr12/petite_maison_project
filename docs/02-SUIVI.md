@@ -4,7 +4,7 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
-**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 29 décembre 2026.
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 30 décembre 2026.
 
 | Étape | Périmètre | Statut | Preuve ou prochaine action |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub r�
 | 3 | Community Service | Terminé | PR #59 à #68 fusionnées. Issues #19 à #28 clôturées, CI de main réussie. |
 | 4 | Interface et sécurité | Terminé | US01 à US04 vérifiées en HTTPS. Branche et CI dans la PR #76. |
 | 5 | Modération | Terminé | US05 à US08 vérifiées, panne et redémarrage inclus. [Bilan #46](preuves/05/46/README.md) |
-| 6 | Déploiement et audit | En cours | #49 · Construction et démarrage des trois images applicatives |
+| 6 | Déploiement et audit | En cours | #50 · Contrôles des dépendances, des images et des secrets |
 
 **Point de contrôle.** Les statuts décrivent les livrables techniques. Les consignes individuelles (p. 2 à 6) et le contexte V1 ont été relus. La grille séparée citée en annexe reste à confronter à la matrice. Aucune pondération ni validation du jury n’est présumée. Ne démarrer aucune partie suivante avant preuve des critères de la précédente.
 
@@ -117,3 +117,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 29/12/2026 | 6 · #47 | Tests automatisés des huit parcours et rapports CI | 142 tests réussis, dont 23 par API, 63 tests Angular et 33 tests Playwright. Couverture des lignes de 97,90 % pour Community, 97,85 % pour Modération et 91,90 % pour Angular. Les rapports XML comptent 63 et 33 tests. Les trois recettes HTTPS ont réussi. | [Recette #47](preuves/06/47/README.md) · [Commit 989e738](https://github.com/mtbbuserr12/petite_maison_project/commit/989e738) | Après validation de la #47, évaluer la couverture et la maintenabilité du nouveau code Java en #48. |
 | 29/12/2026 | 6 · #48 | Mesure de la qualité Java avec SonarQube et JaCoCo | Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers changements métier, Community 14 lignes exécutables sur 14 couvertes et Modération 16 sur 18, soit 100 % et 88,9 %. Maintenabilité A des deux côtés. Aucun changement de production Java propre à la #48. | [Recette #48](preuves/06/48/README.md) · [Commit 15a64ed](https://github.com/mtbbuserr12/petite_maison_project/commit/15a64ed) | Après validation, construire et démarrer les trois images applicatives en #49. |
 | 29/12/2026 | 6 · #49 | Construction et démarrage des trois images applicatives | Deux constructions, dont une sans cache de couches, ont produit des JAR et des fichiers web identiques. Les API tournent sous le compte 10001 et Nginx sous le compte 101. TLS, routage, tests API et parcours Angular de modération réussis. | [Recette #49](preuves/06/49/README.md) · [Commit 9825073](https://github.com/mtbbuserr12/petite_maison_project/commit/9825073) | Après validation, vérifier les dépendances, les secrets et les images en #50. |
+| 30/12/2026 | 6 · #50 | Contrôles des dépendances, des images et des secrets | Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction. | [Recette #50](preuves/06/50/README.md) · [Commit b0d20c3](https://github.com/mtbbuserr12/petite_maison_project/commit/b0d20c3) | Après validation, automatiser le contrôle des versions et la livraison privée dans GHCR en #51. |

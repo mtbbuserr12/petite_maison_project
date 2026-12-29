@@ -7,8 +7,10 @@ COPY public public
 COPY src src
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+FROM nginxinc/nginx-unprivileged:1.31.6-alpine-slim@sha256:ac4d9c7e457c6510b95ac72dd84b27f7cc68ecb9a83fbd44f05a6460cf08aba4
+USER root
+RUN apk upgrade --no-cache
+USER 101:101
 # Le serveur et le certificat sont configurés au démarrage par le déploiement.
 COPY --from=build /src/dist/frontend/browser/ /usr/share/nginx/html/
-USER 101:101
 EXPOSE 8443

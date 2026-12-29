@@ -9,7 +9,7 @@ const out = path.join(root,'docs','suivi');
 const guide = process.argv.includes('--guide');
 const name = guide ? 'Guide' : 'Journal';
 const label = guide ? 'Guide des microservices et outils' : 'Journal technique';
-const date = guide ? '18 DÉC. 2026' : '29 DÉC. 2026';
+const date = guide ? '18 DÉC. 2026' : '30 DÉC. 2026';
 const work = path.join(root,'.local',guide ? 'guide' : 'rapport');
 fs.mkdirSync(work,{recursive:true});
 const read = file => fs.readFileSync(path.join(root,'docs',file),'utf8').replaceAll('\r','').trim();

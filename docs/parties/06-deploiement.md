@@ -46,3 +46,11 @@ Construire les deux services et le site à partir des sources, puis exécuter le
 Deux constructions, dont une sans cache de couches, ont produit des JAR et des fichiers web identiques. Les API tournent sous le compte 10001 et Nginx sous le compte 101. TLS, routage, tests API et parcours Angular de modération réussis.
 
 [Issue #49](https://github.com/mtbbuserr12/petite_maison_project/issues/49) · [Commit 9825073](https://github.com/mtbbuserr12/petite_maison_project/commit/9825073) · [Fichiers, commandes et résultats](../preuves/06/49/README.md)
+
+## #50 • Contrôles des dépendances, des images et des secrets
+
+Bloquer les images présentant une alerte critique ou un secret détecté et surveiller les dépendances sur les PR, sur main et chaque lundi. Une absence de rapport empêche aussi la validation.
+
+Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction.
+
+[Issue #50](https://github.com/mtbbuserr12/petite_maison_project/issues/50) · [Commit b0d20c3](https://github.com/mtbbuserr12/petite_maison_project/commit/b0d20c3) · [Fichiers, commandes et résultats](../preuves/06/50/README.md)

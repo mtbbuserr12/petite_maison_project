@@ -7,6 +7,8 @@ COPY src/main src/main
 RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -ntp -itr -Dmaven.test.skip=true -Dproject.build.outputTimestamp=2026-01-01T00:00:00Z package
 
 FROM eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+# Appliquer les correctifs de la branche Alpine de l’image d’exécution.
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY --from=build /src/target/community-service-*.jar /app/service.jar
 USER 10001:10001
