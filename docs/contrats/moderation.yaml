@@ -38,7 +38,78 @@ paths:
         '404': {description: Annonce indisponible}
         '409': {description: Signalement déjà actif}
         '503': {description: Vérification de l’annonce impossible}
+    get:
+      summary: File active réservée au modérateur, du plus ancien au plus récent
+      parameters:
+        - {in: query, name: page, schema: {type: integer, minimum: 0, default: 0}}
+        - {in: query, name: size, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Signalements actifs
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Report'}
+        '400': {description: Pagination invalide}
+        '401': {description: Jeton absent ou invalide}
+        '403': {description: Modérateur requis}
+  /api/reports/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      summary: Consulter un signalement
+      responses:
+        '200': {$ref: '#/components/responses/Report'}
+        '401': {description: Jeton absent ou invalide}
+        '403': {description: Modérateur requis}
+        '404': {description: Signalement introuvable}
+  /api/reports/{id}/decision:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    put:
+      summary: Classer ou demander un masquage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [action]
+              properties:
+                action: {type: string, enum: [DISMISS, HIDE]}
+      responses:
+        '200': {$ref: '#/components/responses/Report'}
+        '202': {description: Masquage en attente de confirmation}
+        '400': {description: Décision invalide}
+        '401': {description: Jeton absent ou invalide}
+        '403': {description: Modérateur requis}
+        '404': {description: Signalement introuvable}
+        '409': {description: Décision incompatible}
 components:
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+  schemas:
+    Report:
+      type: object
+      required: [id, listingId, status, reason, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        listingId: {type: string, format: uuid}
+        reason: {type: string}
+        createdAt: {type: string, format: date-time}
+        status: {type: string, enum: [PENDING, DISMISSED, HIDE_PENDING, HIDE_FAILED, HIDDEN]}
+  responses:
+    Report:
+      description: État enregistré
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Report'}
   securitySchemes:
     bearer:
       type: http

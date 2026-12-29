@@ -488,3 +488,21 @@ Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify.
 La vérification de l’annonce est simulée dans ReportApiIT. En dehors du test, le client refuse toute écriture sans raccordement sécurisé. Celui-ci est prévu en #42.
 
 > Preuves et fichiers dans docs/preuves/05/40/.
+
+# Partie 5 • Contrôles de la #41
+
+File et décisions du modérateur • 29/12/2026 • 9326a87
+
+La consultation de la file paginée, le détail et la décision exigent le rôle moderateur. Les vues HTTP excluent les identités de l’auteur et du modérateur.
+
+## Reproduction
+
+Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify. Consulter les résultats sous target/ et le rapport JaCoCo dans target/site/jacoco/.
+
+## Résultats
+
+20 tests réussis, 141 lignes couvertes sur 144. Membre refusé sur les trois routes (403). Classement 200, décision contraire 409 et demande de masquage en attente 202.
+
+Seul le classement termine le dossier à cette étape. La visibilité des annonces reste sous la responsabilité du Community Service.
+
+> Preuves et fichiers dans docs/preuves/05/41/.

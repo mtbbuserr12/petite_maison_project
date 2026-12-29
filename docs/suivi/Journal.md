@@ -704,3 +704,17 @@ POST /api/reports identifie le membre par le sujet du JWT vérifié. Le corps co
 La vérification de l’annonce est simulée dans ReportApiIT. En dehors du test, le client refuse toute écriture sans raccordement sécurisé. Celui-ci est prévu en #42.
 
 > Après fusion, réserver la file et le traitement aux modérateurs en #41.
+
+# Partie 5 • File et décisions du modérateur
+
+29/12/2026 • Issue #41 • feature/41-moderator-api • 9326a87
+
+La consultation de la file paginée, le détail et la décision exigent le rôle moderateur. Les vues HTTP excluent les identités de l’auteur et du modérateur.
+
+## Vérification
+
+20 tests réussis, 141 lignes couvertes sur 144. Membre refusé sur les trois routes (403). Classement 200, décision contraire 409 et demande de masquage en attente 202.
+
+Seul le classement termine le dossier à cette étape. La visibilité des annonces reste sous la responsabilité du Community Service.
+
+> Après fusion, établir la communication interservices authentifiée en #42.
