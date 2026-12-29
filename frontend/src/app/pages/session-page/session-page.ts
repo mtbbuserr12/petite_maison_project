@@ -20,6 +20,9 @@ import { PageLayout } from '../../shared/page-layout/page-layout';
           <p><a routerLink="/mes-annonces">Mes annonces</a></p>
           <p><a routerLink="/publier">Publier une annonce</a></p>
         }
+        @if (session.roles().includes('moderateur')) {
+          <p><a routerLink="/moderation">File de modération</a></p>
+        }
         <button
           type="button"
           class="action"

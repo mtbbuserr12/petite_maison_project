@@ -95,6 +95,12 @@
               >
             }
           </app-listing-card>
+          @if (id && session.roles().includes('membre')) {
+            <app-report-form [listingId]="item.id" />
+          }
+          @if (id && session.roles().includes('moderateur')) {
+            <p><a routerLink="/moderation">Retour à la file de modération</a></p>
+          }
         }
       </div>
     }

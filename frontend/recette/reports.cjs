@@ -11,7 +11,8 @@ let stage = 'démarrage';
 
 async function login(browser, role) {
   stage = 'connexion ' + role;
-  const page = await browser.newPage({ baseURL: origin, locale: 'fr-FR' });
+  const context = await browser.newContext({ baseURL: origin, locale: 'fr-FR' });
+  const page = await context.newPage();
   await page.goto('/');
   await page.getByRole('button', { name: 'Connexion' }).click();
   const action = await page.locator('form#kc-form-login').getAttribute('action');
@@ -126,7 +127,9 @@ async function run() {
   }
 }
 
-run().catch((error) => {
-  console.error('Étape à vérifier', stage, error.name);
-  process.exitCode = 1;
-});
+module.exports = { login, request };
+if (require.main === module)
+  run().catch((error) => {
+    console.error('Étape à vérifier', stage, error.name);
+    process.exitCode = 1;
+  });
