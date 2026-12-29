@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**Travaux prévus.** Les chemins et les contrôles ci-dessous restent à réaliser.
+Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
 |---|---|---|---|
@@ -19,6 +19,14 @@
 | [#57](https://github.com/mtbbuserr12/petite_maison_project/issues/57) | Planifier les corrections | Prioriser par impact et probabilité. | Associer à chaque écart une correction et un contre-test. |
 | [#58](https://github.com/mtbbuserr12/petite_maison_project/issues/58) | Préparer la soutenance | Structurer docs/soutenance/ et la démonstration. | Répéter 20 minutes de présentation et 15 minutes d’échanges. |
 
-## Vérification prévue
+## Vérification de la cible
 
 Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Aucun déploiement ni audit de la V1 à ce stade. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
+
+## #47 • Tests automatisés des huit parcours et rapports CI
+
+Relier les huit parcours aux tests exécutés et rendre les résultats consultables. Les nouveaux cas vérifient le retrait définitif, la perte du rôle membre et le refus de reprise par un autre modérateur.
+
+142 tests réussis, dont 23 par API, 63 tests Angular et 33 tests Playwright. Couverture des lignes de 97,90 % pour Community, 97,85 % pour Modération et 91,90 % pour Angular. Les rapports XML comptent 63 et 33 tests. Les trois recettes HTTPS ont réussi.
+
+[Issue #47](https://github.com/mtbbuserr12/petite_maison_project/issues/47) · [Commit 989e738](https://github.com/mtbbuserr12/petite_maison_project/commit/989e738) · [Fichiers, commandes et résultats](../preuves/06/47/README.md)

@@ -596,3 +596,21 @@ Depuis la racine, préparer la recette HTTPS avec frontend/README.md. Vérifier 
 La recette utilise un certificat local et un réseau Docker interne en HTTP. La panne réelle est provoquée uniquement sur la pile isolée. L’audit complet et le déploiement relèvent de la partie 06.
 
 > Preuves et fichiers dans docs/preuves/05/46/.
+
+# Partie 6 • Contrôles de la #47
+
+Tests automatisés des huit parcours et rapports CI • 29/12/2026 • 989e738
+
+Relier les huit parcours aux tests exécutés et rendre les résultats consultables. Les nouveaux cas vérifient le retrait définitif, la perte du rôle membre et le refus de reprise par un autre modérateur.
+
+## Reproduction
+
+Avec Docker disponible, lancer ./mvnw.cmd -B -ntp -itr clean verify depuis chaque dossier de service. Si le JAR Community est verrouillé sous Windows, utiliser la compilation isolée node scripts/build-https.cjs depuis la racine après arrêt des applications de recette. Depuis frontend/, lancer npm.cmd ci, npm.cmd run build, npm.cmd run test:ci et npm.cmd run test:e2e -- --workers=2. Depuis la racine, suivre le démarrage HTTPS de frontend/README.md, puis exécuter les scripts reports.cjs, moderation.cjs et session.cjs --https dans frontend/recette/ avec Node.
+
+## Résultats
+
+142 tests réussis, dont 23 par API, 63 tests Angular et 33 tests Playwright. Couverture des lignes de 97,90 % pour Community, 97,85 % pour Modération et 91,90 % pour Angular. Les rapports XML comptent 63 et 33 tests. Les trois recettes HTTPS ont réussi.
+
+La CI exécute les tests unitaires, les intégrations PostgreSQL et les parcours navigateur isolés. Les scénarios réels avec Keycloak sont locaux. La panne et le redémarrage restent documentés en #46.
+
+> Preuves et fichiers dans docs/preuves/06/47/.

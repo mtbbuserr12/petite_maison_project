@@ -16,6 +16,8 @@ Sur un poste avec un ancien realm, le lancement standard ne suffit pas à instal
 
 **[Partie 05 · Modération](docs/parties/05-moderation.md)** · [Compiler et lancer le second service](backend/moderation-service/README.md) · **[Bilan, commandes et preuves US05 à US08](docs/preuves/05/46/README.md)**
 
+**[Partie 06 · Déploiement et audit](docs/parties/06-deploiement.md)** · [Tests des huit parcours et rapports CI](docs/preuves/06/47/README.md)
+
 **[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
 
 Le guide suit un don de figurine pour expliquer les deux API, les données, Docker et les outils du poste. Depuis la racine, `node scripts/rapport.cjs --guide` régénère ce guide indépendamment du journal.
