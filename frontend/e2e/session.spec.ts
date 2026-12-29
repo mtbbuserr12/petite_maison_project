@@ -48,3 +48,15 @@ test('les annonces personnelles exigent une connexion', async ({ page }) => {
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('alert')).toContainText('Connectez-vous');
 });
+
+test('la file de modération reste privée avant la connexion', async ({ page }) => {
+  const calls: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname.startsWith('/api/reports')) calls.push(req.method());
+  });
+  await page.goto('/moderation');
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('alert')).toContainText('Connectez-vous');
+  await expect(page.locator('[data-report]')).toHaveCount(0);
+  expect(calls).toEqual([]);
+});
