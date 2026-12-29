@@ -542,3 +542,21 @@ Depuis la racine, suivre le guide HTTPS. Lancer node scripts/build-https.cjs ave
 Le test PostgreSQL vérifie une seule modification de version pour deux demandes identiques. Une perte de réponse après écriture exige une reprise contrôlée en #44.
 
 > Preuves et fichiers dans docs/preuves/05/43/.
+
+# Partie 5 • Contrôles de la #44
+
+Reprise après perte de confirmation • 29/12/2026 • 4bcd85c
+
+Une absence de réponse ne vaut pas confirmation. Le dossier garde le statut HIDE_FAILED et la décision initiale. La nouvelle tentative du même modérateur utilise sa référence stable.
+
+## Reproduction
+
+Depuis la racine, dans le terminal HTTPS, lancer node frontend/recette/reports.cjs --incident. Cette commande est réservée au projet local pme-moderation. Vérifier la reprise avec docker ps.
+
+## Résultats
+
+23 tests réussis, 182 lignes couvertes sur 186. Suspension réelle, 503 en 5 067 ms et échec relu. Après reprise, 200 puis détail 404. Les cinq conteneurs fonctionnent à nouveau.
+
+La relance est explicite et réservée au modérateur initial. La simulation d’une réponse perdue confirme une seule décision et un seul effet malgré deux tentatives.
+
+> Preuves et fichiers dans docs/preuves/05/44/.
