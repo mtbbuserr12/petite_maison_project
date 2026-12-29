@@ -15,6 +15,12 @@ Testcontainers exécute `infra/postgres/init.sql` dans PostgreSQL 17 jetable. Le
 
 Hors test, le service exige sa base dédiée. Par défaut, il utilise `jdbc:postgresql://127.0.0.1:55432/moderation` et le rôle moderation. Les variables MODERATION_URL et MODERATION_PASSWORD permettent la configuration dans l’environnement d’exécution. Flyway exécute les migrations avant la validation du schéma par Hibernate.
 
+## Déposer un signalement (#40)
+
+Le [contrat HTTP](../../docs/contrats/moderation.yaml) décrit POST /api/reports. Le membre transmet uniquement listingId et reason. Spring vérifie le jeton et son audience moderation-service. L’identité de l’auteur provient du sujet du jeton. L’API refuse les propriétés JSON imprévues, les annonces invisibles, les doublons actifs et l’auto-signalement.
+
+À la #40, le test ReportApiIT simule la vérification de l’annonce, avec de vraies requêtes HTTP, des jetons de test signés et PostgreSQL. Sans annuaire sécurisé disponible, le service répond 503. Le raccordement au Community Service relève de la #42.
+
 ## Historique du démarrage sans base (#37)
 
 La première compilation nécessite un JDK 21 et l’accès à Maven Central. Aucun serveur de données ni d’identité n’est nécessaire à cette étape.

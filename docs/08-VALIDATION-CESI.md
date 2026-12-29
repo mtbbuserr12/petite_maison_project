@@ -470,3 +470,21 @@ Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify.
 Les deux rôles applicatifs sont privés du droit de connexion à la base de l’autre service. Les essais utilisent deux instances jetables séparées pour les phases Maven.
 
 > Preuves et fichiers dans docs/preuves/05/39/.
+
+# Partie 5 • Contrôles de la #40
+
+Dépôt authentifié des signalements • 28/12/2026 • f11c33a
+
+POST /api/reports identifie le membre par le sujet du JWT vérifié. Le corps contient uniquement listingId et reason. Le serveur consulte le propriétaire avant tout enregistrement.
+
+## Reproduction
+
+Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify. Consulter les résultats sous target/ et le rapport JaCoCo dans target/site/jacoco/.
+
+## Résultats
+
+17 tests réussis, 125 lignes couvertes sur 128. Création 201 et auteur relu en base. Les refus 400, 401, 403, 404, 409 et 503 sont vérifiés.
+
+La vérification de l’annonce est simulée dans ReportApiIT. En dehors du test, le client refuse toute écriture sans raccordement sécurisé. Celui-ci est prévu en #42.
+
+> Preuves et fichiers dans docs/preuves/05/40/.

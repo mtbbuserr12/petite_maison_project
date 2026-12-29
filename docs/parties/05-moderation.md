@@ -46,3 +46,11 @@ PostgreSQL stocke le signalement et son éventuelle décision dans une ligne. Un
 14 tests réussis, 75 lignes couvertes sur 76. Deux créations simultanées donnent une seule insertion. Un classement autorise un nouveau signalement. Flyway ne rejoue aucune migration déjà appliquée.
 
 [Issue #39](https://github.com/mtbbuserr12/petite_maison_project/issues/39) · [Commit fb0a875](https://github.com/mtbbuserr12/petite_maison_project/commit/fb0a875) · [Fichiers, commandes et résultats](../preuves/05/39/README.md)
+
+## #40 • Dépôt authentifié des signalements
+
+POST /api/reports identifie le membre par le sujet du JWT vérifié. Le corps contient uniquement listingId et reason. Le serveur consulte le propriétaire avant tout enregistrement.
+
+17 tests réussis, 125 lignes couvertes sur 128. Création 201 et auteur relu en base. Les refus 400, 401, 403, 404, 409 et 503 sont vérifiés.
+
+[Issue #40](https://github.com/mtbbuserr12/petite_maison_project/issues/40) · [Commit f11c33a](https://github.com/mtbbuserr12/petite_maison_project/commit/f11c33a) · [Fichiers, commandes et résultats](../preuves/05/40/README.md)
