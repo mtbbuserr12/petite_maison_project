@@ -718,3 +718,17 @@ La consultation de la file paginée, le détail et la décision exigent le rôle
 Seul le classement termine le dossier à cette étape. La visibilité des annonces reste sous la responsabilité du Community Service.
 
 > Après fusion, établir la communication interservices authentifiée en #42.
+
+# Partie 5 • Identité technique entre les deux services
+
+29/12/2026 • Issue #42 • feature/42-secure-service-communication • ac47b02
+
+Modération récupère un jeton de compte de service et consulte le propriétaire auprès d’Annonces. Une annonce invisible ne peut pas être signalée. Le navigateur n’accède jamais à cette route interne.
+
+## Vérification
+
+22 tests réussis par service. En HTTPS, route interne 404, anonyme 401, auto-signalement 403, annonce inconnue 404, création 201, doublon 409. Après classement, l’annonce reste visible.
+
+Un test interne laissait une annonce en ligne. Le retrait a été ajouté et les deux tests de lecture concernés repassent. Le nouveau projet Compose conserve les anciens volumes séparés.
+
+> Après fusion, appliquer la décision de masquage en #43.

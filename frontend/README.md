@@ -97,11 +97,11 @@ docker @c exec -T web nginx -t
 ~~~
 
 1. Le premier script conserve les valeurs locales si elles existent. npm utilise le verrou de versions et produit le site optimisé.
-2. Le script de compilation copie le code Java dans un répertoire neuf de .local/https/, exécute Maven verify avec PostgreSQL de test puis copie uniquement le JAR validé vers community.jar. Les compilations précédentes restent locales. Arrêter la recette avant de reconstruire les artefacts montés.
+2. Le script de compilation isole les sources d’Annonces dans .local/https/ pour éviter un verrou sur le JAR. Il exécute Maven verify sur les deux services avec PostgreSQL de test puis copie les JAR validés vers community.jar et moderation.jar. Les compilations précédentes restent locales. Arrêter la recette avant de reconstruire les artefacts montés.
 3. Le script d’identité crée un certificat localhost auto-signé pour 90 jours et un import Keycloak. La clé reste dans .local/https/. Pour renouveler un certificat expiré, arrêter cette recette et archiver ensemble localhost.crt et localhost.key hors Git avant de relancer le script.
-4. Compose démarre pme-https avec ses propres bases persistantes. Keycloak importe le realm uniquement au premier démarrage. Aucun accès administrateur au realm sur 18081 n’est nécessaire.
+4. Depuis la #42, Compose démarre pme-moderation avec ses propres bases persistantes, distinctes de la recette pme-https de la partie 04. Si cette ancienne recette occupe le port, l’arrêter avec `docker compose -p pme-https --env-file .local/dev.env -f infra/compose.https.yaml stop web` depuis la racine après préparation de l’import. Keycloak importe le realm uniquement au premier démarrage. Aucun accès administrateur au realm sur 18081 n’est nécessaire.
 
-Attendre le démarrage des deux services Java. Dans un terminal PowerShell dédié, toujours à la racine, vérifier le certificat et les routes puis ouvrir une fenêtre Edge temporaire.
+Attendre le démarrage des trois services Java. Dans un terminal PowerShell dédié, toujours à la racine, vérifier le certificat et les routes puis ouvrir une fenêtre Edge temporaire.
 
 ~~~powershell
 $env:NODE_EXTRA_CA_CERTS = (Resolve-Path .local/https/localhost.crt).Path

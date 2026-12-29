@@ -62,3 +62,11 @@ La consultation de la file paginée, le détail et la décision exigent le rôle
 20 tests réussis, 141 lignes couvertes sur 144. Membre refusé sur les trois routes (403). Classement 200, décision contraire 409 et demande de masquage en attente 202.
 
 [Issue #41](https://github.com/mtbbuserr12/petite_maison_project/issues/41) · [Commit 9326a87](https://github.com/mtbbuserr12/petite_maison_project/commit/9326a87) · [Fichiers, commandes et résultats](../preuves/05/41/README.md)
+
+## #42 • Identité technique entre les deux services
+
+Modération récupère un jeton de compte de service et consulte le propriétaire auprès d’Annonces. Une annonce invisible ne peut pas être signalée. Le navigateur n’accède jamais à cette route interne.
+
+22 tests réussis par service. En HTTPS, route interne 404, anonyme 401, auto-signalement 403, annonce inconnue 404, création 201, doublon 409. Après classement, l’annonce reste visible.
+
+[Issue #42](https://github.com/mtbbuserr12/petite_maison_project/issues/42) · [Commit ac47b02](https://github.com/mtbbuserr12/petite_maison_project/commit/ac47b02) · [Fichiers, commandes et résultats](../preuves/05/42/README.md)
