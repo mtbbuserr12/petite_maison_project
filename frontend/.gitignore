@@ -42,3 +42,4 @@ __screenshots__/
 # Fichiers système
 .DS_Store
 Thumbs.db
+/test-results-vitest

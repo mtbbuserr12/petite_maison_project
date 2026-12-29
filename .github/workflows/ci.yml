@@ -90,13 +90,19 @@ jobs:
         run: npx playwright install --with-deps chromium --only-shell
       - name: Vérifier l’affichage et l’accessibilité
         run: npm run test:e2e
-      - name: Conserver la couverture et les captures
+      - name: Vérifier la présence des deux rapports de tests
+        run: |
+          test -s test-results-vitest/junit.xml
+          test -s test-results/playwright.xml
+      - name: Conserver les résultats, la couverture et les captures
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: frontend-reports
           if-no-files-found: error
           path: |
+            frontend/test-results-vitest/junit.xml
+            frontend/test-results/playwright.xml
             frontend/coverage/
             frontend/test-results/**/*.png
 

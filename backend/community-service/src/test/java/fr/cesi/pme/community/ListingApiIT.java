@@ -150,6 +150,23 @@ class ListingApiIT {
     }
 
     @Test
+    void onlyMembersCanWriteAndWithdrawalIsFinal() throws Exception {
+        var owner = member("withdrawal-it");
+        var path = "/" + request("POST", "", owner, DON, 201).get("id").asString();
+        var moderator = jwt("withdrawal-it", "moderateur", ISSUER, AUDIENCE, 300);
+        // Le même sujet sans le rôle membre ne peut plus gérer son annonce.
+        request("PUT", path, null, DON, 401);
+        request("DELETE", path, null, null, 401);
+        request("PUT", path, moderator, DON, 403);
+        request("DELETE", path, moderator, null, 403);
+        request("DELETE", path, owner, null, 204);
+        request("PUT", path, owner, DON, 404);
+        request("DELETE", path, owner, null, 404);
+        request("GET", path, null, null, 404);
+        assertThat(request("GET", "/mine", owner, null, 200).get(0).get("status").asString()).isEqualTo("WITHDRAWN");
+    }
+
+    @Test
     void paginatesPublicResults() throws Exception {
         String owner = member("pagination-it");
         String first = request("POST", "", owner, DON, 201).get("id").asString();

@@ -85,6 +85,10 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
+            "reporters": [
+              "default",
+              ["junit", { "outputFile": "test-results-vitest/junit.xml" }]
+            ],
             "coverageThresholds": {
               "lines": 80
             },
