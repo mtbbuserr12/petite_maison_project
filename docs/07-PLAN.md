@@ -10,17 +10,17 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. Les #31 à #35 relient la session, les annonces et le routage HTTPS. La PR #76 a intégré la recette en 8a8f784. Les douze éléments du jalon M04 sont clos. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
-Poste validé → Identité testée → API intégrée → Client Angular
+Poste validé → Identité testée → API intégrée → Client Angular → Modération vérifiée sur deux services
 
 ## Prochaine action vérifiable
 
-Après intégration, vérifier les quatre parcours et la persistance après redémarrage en #46. Voir docs/preuves/05/45/.
+Après validation GitHub du jalon M05, la prochaine étape prévue est la #47, consolidation des tests des huit parcours en partie 06. Voir docs/preuves/05/46/.
 
-> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
+> Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
 # Arborescence cible • un seul dépôt
 
-Le service Annonces, Angular et le projet Compose HTTPS existent. La #37 ajoute le second service. Les éléments des étapes suivantes sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
+Les deux services, Angular et la recette HTTPS sont opérationnels. Les éléments propres à la partie 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
 
 ~~~text
 petite_maison_project/
@@ -31,7 +31,7 @@ petite_maison_project/
     PME-Microservices.drawio   PME-Contexte-et-plan.pdf
     suivi/Journal.md   suivi/Journal.pdf   suivi/Guide.md   suivi/Guide.pdf
     contrats/annonces.yaml   contrats/moderation.yaml
-    preuves/03/bilan.md   preuves/04/<issue>/README.md
+    preuves/03/bilan.md   preuves/04/<issue>/README.md   preuves/05/<issue>/README.md
     preuves/06/<commit>/audit.md   preuves/06/<commit>/remediations.md
     soutenance/scenario.md   soutenance/competences.md
   scripts/diagnostic.cjs   essai-keycloak.cjs   rapport.cjs
@@ -43,7 +43,7 @@ petite_maison_project/
     public/config.json   e2e/   recette/
     src/main.ts   src/index.html   src/styles.css
     src/app/app.config.ts   src/app/app.routes.ts
-    src/app/auth/   src/app/listings/   src/app/pages/   src/app/shared/
+    src/app/auth/   src/app/listings/   src/app/reports/   src/app/pages/   src/app/shared/
   infra/
     compose.yaml   compose.https.yaml   .env.example   postgres/init.sql
     keycloak/realm-pme.json   nginx/default.conf
@@ -71,7 +71,7 @@ backend/<service>/
   src/main/java/fr/cesi/pme/MODULE/
     CommunityServiceApplication.java ou ModerationServiceApplication.java
     domain/           Listing.java ou Report.java, règles et états
-    application/      ListingService.java ou SubmitReport.java
+    application/      ListingService.java ou ReportService.java
     application/      ListingRepository.java ou ReportRepository.java
     web/              contrôleur, requêtes, réponses, gestion des erreurs
     infrastructure/   adaptateur JPA, entités et accès PostgreSQL
@@ -92,7 +92,7 @@ Requête HTTP → Contrôleur → Cas d’utilisation → Domaine
 
 Cas d’utilisation → Dépôt métier → Adaptateur JPA → Base du service
 
-Le domaine ne dépend ni de Spring MVC ni de PostgreSQL. Une interface de dépôt isole la base. Pour Modération, un client HTTP isolera l’appel interne. Éviter les interfaces sans dépendance réelle. Le contrôleur traduit les erreurs sans recopier la règle métier.
+Le domaine ne dépend ni de Spring MVC ni de PostgreSQL. Une interface de dépôt isole la base. Pour Modération, un client HTTP isole l’appel interne. Éviter les interfaces sans dépendance réelle. Le contrôleur traduit les erreurs sans recopier la règle métier.
 
 ## Configuration commune prévue
 
@@ -303,19 +303,18 @@ Le Wrapper et les versions validés en partie 03 sont réutilisés pour éviter 
 Set-Location backend/moderation-service
 .\mvnw.cmd -v
 .\mvnw.cmd -B -ntp -itr clean verify
-java -jar target/moderation-service-0.0.1-SNAPSHOT.jar
 ~~~
 
-Depuis un autre terminal, contrôler la racine avec la commande de backend/moderation-service/README.md. À la #37, une réponse 404 confirme que le serveur répond sans publier de route métier. Arrêter le processus avec Ctrl+C.
+Le démarrage autonome sans base reste décrit dans la fiche historique #37. Pour la version complète, utiliser le démarrage HTTPS de frontend/README.md.
 
-La CI exécute la vérification en parallèle du premier service et d’Angular. La #38 introduira les règles du domaine. La #39 ajoutera la persistance et les tests d’intégration sur une base PostgreSQL distincte.
+La CI exécute la vérification en parallèle du premier service et d’Angular. La #38 introduit les règles du domaine. La #39 ajoute la persistance et les tests d’intégration sur une base PostgreSQL distincte.
 
-## Responsabilités et preuves à construire
+## Responsabilités et preuves
 
 | Fichier ou composant | Règle ou configuration |
 |---|---|
 | Report.java et ReportTest.java | Motif requis, auteur distinct du propriétaire, transitions de décision contrôlées |
-| SubmitReport.java et client Annonces | Lire le propriétaire par API interne, refuser si la vérification est impossible |
+| ReportService.java et client Annonces | Lire le propriétaire par API interne, refuser si la vérification est impossible |
 | V1__init.sql dans Modération | Reports et décisions. Index unique conditionnel sur annonce et auteur pour les signalements actifs. Identifiant unique de décision. |
 | docs/contrats/moderation.yaml | POST /api/reports, file réservée et décision. Décrire le conflit 409 et les échecs réseau. |
 
@@ -327,28 +326,27 @@ La CI exécute la vérification en parallèle du premier service et d’Angular.
 
 Modérateur → Modération enregistre → Annonces confirme → Visibilité vérifiée
 
-Proposition : enregistrer une décision en attente avec identifiant stable. Envoyer une demande de masquage protégée à Annonces. Après une coupure, réutiliser le même identifiant et confirmer l’état final. Une décision de classement ne change pas la visibilité.
+Enregistrer une décision en attente avec identifiant stable. Envoyer une demande de masquage protégée à Annonces. Après une coupure, réutiliser le même identifiant et confirmer l’état final. Une décision de classement ne change pas la visibilité.
 
 | Modification | Résultat recherché |
 |---|---|
 | Keycloak et SecurityConfig.java | Rôle moderateur sur la file. Identité technique dédiée et audience vérifiée pour le masquage interne. |
 | Annonces, client HTTP de Modération | Contrat interne protégé, délai borné, reprise sans doublon. Aucune exposition directe par Nginx. |
 | frontend/src/app/reports/ | Motif, file, classement, masquage, confirmation en attente, erreurs lisibles. |
-| Nginx et Compose | Route publique /api/reports vers moderation. Ajouter le service et ses dépendances. |
+| Nginx et Compose | Route publique /api/reports vers moderation. Les deux API partagent une origine HTTPS. |
 
 ## Séquence de vérification à la racine
 
+Préparer la recette isolée avec frontend/README.md. Attendre la réussite de chaque commande. Les options de panne et de redémarrage sont réservées au projet local pme-moderation.
+
 ~~~powershell
-.\backend\community-service\mvnw.cmd -f backend/community-service/pom.xml verify
-.\backend\moderation-service\mvnw.cmd -f backend/moderation-service/pom.xml verify
-npm --prefix frontend test -- --watch=false
-npm --prefix frontend run build
-docker compose --env-file .local/dev.env -f infra/compose.yaml up -d --build
+$env:NODE_EXTRA_CA_CERTS = (Resolve-Path .local/https/localhost.crt).Path
+node scripts/test-https.cjs
+node frontend/recette/reports.cjs --incident --restart
+node frontend/recette/moderation.cjs --incident
 ~~~
 
-Rejouer les deux suites, tester Angular et reconstruire la pile. Depuis tests/bruno/moderation, essayer successivement le membre, le modérateur puis le visiteur. Couper la réponse après masquage dans un test contrôlé, relancer et compter les décisions.
-
-> Critère de passage : 403 pour le membre, classement sans masquage, décision confirmée une fois malgré la reprise, liste sans l’objet et détail 404. Livrer les tests de panne, les contrats et les preuves de parcours. Un refus incomplet bloque la validation.
+> La #46 vérifie les refus, le classement, le masquage, la relance et la persistance. Voir docs/preuves/05/46/README.md pour le détail par rôle.
 
 # Étape 6 • construire et déployer
 

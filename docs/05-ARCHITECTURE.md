@@ -9,8 +9,8 @@ flowchart TB
   U["Navigateur · Angular"] -->|HTTPS| N["Nginx · site et routage"]
   N -->|Connexion OpenID Connect| K["Keycloak"]
   N -->|/api/listings| A["Annonces · community-service"]
-  N -.->|/api/reports en partie 05| M["Modération · moderation-service"]
-  M -.->|REST interne protégé · masquer| A
+  N -->|/api/reports| M["Modération · moderation-service"]
+  M -->|REST interne protégé · lire et masquer| A
   subgraph PG["PostgreSQL · une instance"]
     DA[("Annonces")]
     DM[("Modération")]
@@ -43,6 +43,7 @@ sequenceDiagram
   alt Rôle insuffisant
     M-->>R: 403
   else Décision autorisée
+    M->>M: Enregistrer HIDE_PENDING et la décision
     M->>A: Demander le masquage par API interne
     alt Confirmation reçue
       A-->>M: Masquage confirmé
@@ -50,12 +51,13 @@ sequenceDiagram
       V->>A: Consulter le détail
       A-->>V: 404
     else Réponse perdue
-      M-->>R: Confirmation en attente
+      M->>M: Enregistrer HIDE_FAILED
+      M-->>R: 503, relance explicite possible
     end
   end
 ```
 
-Pour lire le parcours métier, le schéma omet Nginx et Angular. Si la réponse se perd, la relance doit retrouver la même décision. Le test devra simuler une coupure après le masquage et vérifier qu’une seconde demande ne crée aucun doublon. Le classement simple laisse la visibilité intacte.
+Pour lire le parcours métier, le schéma omet Nginx et Angular. Si la réponse se perd, la relance doit retrouver la même décision. La [preuve #44](preuves/05/44/README.md) couvre la réponse perdue. La [recette #46](preuves/05/46/README.md) suspend le service, relance la décision et contrôle les données après redémarrage. Le classement simple laisse la visibilité intacte.
 
 ## 3. Comment une version arrivera-t-elle sur le poste ?
 
@@ -175,9 +177,9 @@ Références de configuration [Keycloak derrière un proxy](https://www.keycloak
 
 ## Partie 05 • Limites du service de modération
 
-La [#37](preuves/05/37/README.md) introduit un deuxième processus Spring Boot avec son propre JAR, son propre Wrapper et sa propre vérification en CI. Il écoute par défaut sur 127.0.0.1:18084. À ce stade, aucune route de modération n’est publiée par Nginx.
+La [#37](preuves/05/37/README.md) introduit un deuxième processus Spring Boot avec son propre JAR, son propre Wrapper et sa propre vérification en CI. Il écoute par défaut sur 127.0.0.1:18084. Depuis la #42, Nginx relaie /api/reports vers ce service dans la recette HTTPS.
 
-Les signalements et les décisions relèvent de Modération. Seul Annonces peut modifier la visibilité d’une annonce. La coopération prévue en #42 passe par une API interne authentifiée. La propriété des données reste séparée.
+Les signalements et les décisions relèvent de Modération. Seul Annonces peut modifier la visibilité d’une annonce. La coopération depuis la #42 passe par une API interne authentifiée. La propriété des données reste séparée.
 
 ### Vérification interne d’une annonce (#42)
 

@@ -774,3 +774,17 @@ Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwrigh
 Après un premier échec de lecture de la file, la recette attend explicitement la réponse HTTP et le motif. La suite tablette a été rejouée sans compilation simultanée. Ces contrôles ciblés ne constituent pas un audit complet d’accessibilité.
 
 > Après intégration, vérifier les quatre parcours et la persistance après redémarrage en #46.
+
+# Partie 5 • Bilan et recette de la modération, US05 à US08
+
+29/12/2026 • Issue #46 • feature/46-validate-moderation • 2afb623
+
+Deux membres, un modérateur et un visiteur vérifient le parcours de bout en bout. La recette couvre la panne de Community, la relance depuis Angular et la conservation des décisions après redémarrage des deux services.
+
+## Vérification
+
+141 tests réussis, dont 22 pour Community, 23 pour Modération, 63 pour Angular et 33 avec Playwright. Recettes HTTPS réussies. Après un 503 en 5 064 ms, relance réussie. Après redémarrage, décisions conservées, annonce masquée à 404 et témoin à 200. Aucun échec axe sur les quatre écrans contrôlés.
+
+La recette utilise un certificat local et un réseau Docker interne en HTTP. La panne réelle est provoquée uniquement sur la pile isolée. L’audit complet et le déploiement relèvent de la partie 06.
+
+> Après validation GitHub du jalon M05, la prochaine étape prévue est la #47, consolidation des tests des huit parcours en partie 06.
