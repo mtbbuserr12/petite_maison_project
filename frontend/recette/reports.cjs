@@ -77,6 +77,23 @@ async function run() {
       });
       assert.equal(closed.status, 'DISMISSED');
       await request(null, 'GET', listing, 200);
+      const target = await request(owner, 'POST', '/api/listings', 201, {
+        title: 'Le sous-sol interdit',
+        type: 'ECHANGE',
+      });
+      const targetPath = '/api/listings/' + target.id;
+      const second = await request(other, 'POST', reports, 201, { ...body, listingId: target.id });
+      const decision = reports + '/' + second.id + '/decision';
+      await request(owner, 'PUT', decision, 403, { action: 'HIDE' });
+      const hidden = await request(mod, 'PUT', decision, 200, { action: 'HIDE' });
+      assert.equal(hidden.status, 'HIDDEN');
+      await request(mod, 'PUT', decision, 200, { action: 'HIDE' });
+      await request(null, 'GET', targetPath, 404);
+      const catalogue = await request(null, 'GET', '/api/listings', 200);
+      assert.ok(!catalogue.some((entry) => entry.id === target.id));
+      assert.ok(catalogue.some((entry) => entry.id === item.id));
+      await request(null, 'GET', listing, 200);
+      console.log('Masquage confirmé et autre annonce accessible.');
     } finally {
       const failure = stage;
       await request(owner, 'DELETE', listing, 204);

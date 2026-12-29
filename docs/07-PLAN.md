@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Après fusion, appliquer la décision de masquage en #43. Voir docs/preuves/05/42/.
+Après fusion, simuler les défaillances et vérifier les relances en #44. Voir docs/preuves/05/43/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 

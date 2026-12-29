@@ -15,7 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import fr.cesi.pme.moderation.application.ListingDirectory;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import java.util.NoSuchElementException;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -173,14 +174,17 @@ class ReportApiIT extends TestDatabase {
         assertThat(detail.has("reporter")).isFalse();
         var result = request("PUT", path + "/decision", moderator(), DISMISS, 200);
         assertThat(result.get("status").asString()).isEqualTo("DISMISSED");
+        verify(listings, never()).hide(any(), any());
         assertThat(request("GET", "", moderator(), null, 200).toString()).doesNotContain(listing.toString());
         request("PUT", path + "/decision", moderator(), HIDE, 409);
     }
 
     @Test
-    void recordsHideAsPending() throws Exception {
+    void hidesOnlyAfterConfirmation() throws Exception {
         var path = createReport(UUID.randomUUID());
-        var result = request("PUT", path + "/decision", moderator(), HIDE, 202);
-        assertThat(result.get("status").asString()).isEqualTo("HIDE_PENDING");
+        var result = request("PUT", path + "/decision", moderator(), HIDE, 200);
+        assertThat(result.get("status").asString()).isEqualTo("HIDDEN");
+        request("PUT", path + "/decision", moderator(), HIDE, 200);
+        verify(listings, times(1)).hide(any(), any());
     }
 }

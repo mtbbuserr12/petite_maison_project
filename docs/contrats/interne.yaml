@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Annonces pour le seul compte technique de Modération
+  version: 1.0.0
+servers:
+  - url: http://community:8080
+security:
+  - service: []
+paths:
+  /internal/listings/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      summary: Vérifier une annonce publiée
+      responses:
+        '200':
+          description: Identité du propriétaire
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [owner]
+                properties:
+                  owner: {type: string}
+        '401': {description: Jeton invalide ou absent}
+        '403': {description: Identité technique requise}
+        '404': {description: Annonce absente ou invisible}
+  /internal/listings/{id}/hidden:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    put:
+      summary: Masquer une annonce publiée ou confirmer son masquage antérieur
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: Identifiant stable de décision transmis par Modération
+          schema: {type: string, format: uuid}
+      responses:
+        '204': {description: Annonce masquée}
+        '401': {description: Jeton invalide ou absent}
+        '403': {description: Identité technique requise}
+        '404': {description: Annonce inconnue ou retirée}
+        '409': {description: Modification concurrente}
+components:
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+  securitySchemes:
+    service:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

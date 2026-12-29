@@ -51,4 +51,10 @@ public record Listing(UUID id, String owner, String title, String description, T
         checkOwner(actor);
         return new Listing(id, owner, title, description, type, Status.WITHDRAWN, createdAt);
     }
+
+    public Listing hide() {
+        if (status == Status.WITHDRAWN) throw new IllegalStateException("Annonce retirée");
+        if (status == Status.HIDDEN) return this;
+        return new Listing(id, owner, title, description, type, Status.HIDDEN, createdAt);
+    }
 }

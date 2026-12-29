@@ -81,7 +81,7 @@ paths:
                 action: {type: string, enum: [DISMISS, HIDE]}
       responses:
         '200': {$ref: '#/components/responses/Report'}
-        '202': {description: Masquage en attente de confirmation}
+        '503': {description: Masquage non confirmé par Annonces}
         '400': {description: Décision invalide}
         '401': {description: Jeton absent ou invalide}
         '403': {description: Modérateur requis}

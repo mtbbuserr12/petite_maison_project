@@ -55,4 +55,14 @@ public class ListingService {
     public void withdraw(UUID id, String actor) {
         repository.update(detail(id).withdraw(actor));
     }
+
+    @Transactional
+    public void hide(UUID id) {
+        var listing = repository.find(id).orElseThrow(NotFound::new);
+        try {
+            repository.update(listing.hide());
+        } catch (IllegalStateException withdrawn) {
+            throw new NotFound();
+        }
+    }
 }

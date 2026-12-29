@@ -732,3 +732,17 @@ Modération récupère un jeton de compte de service et consulte le propriétair
 Un test interne laissait une annonce en ligne. Le retrait a été ajouté et les deux tests de lecture concernés repassent. Le nouveau projet Compose conserve les anciens volumes séparés.
 
 > Après fusion, appliquer la décision de masquage en #43.
+
+# Partie 5 • Classement et masquage confirmé
+
+29/12/2026 • Issue #43 • feature/43-report-decisions • 395465b
+
+Le classement clôt le dossier sans modifier la publication. Le masquage est confirmé après réponse 204 de la route interne protégée. Seul Annonces change la visibilité.
+
+## Vérification
+
+22 tests réussis par service. Couverture de 140 lignes sur 143 et 178 sur 182. En HTTPS, membre refusé (403), masquage confirmé deux fois sans doublon, détail à 404, autre annonce à 200.
+
+Le test PostgreSQL vérifie une seule modification de version pour deux demandes identiques. Une perte de réponse après écriture exige une reprise contrôlée en #44.
+
+> Après fusion, simuler les défaillances et vérifier les relances en #44.
