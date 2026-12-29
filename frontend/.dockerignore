@@ -1,0 +1,16 @@
+**
+!angular.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.app.json
+!public/
+!public/**
+!src/
+!src/**
+src/**/*.spec.ts
+src/recette
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12

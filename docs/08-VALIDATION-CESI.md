@@ -632,3 +632,21 @@ Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers c
 Le rapport historique illustre la mesure sur des changements réels. Sans nouvelle ligne exécutable, la couverture différentielle reste sans objet. Le serveur temporaire est réservé au runner GitHub, les rapports archivés assurent la traçabilité.
 
 > Preuves et fichiers dans docs/preuves/06/48/.
+
+# Partie 6 • Contrôles de la #49
+
+Construction et démarrage des trois images applicatives • 29/12/2026 • 9825073
+
+Construire les deux services et le site à partir des sources, puis exécuter les mêmes parcours sans monter de JAR ou de répertoire dist. Le navigateur garde le port HTTPS 18443.
+
+## Reproduction
+
+Depuis la racine, démarrer la recette HTTPS de frontend/README.md puis ajouter la surcharge infra/compose.images.yaml. Utiliser Docker Compose récent pour les directives !reset et !override. Contrôler les images avec docker compose config --images sur les deux fichiers puis lancer les tests HTTPS et de modération.
+
+## Résultats
+
+Deux constructions, dont une sans cache de couches, ont produit des JAR et des fichiers web identiques. Les API tournent sous le compte 10001 et Nginx sous le compte 101. TLS, routage, tests API et parcours Angular de modération réussis.
+
+Les empreintes comparées concernent le contenu applicatif. Les métadonnées et attestations peuvent modifier les identifiants des images. PostgreSQL et Keycloak conservent leurs volumes. Aucune publication durant cette étape.
+
+> Preuves et fichiers dans docs/preuves/06/49/.
