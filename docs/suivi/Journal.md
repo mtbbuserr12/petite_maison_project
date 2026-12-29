@@ -802,3 +802,17 @@ Relier les huit parcours aux tests exécutés et rendre les résultats consultab
 La CI exécute les tests unitaires, les intégrations PostgreSQL et les parcours navigateur isolés. Les scénarios réels avec Keycloak sont locaux. La panne et le redémarrage restent documentés en #46.
 
 > Après validation de la #47, évaluer la couverture et la maintenabilité du nouveau code Java en #48.
+
+# Partie 6 • Mesure de la qualité Java avec SonarQube et JaCoCo
+
+29/12/2026 • Issue #48 • feature/48-sonarqube-jacoco • 15a64ed
+
+Mesurer les lignes exécutables couvertes et la maintenabilité du nouveau code Java de chaque API. Séparer la référence Git, la version analysée et les mesures globales.
+
+## Vérification
+
+Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers changements métier, Community 14 lignes exécutables sur 14 couvertes et Modération 16 sur 18, soit 100 % et 88,9 %. Maintenabilité A des deux côtés. Aucun changement de production Java propre à la #48.
+
+Le rapport historique illustre la mesure sur des changements réels. Sans nouvelle ligne exécutable, la couverture différentielle reste sans objet. Le serveur temporaire est réservé au runner GitHub, les rapports archivés assurent la traçabilité.
+
+> Après validation, construire et démarrer les trois images applicatives en #49.
