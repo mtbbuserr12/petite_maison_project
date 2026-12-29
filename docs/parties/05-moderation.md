@@ -4,6 +4,8 @@
 
 [Démarrer le service](../../backend/moderation-service/README.md) · [Architecture et responsabilités](../05-ARCHITECTURE.md)
 
+**[Bilan de la partie 05 et démonstration](../preuves/05/46/README.md)**
+
 Le tableau indique le périmètre des dix Issues. Les réalisations vérifiées figurent dans le journal par Issue ci-dessous.
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
@@ -19,9 +21,9 @@ Le tableau indique le périmètre des dix Issues. Les réalisations vérifiées 
 | [#45](https://github.com/mtbbuserr12/petite_maison_project/issues/45) | Créer les vues Angular | Ajouter les pages de signalement et de traitement. | frontend/src/app/reports/. Vérifier les rôles et le retour utilisateur. |
 | [#46](https://github.com/mtbbuserr12/petite_maison_project/issues/46) | Valider US05 à US08 | Exécuter le parcours complet avec incident puis reprise. | Conserver demandes, décisions et contre-tests dans docs/preuves/05/. |
 
-## Vérification prévue
+## Validation de bout en bout
 
-Depuis backend/moderation-service/, `.\mvnw.cmd verify` contrôle le démarrage, les règles et la persistance avec PostgreSQL jetable. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). Aucun scénario interservice n’a été exécuté.
+Depuis backend/moderation-service/, `.\mvnw.cmd verify` contrôle le démarrage, les règles et la persistance avec PostgreSQL jetable. Rejouer ensuite les appels des deux API et la disparition publique. Voir [le flux de décision](../05-ARCHITECTURE.md) et [la procédure de coopération](../07-PLAN.md). La [recette #46](../preuves/05/46/README.md) regroupe les résultats par profil, les PR, les commandes et le contrôle du redémarrage.
 
 ## #37 • Initialisation du Moderation Service
 
@@ -94,3 +96,11 @@ Un membre signale une annonce depuis son détail. Un modérateur accède à une 
 Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwright réussis. En HTTPS, motif vide refusé, dépôt 201, classement suivi de 200, annulation au clavier puis masquage confirmé et lecture 404. Aucune violation axe détectée sur le formulaire mobile, la file et le dialogue sur tablette.
 
 [Issue #45](https://github.com/mtbbuserr12/petite_maison_project/issues/45) · [Commit e5bdbc9](https://github.com/mtbbuserr12/petite_maison_project/commit/e5bdbc9) · [Fichiers, commandes et résultats](../preuves/05/45/README.md)
+
+## #46 • Bilan et recette de la modération, US05 à US08
+
+Deux membres, un modérateur et un visiteur vérifient le parcours de bout en bout. La recette couvre la panne de Community, la relance depuis Angular et la conservation des décisions après redémarrage des deux services.
+
+141 tests réussis, dont 22 pour Community, 23 pour Modération, 63 pour Angular et 33 avec Playwright. Recettes HTTPS réussies. Après un 503 en 5 064 ms, relance réussie. Après redémarrage, décisions conservées, annonce masquée à 404 et témoin à 200. Aucun échec axe sur les quatre écrans contrôlés.
+
+[Issue #46](https://github.com/mtbbuserr12/petite_maison_project/issues/46) · [Commit 2afb623](https://github.com/mtbbuserr12/petite_maison_project/commit/2afb623) · [Fichiers, commandes et résultats](../preuves/05/46/README.md)

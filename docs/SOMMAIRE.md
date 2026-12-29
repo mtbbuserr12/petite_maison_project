@@ -8,7 +8,7 @@
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
 | [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | [Bilan et recette US01 à US04](preuves/04/36/README.md) |
-| [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | En cours, [Recette #45](preuves/05/45/README.md) |
+| [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | US05 à US08 vérifiées, [bilan et démonstration #46](preuves/05/46/README.md) |
 | [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | À réaliser |
 
 ## Partie 03 • Accès direct
@@ -51,6 +51,8 @@
 [Reprise après perte de confirmation #44](preuves/05/44/README.md)
 
 [Signalement et file de modération dans Angular #45](preuves/05/45/README.md)
+
+[Bilan et recette de la modération, US05 à US08 #46](preuves/05/46/README.md)
 
 ## Huit parcours métier
 

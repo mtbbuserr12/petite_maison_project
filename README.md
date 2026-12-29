@@ -14,7 +14,7 @@ La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées
 
 Sur un poste avec un ancien realm, le lancement standard ne suffit pas à installer le nouveau client. Le mode recette sur 18082 permet de vérifier la connexion sans modifier le Keycloak existant sur 18081.
 
-**[Partie 05 · Modération](docs/parties/05-moderation.md)** · [Compiler et lancer le second service](backend/moderation-service/README.md) · [Démarrage et couverture](docs/preuves/05/37/README.md)
+**[Partie 05 · Modération](docs/parties/05-moderation.md)** · [Compiler et lancer le second service](backend/moderation-service/README.md) · **[Bilan, commandes et preuves US05 à US08](docs/preuves/05/46/README.md)**
 
 **[Comprendre les microservices et les outils du projet (PDF)](docs/suivi/Guide.pdf)** · [Source modifiable](docs/suivi/Guide.md)
 
@@ -26,7 +26,7 @@ Le PDF regroupe par partie les fiches historiques, le [tableau de suivi](docs/02
 
 Après chaque jalon, actualiser le tableau et le journal de séance. Ajouter la preuve datée dans `docs/08-VALIDATION-CESI.md` sous un titre `# Partie N • Date et résultat` avec N entre 1 et 6. À la racine sous Windows, lancer `node scripts/rapport.cjs --apercu` avec Edge installé. Le sommaire est généré automatiquement. Vérifier la fiche avant de valider la partie suivante.
 
-**Démonstration prévue.** Un membre donne une figurine. Un autre signale l’annonce. Le modérateur la masque et le visiteur ne peut plus la consulter. Les premiers essais portent sur l’identité et le déploiement local.
+Un second membre peut signaler une publication depuis son détail. Dans « Ma session », le modérateur consulte la file, classe le signalement ou confirme le masquage. La [recette illustrée](docs/preuves/05/45/README.md) montre les trois écrans.
 
 ## Architecture cible
 

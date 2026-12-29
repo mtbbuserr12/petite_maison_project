@@ -1,6 +1,6 @@
 # Moderation Service
 
-Ce second service Spring Boot sera responsable des signalements et des décisions. Le Community Service garde la propriété des annonces et de leur visibilité. Les services ne partagent ni entités Java ni accès à leurs bases.
+Ce second service Spring Boot est responsable des signalements et des décisions. Le Community Service garde la propriété des annonces et de leur visibilité. Les services ne partagent ni entités Java ni accès à leurs bases.
 
 ## Compiler et tester à partir de la #39
 
@@ -25,13 +25,17 @@ Le [contrat HTTP](../../docs/contrats/moderation.yaml) décrit POST /api/reports
 
 Suivre le [démarrage HTTPS complet](../../frontend/README.md#démarrer-en-https). Le script de préparation crée localement un identifiant confidentiel dans .local/https/internal.env pour Modération et Keycloak. Ce fichier est exclu de Git. Le client moderation-internal est limité à son compte de service. Il utilise le flux client_credentials et demande une audience community-service. Le jeton du membre n’est jamais transmis à la route interne.
 
-Après démarrage des cinq conteneurs, utiliser le terminal disposant du certificat local et lancer `node frontend/recette/reports.cjs` depuis la racine. Le scénario vérifie deux membres distincts et un modérateur, puis retire l’annonce créée.
+Après démarrage des cinq conteneurs, utiliser le terminal disposant du certificat local et lancer `node frontend/recette/reports.cjs` depuis la racine. Le scénario vérifie deux membres distincts et un modérateur, puis retire l’annonce témoin. La publication masquée reste en base.
 
 ## Reprendre un masquage interrompu (#44)
 
 Une décision HIDE est inscrite dans PostgreSQL avant l’appel réseau. Le client interne limite la connexion à trois secondes et la lecture à cinq secondes par appel. Si la confirmation n’arrive pas, Modération conserve HIDE_FAILED et renvoie 503. Le même modérateur peut renvoyer HIDE. L’identifiant initial est conservé et le PUT portant sur une annonce déjà masquée ne modifie plus sa version. Il n’y a pas de boucle de relance automatique.
 
 Sur la recette locale exclusivement, lancer `node frontend/recette/reports.cjs --incident` depuis la racine avec le certificat configuré. Cette variante suspend brièvement pme-moderation-community-1 puis le réactive avant la relance. En cas d’interruption forcée, vérifier le statut avec `docker ps` et, si nécessaire, réactiver ce conteneur avec `docker unpause pme-moderation-community-1`.
+
+## Recette finale (#46)
+
+Depuis la racine, dans le terminal configuré pour le certificat et sur le projet isolé pme-moderation uniquement, `node frontend/recette/reports.cjs --incident --restart` provoque un délai dépassé puis redémarre les deux services Java après confirmation. Les données PostgreSQL restent en place. Le scénario vérifie à nouveau les deux décisions, la liste et les deux détails. [Bilan et contrôles](../../docs/preuves/05/46/README.md).
 
 ## Historique du démarrage sans base (#37)
 

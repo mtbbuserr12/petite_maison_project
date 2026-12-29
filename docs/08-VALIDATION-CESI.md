@@ -165,18 +165,18 @@ Les appels directs et les interactions du navigateur doivent être cohérents. C
 
 ## Prérequis et jeux de données
 
-Créer deux dons distincts, un membre propriétaire Alice, un autre membre Noé et un modérateur Sam. Utiliser un don pour le classement et l’autre pour le masquage. Cette séparation permet d’observer indépendamment les deux résultats.
+La #46 utilise deux annonces fictives, un don et un échange. Alice désigne le propriétaire, Noé le second membre et Sam le modérateur. Utiliser le don pour le classement et l’échange pour le masquage. Cette séparation permet d’observer indépendamment les deux résultats.
 
 | Besoin | Cas à rejouer | Preuve à obtenir |
 |---|---|---|
 | US05 | Noé signale sans motif, Alice se signale elle-même, puis Noé envoie deux fois le même signalement actif | Refus des deux premiers cas, un seul dossier actif et conflit 409 sur le doublon |
 | US06 | Noé et Sam demandent la même file | 403 pour Noé, file visible pour Sam |
-| US07 | Sam classe le premier dossier. Pour le second, simuler une réponse interne perdue après masquage. | Premier don visible, second masqué et une seule décision après relance |
-| US08 | Un visiteur consulte liste et détail après confirmation | Aucun résultat pour le don masqué, 404 sur le détail |
+| US07 | Sam classe le premier dossier. Pour le second, simuler une réponse interne perdue après masquage. | Don visible, échange masqué et une seule décision après relance |
+| US08 | Un visiteur consulte liste et détail après confirmation | Échange absent et détail à 404, y compris après redémarrage |
 
 ## Séparer les décisions
 
-Modération possède le motif et la décision. Annonces vérifie l’autorisation technique et applique la visibilité. Le client interne doit limiter le délai d’attente. En cas d’incertitude, conserver une confirmation en attente. L’accès direct à la base de l’autre service est exclu.
+Modération possède le motif et la décision. Annonces vérifie l’autorisation technique et applique la visibilité. Le client interne doit limiter le délai d’attente. En cas de délai dépassé, conserver HIDE_FAILED et permettre la relance explicite. L’accès direct à la base de l’autre service est exclu.
 
 ## Validation avant le déploiement
 
@@ -578,3 +578,21 @@ Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwrigh
 Après un premier échec de lecture de la file, la recette attend explicitement la réponse HTTP et le motif. La suite tablette a été rejouée sans compilation simultanée. Ces contrôles ciblés ne constituent pas un audit complet d’accessibilité.
 
 > Preuves et fichiers dans docs/preuves/05/45/.
+
+# Partie 5 • Contrôles de la #46
+
+Bilan et recette de la modération, US05 à US08 • 29/12/2026 • 2afb623
+
+Deux membres, un modérateur et un visiteur vérifient le parcours de bout en bout. La recette couvre la panne de Community, la relance depuis Angular et la conservation des décisions après redémarrage des deux services.
+
+## Reproduction
+
+Depuis la racine, préparer la recette HTTPS avec frontend/README.md. Vérifier node scripts/test-https.cjs puis lancer successivement node frontend/recette/reports.cjs --incident --restart, node frontend/recette/moderation.cjs --incident et node frontend/recette/session.cjs --https.
+
+## Résultats
+
+141 tests réussis, dont 22 pour Community, 23 pour Modération, 63 pour Angular et 33 avec Playwright. Recettes HTTPS réussies. Après un 503 en 5 064 ms, relance réussie. Après redémarrage, décisions conservées, annonce masquée à 404 et témoin à 200. Aucun échec axe sur les quatre écrans contrôlés.
+
+La recette utilise un certificat local et un réseau Docker interne en HTTP. La panne réelle est provoquée uniquement sur la pile isolée. L’audit complet et le déploiement relèvent de la partie 06.
+
+> Preuves et fichiers dans docs/preuves/05/46/.

@@ -2,7 +2,7 @@
 const { expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { launch } = require('./browser.cjs');
-const { login, request } = require('./reports.cjs');
+const { login, request, withoutCommunity } = require('./reports.cjs');
 const path = require('node:path');
 let stage = 'connexion';
 
@@ -97,7 +97,22 @@ async function run() {
     await expect(hide).toBeFocused();
     await hide.press('Enter');
     await audit(moderator, 'hide');
-    await dialog.getByRole('button', { name: 'Confirmer le masquage' }).click();
+    const confirm = dialog.getByRole('button', { name: 'Confirmer le masquage' });
+    if (process.argv.includes('--incident')) {
+      stage = 'échec de masquage et relance';
+      await withoutCommunity(async () => {
+        await confirm.click();
+        await expect(moderator.getByRole('alert')).toContainText('Masquage non confirmé', {
+          timeout: 20000,
+        });
+        await expect(second).toContainText('Échec du masquage');
+        await expect(moderator.getByText(/Annonce masquée/)).toHaveCount(0);
+      });
+      await audit(moderator, 'retry');
+      await second.getByRole('button', { name: 'Relancer le masquage' }).click();
+      stage = 'confirmation après relance';
+    }
+    await confirm.click();
     await expect(moderator.getByText(/Annonce masquée/)).toBeVisible();
     stage = 'lecture après masquage';
     await request(null, 'GET', '/api/listings/' + item.id, 404);
