@@ -70,3 +70,11 @@ Modération récupère un jeton de compte de service et consulte le propriétair
 22 tests réussis par service. En HTTPS, route interne 404, anonyme 401, auto-signalement 403, annonce inconnue 404, création 201, doublon 409. Après classement, l’annonce reste visible.
 
 [Issue #42](https://github.com/mtbbuserr12/petite_maison_project/issues/42) · [Commit ac47b02](https://github.com/mtbbuserr12/petite_maison_project/commit/ac47b02) · [Fichiers, commandes et résultats](../preuves/05/42/README.md)
+
+## #43 • Classement et masquage confirmé
+
+Le classement clôt le dossier sans modifier la publication. Le masquage est confirmé après réponse 204 de la route interne protégée. Seul Annonces change la visibilité.
+
+22 tests réussis par service. Couverture de 140 lignes sur 143 et 178 sur 182. En HTTPS, membre refusé (403), masquage confirmé deux fois sans doublon, détail à 404, autre annonce à 200.
+
+[Issue #43](https://github.com/mtbbuserr12/petite_maison_project/issues/43) · [Commit 395465b](https://github.com/mtbbuserr12/petite_maison_project/commit/395465b) · [Fichiers, commandes et résultats](../preuves/05/43/README.md)
