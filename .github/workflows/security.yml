@@ -1,0 +1,51 @@
+name: Contrôle des livrables
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '21 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Trivy / ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: sources
+          - target: community
+            context: backend/community-service
+          - target: moderation
+            context: backend/moderation-service
+          - target: web
+            context: frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.22.3'
+      - name: Vérifier les règles de blocage et le filtrage
+        run: node --test scripts/check-delivery.test.cjs
+      - name: Construire sans publier
+        if: matrix.target != 'sources'
+        run: docker build -t pme/${{ matrix.target }}:check ${{ matrix.context }}
+      - name: Analyser les dépendances et détecter les secrets
+        run: node scripts/check-delivery.cjs ${{ matrix.target }} pme/${{ matrix.target }}:check
+      - name: Conserver uniquement les résultats filtrés
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: scan-${{ matrix.target }}
+          if-no-files-found: error
+          include-hidden-files: true
+          path: .local/checks/*/${{ matrix.target }}.json
