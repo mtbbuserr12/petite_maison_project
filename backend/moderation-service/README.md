@@ -27,6 +27,12 @@ Suivre le [démarrage HTTPS complet](../../frontend/README.md#démarrer-en-https
 
 Après démarrage des cinq conteneurs, utiliser le terminal disposant du certificat local et lancer `node frontend/recette/reports.cjs` depuis la racine. Le scénario vérifie deux membres distincts et un modérateur, puis retire l’annonce créée.
 
+## Reprendre un masquage interrompu (#44)
+
+Une décision HIDE est inscrite dans PostgreSQL avant l’appel réseau. Le client interne limite la connexion à trois secondes et la lecture à cinq secondes par appel. Si la confirmation n’arrive pas, Modération conserve HIDE_FAILED et renvoie 503. Le même modérateur peut renvoyer HIDE. L’identifiant initial est conservé et le PUT portant sur une annonce déjà masquée ne modifie plus sa version. Il n’y a pas de boucle de relance automatique.
+
+Sur la recette locale exclusivement, lancer `node frontend/recette/reports.cjs --incident` depuis la racine avec le certificat configuré. Cette variante suspend brièvement pme-moderation-community-1 puis le réactive avant la relance. En cas d’interruption forcée, vérifier le statut avec `docker ps` et, si nécessaire, réactiver ce conteneur avec `docker unpause pme-moderation-community-1`.
+
 ## Historique du démarrage sans base (#37)
 
 La première compilation nécessite un JDK 21 et l’accès à Maven Central. Aucun serveur de données ni d’identité n’est nécessaire à cette étape.

@@ -187,4 +187,30 @@ class ReportApiIT extends TestDatabase {
         request("PUT", path + "/decision", moderator(), HIDE, 200);
         verify(listings, times(1)).hide(any(), any());
     }
+
+    @Test
+    void retriesAfterLostResponseWithOnePersistedDecision() throws Exception {
+        var listing = UUID.randomUUID();
+        var path = createReport(listing);
+        var decision = path + "/decision";
+        var effects = new java.util.HashSet<UUID>();
+        doAnswer(call -> {
+            UUID key = call.getArgument(1);
+            // Simuler le succès distant suivi de la perte de la première réponse.
+            if (effects.add(key)) throw new ListingDirectory.Unavailable();
+            return null;
+        }).when(listings).hide(eq(listing), any());
+
+        var failed = request("PUT", decision, moderator(), HIDE, 503);
+        assertThat(failed.get("status").asString()).isEqualTo("HIDE_FAILED");
+        assertThat(request("GET", path, moderator(), null, 200).get("status").asString()).isEqualTo("HIDE_FAILED");
+        request("PUT", decision, moderator(), DISMISS, 409);
+        request("PUT", decision, member("bob"), HIDE, 403);
+        var confirmed = request("PUT", decision, moderator(), HIDE, 200);
+        assertThat(confirmed.get("status").asString()).isEqualTo("HIDDEN");
+        request("PUT", decision, moderator(), HIDE, 200);
+        var stored = db.queryForObject("select decision_id from reports where listing_id=?", UUID.class, listing);
+        assertThat(effects).containsExactly(stored);
+        verify(listings, times(2)).hide(listing, stored);
+    }
 }

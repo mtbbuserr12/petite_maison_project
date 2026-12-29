@@ -78,3 +78,11 @@ Le classement clôt le dossier sans modifier la publication. Le masquage est con
 22 tests réussis par service. Couverture de 140 lignes sur 143 et 178 sur 182. En HTTPS, membre refusé (403), masquage confirmé deux fois sans doublon, détail à 404, autre annonce à 200.
 
 [Issue #43](https://github.com/mtbbuserr12/petite_maison_project/issues/43) · [Commit 395465b](https://github.com/mtbbuserr12/petite_maison_project/commit/395465b) · [Fichiers, commandes et résultats](../preuves/05/43/README.md)
+
+## #44 • Reprise après perte de confirmation
+
+Une absence de réponse ne vaut pas confirmation. Le dossier garde le statut HIDE_FAILED et la décision initiale. La nouvelle tentative du même modérateur utilise sa référence stable.
+
+23 tests réussis, 182 lignes couvertes sur 186. Suspension réelle, 503 en 5 067 ms et échec relu. Après reprise, 200 puis détail 404. Les cinq conteneurs fonctionnent à nouveau.
+
+[Issue #44](https://github.com/mtbbuserr12/petite_maison_project/issues/44) · [Commit 4bcd85c](https://github.com/mtbbuserr12/petite_maison_project/commit/4bcd85c) · [Fichiers, commandes et résultats](../preuves/05/44/README.md)

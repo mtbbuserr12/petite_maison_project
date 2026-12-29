@@ -746,3 +746,17 @@ Le classement clôt le dossier sans modifier la publication. Le masquage est con
 Le test PostgreSQL vérifie une seule modification de version pour deux demandes identiques. Une perte de réponse après écriture exige une reprise contrôlée en #44.
 
 > Après fusion, simuler les défaillances et vérifier les relances en #44.
+
+# Partie 5 • Reprise après perte de confirmation
+
+29/12/2026 • Issue #44 • feature/44-decision-retry • 4bcd85c
+
+Une absence de réponse ne vaut pas confirmation. Le dossier garde le statut HIDE_FAILED et la décision initiale. La nouvelle tentative du même modérateur utilise sa référence stable.
+
+## Vérification
+
+23 tests réussis, 182 lignes couvertes sur 186. Suspension réelle, 503 en 5 067 ms et échec relu. Après reprise, 200 puis détail 404. Les cinq conteneurs fonctionnent à nouveau.
+
+La relance est explicite et réservée au modérateur initial. La simulation d’une réponse perdue confirme une seule décision et un seul effet malgré deux tentatives.
+
+> Après fusion, rendre le signalement et la modération accessibles dans Angular en #45.
