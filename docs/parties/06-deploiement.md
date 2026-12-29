@@ -30,3 +30,11 @@ Relier les huit parcours aux tests exécutés et rendre les résultats consultab
 142 tests réussis, dont 23 par API, 63 tests Angular et 33 tests Playwright. Couverture des lignes de 97,90 % pour Community, 97,85 % pour Modération et 91,90 % pour Angular. Les rapports XML comptent 63 et 33 tests. Les trois recettes HTTPS ont réussi.
 
 [Issue #47](https://github.com/mtbbuserr12/petite_maison_project/issues/47) · [Commit 989e738](https://github.com/mtbbuserr12/petite_maison_project/commit/989e738) · [Fichiers, commandes et résultats](../preuves/06/47/README.md)
+
+## #48 • Mesure de la qualité Java avec SonarQube et JaCoCo
+
+Mesurer les lignes exécutables couvertes et la maintenabilité du nouveau code Java de chaque API. Séparer la référence Git, la version analysée et les mesures globales.
+
+Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers changements métier, Community 14 lignes exécutables sur 14 couvertes et Modération 16 sur 18, soit 100 % et 88,9 %. Maintenabilité A des deux côtés. Aucun changement de production Java propre à la #48.
+
+[Issue #48](https://github.com/mtbbuserr12/petite_maison_project/issues/48) · [Commit 15a64ed](https://github.com/mtbbuserr12/petite_maison_project/commit/15a64ed) · [Fichiers, commandes et résultats](../preuves/06/48/README.md)

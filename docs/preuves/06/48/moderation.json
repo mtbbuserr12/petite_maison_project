@@ -1,0 +1,21 @@
+{
+  "service": "moderation-service",
+  "head": "862449fdb53875ecdb23abb66b18b3592fb011c0",
+  "base": "e902bfcdfa8a7d09ff5100914e515419fd6d5a03",
+  "version": "26.12.0.136340",
+  "changed": true,
+  "metrics": {
+    "new_line_coverage": "88.9",
+    "new_lines": "77",
+    "line_coverage": "97.8",
+    "new_maintainability_rating": "1.0",
+    "new_lines_to_cover": "18",
+    "sqale_rating": "1.0"
+  },
+  "result": {
+    "lines": 18,
+    "coverage": 88.9,
+    "grade": "A",
+    "acceptable": true
+  }
+}

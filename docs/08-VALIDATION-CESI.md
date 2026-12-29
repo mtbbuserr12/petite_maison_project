@@ -614,3 +614,21 @@ Avec Docker disponible, lancer ./mvnw.cmd -B -ntp -itr clean verify depuis chaqu
 La CI exécute les tests unitaires, les intégrations PostgreSQL et les parcours navigateur isolés. Les scénarios réels avec Keycloak sont locaux. La panne et le redémarrage restent documentés en #46.
 
 > Preuves et fichiers dans docs/preuves/06/47/.
+
+# Partie 6 • Contrôles de la #48
+
+Mesure de la qualité Java avec SonarQube et JaCoCo • 29/12/2026 • 15a64ed
+
+Mesurer les lignes exécutables couvertes et la maintenabilité du nouveau code Java de chaque API. Séparer la référence Git, la version analysée et les mesures globales.
+
+## Reproduction
+
+À la racine, lancer node --test scripts/quality.test.cjs. Sur une PR touchant les sources Java, leur configuration Maven ou le contrôle qualité, ouvrir Qualité Java dans GitHub Actions. Télécharger les deux artefacts quality et comparer les révisions head et base dans quality.json. Un changement de production est comparé à la base de la PR ou au commit précédent sur main.
+
+## Résultats
+
+Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers changements métier, Community 14 lignes exécutables sur 14 couvertes et Modération 16 sur 18, soit 100 % et 88,9 %. Maintenabilité A des deux côtés. Aucun changement de production Java propre à la #48.
+
+Le rapport historique illustre la mesure sur des changements réels. Sans nouvelle ligne exécutable, la couverture différentielle reste sans objet. Le serveur temporaire est réservé au runner GitHub, les rapports archivés assurent la traçabilité.
+
+> Preuves et fichiers dans docs/preuves/06/48/.
