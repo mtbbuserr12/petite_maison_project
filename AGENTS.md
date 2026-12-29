@@ -36,3 +36,7 @@ Pour la navigation, maintenir ensemble les entrées du menu et les routes publiq
 Pour la #31, distinguer le realm du projet (18081) et la recette isolée (18082). Les commandes et prérequis sont dans frontend/README.md. Les fichiers de .local/auth-recette/ sont confidentiels, y compris le JSON d’import. Sélectionner uniquement les captures vérifiées. Tester les opérations privées du contrat et garder les lectures publiques sans jeton.
 
 Pour la recette HTTPS de la partie 04, utiliser le projet isolé pme-https et suivre frontend/README.md. Ne pas modifier le magasin de certificats Windows. Ne jamais publier .local/https/, ses clés, ses imports ou les identifiants fictifs. Vérifier le routage, les origines et les droits en plus des tests Angular.
+
+## Partie 05 • Modération
+
+Dès la #42, la recette courante utilise pme-moderation avec les commandes de frontend/README.md. Les volumes pme-https de la partie 04 restent séparés. Depuis backend/moderation-service/, vérifier avec .\mvnw.cmd -B -ntp -itr clean verify. Depuis la racine, rejouer la recette des deux services avec node frontend/recette/reports.cjs. Vérifier les trois contrôles de CI avant fusion.

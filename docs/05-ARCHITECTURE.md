@@ -178,3 +178,27 @@ Références de configuration [Keycloak derrière un proxy](https://www.keycloak
 La [#37](preuves/05/37/README.md) introduit un deuxième processus Spring Boot avec son propre JAR, son propre Wrapper et sa propre vérification en CI. Il écoute par défaut sur 127.0.0.1:18084. À ce stade, aucune route de modération n’est publiée par Nginx.
 
 Les signalements et les décisions relèvent de Modération. Seul Annonces peut modifier la visibilité d’une annonce. La coopération prévue en #42 passe par une API interne authentifiée. La propriété des données reste séparée.
+
+### Vérification interne d’une annonce (#42)
+
+```mermaid
+sequenceDiagram
+    actor M as Membre
+    participant N as Nginx
+    participant R as Modération
+    participant K as Keycloak
+    participant A as Annonces
+    M->>N: POST /api/reports avec jeton membre
+    N->>R: Authentification et contrôle du rôle
+    R->>K: client_credentials de moderation-internal
+    K-->>R: Jeton technique destiné à community-service
+    R->>A: GET /internal/listings/{id}
+    A-->>R: Propriétaire de l’annonce visible ou 404
+    R->>R: Contrôle du motif et de l’auto-signalement
+    R-->>N: 201 si la création est acceptée
+    N-->>M: Reçu sans identité personnelle
+```
+
+Le navigateur utilise une seule origine HTTPS. Les deux API reconnaissent chacune leur audience du jeton utilisateur. Annonces vérifie aussi l’identité du client technique (azp) avant d’autoriser l’appel interne. Le client confidentiel a uniquement le flux de compte de service. Nginx ne publie aucune route interne. Les échanges internes HTTP restent limités au réseau Docker de la recette locale.
+
+Le projet Compose pme-moderation isole le nouvel import Keycloak du volume historique de pme-https. Consulter le [guide du service](../backend/moderation-service/README.md) et le [contrat des signalements](contrats/moderation.yaml).

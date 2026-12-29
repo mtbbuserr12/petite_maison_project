@@ -39,7 +39,22 @@ function prepareRealm(target, origin) {
   const users = [account('membre'),account('moderateur'),account('membre','autre')];
   // Durée courte pour observer le renouvellement dans le navigateur.
   const data = {...realm, clients, users, accessTokenLifespan: 60};
-  if (origin) data.sslRequired = 'all';
+  if (origin) {
+    // Les navigateurs passent exclusivement par HTTPS. Le réseau privé Compose dessert les API Java.
+    data.sslRequired = 'external';
+    const audience = clients[0].protocolMappers.find(m => m.name === 'community-audience');
+    clients[0].protocolMappers.push({...audience, name:'moderation-audience',
+      config:{...audience.config,'included.custom.audience':'moderation-service'}});
+    clients.push({
+      clientId:'moderation-internal', protocol:'openid-connect', enabled:true,
+      publicClient:false, standardFlowEnabled:false, implicitFlowEnabled:false,
+      directAccessGrantsEnabled:false, serviceAccountsEnabled:true,
+      clientAuthenticatorType:'client-secret', secret:'${MODERATION_CLIENT_SECRET}',
+      protocolMappers:[audience]
+    });
+    users.push({username:'service-account-moderation-internal', enabled:true,
+      serviceAccountClientId:'moderation-internal'});
+  }
   fs.writeFileSync(target, JSON.stringify(data), {mode:0o600});
 }
 
@@ -57,7 +72,12 @@ function prepareHttps() {
       '-keyout',key,'-out',cert], {stdio:'ignore'});
   }
   execFileSync(ssl,['verify','-CAfile',cert,'-verify_hostname','localhost',cert],{stdio:'ignore'});
-  prepareRealm(path.join(dir,'pme-realm.json'),'https://localhost:18443');
+  const env = path.join(dir,'internal.env');
+  if (!fs.existsSync(env)) {
+    fs.writeFileSync(env, `MODERATION_CLIENT_SECRET=${randomBytes(32).toString('hex')}\n`,
+      {flag:'wx',mode:0o600});
+  }
+  prepareRealm(path.join(dir,'moderation-realm.json'),'https://localhost:18443');
   console.log('Certificat localhost vérifié et import HTTPS prêt.');
 }
 

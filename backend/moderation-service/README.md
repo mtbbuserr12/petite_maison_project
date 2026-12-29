@@ -21,6 +21,12 @@ Le [contrat HTTP](../../docs/contrats/moderation.yaml) décrit POST /api/reports
 
 À la #40, le test ReportApiIT simule la vérification de l’annonce, avec de vraies requêtes HTTP, des jetons de test signés et PostgreSQL. Sans annuaire sécurisé disponible, le service répond 503. Le raccordement au Community Service relève de la #42.
 
+## Appel interne authentifié (#42)
+
+Suivre le [démarrage HTTPS complet](../../frontend/README.md#démarrer-en-https). Le script de préparation crée localement un identifiant confidentiel dans .local/https/internal.env pour Modération et Keycloak. Ce fichier est exclu de Git. Le client moderation-internal est limité à son compte de service. Il utilise le flux client_credentials et demande une audience community-service. Le jeton du membre n’est jamais transmis à la route interne.
+
+Après démarrage des cinq conteneurs, utiliser le terminal disposant du certificat local et lancer `node frontend/recette/reports.cjs` depuis la racine. Le scénario vérifie deux membres distincts et un modérateur, puis retire l’annonce créée.
+
 ## Historique du démarrage sans base (#37)
 
 La première compilation nécessite un JDK 21 et l’accès à Maven Central. Aucun serveur de données ni d’identité n’est nécessaire à cette étape.

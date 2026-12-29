@@ -1,4 +1,4 @@
-name: pme-https
+name: pme-moderation
 services:
   postgres:
     image: postgres:17-alpine
@@ -18,6 +18,7 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.3
     command: ["start-dev", "--import-realm"]
+    env_file: ../.local/https/internal.env
     depends_on:
       postgres:
         condition: service_healthy
@@ -30,7 +31,7 @@ services:
       KC_PROXY_HEADERS: xforwarded
       KC_HTTP_ENABLED: "true"
     volumes:
-      - ../.local/https/pme-realm.json:/opt/keycloak/data/import/pme-realm.json:ro
+      - ../.local/https/moderation-realm.json:/opt/keycloak/data/import/pme-realm.json:ro
   community:
     image: eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
     command: ["java", "-jar", "/app.jar"]
@@ -44,9 +45,26 @@ services:
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI: http://keycloak:8080/realms/pme/protocol/openid-connect/certs
     volumes:
       - ../.local/https/community.jar:/app.jar:ro
+  moderation:
+    image: eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+    command: ["java", "-jar", "/app.jar"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: ../.local/https/internal.env
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      MODERATION_URL: jdbc:postgresql://postgres:5432/moderation
+      MODERATION_PASSWORD: ${MODERATION_PASSWORD:?}
+      MODERATION_ISSUER: https://localhost:18443/realms/pme
+      IDENTITY_URL: http://keycloak:8080/realms/pme
+      COMMUNITY_API: http://community:8080
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI: http://keycloak:8080/realms/pme/protocol/openid-connect/certs
+    volumes:
+      - ../.local/https/moderation.jar:/app.jar:ro
   web:
     image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
-    depends_on: [community, keycloak]
+    depends_on: [community, keycloak, moderation]
     ports:
       - "127.0.0.1:18443:443"
     volumes:

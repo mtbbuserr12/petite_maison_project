@@ -75,7 +75,11 @@ class ListingApiIT {
     }
 
     private String jwt(String owner, String role, String issuer, String audience, int seconds) throws Exception {
-        var claims = new JWTClaimsSet.Builder().subject(owner).issuer(issuer).audience(audience)
+        return jwt(owner, role, issuer, audience, seconds, "pme-angular");
+    }
+
+    private String jwt(String owner, String role, String issuer, String audience, int seconds, String client) throws Exception {
+        var claims = new JWTClaimsSet.Builder().claim("azp", client).subject(owner).issuer(issuer).audience(audience)
                 .expirationTime(Date.from(Instant.now().plusSeconds(seconds)))
                 .claim("realm_access", Map.of("roles", List.of(role))).build();
         var token = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256).keyID(key.getKeyID()).build(), claims);
@@ -88,7 +92,7 @@ class ListingApiIT {
     }
 
     private JsonNode request(String method, String path, String token, String body, int expected) throws Exception {
-        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/listings" + path))
+        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + (path.startsWith("/internal/") ? path : "/api/listings" + path)))
                 .header("Content-Type", "application/json")
                 .method(method, body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body));
         if (token != null) request.header("Authorization", "Bearer " + token);
@@ -170,5 +174,23 @@ class ListingApiIT {
         assertThat(page.get(0).get("id").asString()).isEqualTo(visible);
         request("DELETE", "/" + visible, owner, null, 204);
         assertThat(request("GET", "", null, null, 200).size()).isZero();
+    }
+
+    private String serviceToken() throws Exception {
+        return jwt("service", "membre", ISSUER, AUDIENCE, 300, "moderation-internal");
+    }
+
+    @Test
+    void restrictsOwnerLookupToTechnicalClient() throws Exception {
+        var created = request("POST", "", member("owner-it"), DON, 201);
+        var path = "/internal/listings/" + created.get("id").asString();
+        request("GET", path, null, null, 401);
+        request("GET", path, member("owner-it"), null, 403);
+        request("GET", path, jwt("mod", "moderateur", ISSUER, AUDIENCE, 300), null, 403);
+        request("POST", "", serviceToken(), DON, 403);
+        var result = request("GET", path, serviceToken(), null, 200);
+        assertThat(result.get("owner").asString()).isEqualTo("owner-it");
+        request("DELETE", "/" + created.get("id").asString(), member("owner-it"), null, 204);
+        request("GET", path, serviceToken(), null, 404);
     }
 }

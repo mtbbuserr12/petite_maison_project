@@ -506,3 +506,21 @@ Depuis backend/moderation-service/, lancer .\mvnw.cmd -B -ntp -itr clean verify.
 Seul le classement termine le dossier à cette étape. La visibilité des annonces reste sous la responsabilité du Community Service.
 
 > Preuves et fichiers dans docs/preuves/05/41/.
+
+# Partie 5 • Contrôles de la #42
+
+Identité technique entre les deux services • 29/12/2026 • ac47b02
+
+Modération récupère un jeton de compte de service et consulte le propriétaire auprès d’Annonces. Une annonce invisible ne peut pas être signalée. Le navigateur n’accède jamais à cette route interne.
+
+## Reproduction
+
+Depuis la racine, suivre le démarrage HTTPS de frontend/README.md. Puis exécuter node scripts/test-https.cjs et node frontend/recette/reports.cjs dans le terminal configuré pour le certificat local.
+
+## Résultats
+
+22 tests réussis par service. En HTTPS, route interne 404, anonyme 401, auto-signalement 403, annonce inconnue 404, création 201, doublon 409. Après classement, l’annonce reste visible.
+
+Un test interne laissait une annonce en ligne. Le retrait a été ajouté et les deux tests de lecture concernés repassent. Le nouveau projet Compose conserve les anciens volumes séparés.
+
+> Preuves et fichiers dans docs/preuves/05/42/.
