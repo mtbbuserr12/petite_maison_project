@@ -4,9 +4,22 @@ import { from, switchMap, throwError } from 'rxjs';
 import { listingId } from '../listings/listing-api';
 import { Session } from './session';
 
-// Limiter l’envoi aux quatre opérations privées du contrat des annonces.
+// Limiter l’envoi aux méthodes et chemins privés des deux contrats.
 
 function needsToken(method: string, path: string): boolean {
+  if (path === '/api/reports')
+    return (
+      method === 'POST' || (method === 'GET' && inject(Session).roles().includes('moderateur'))
+    );
+  if (path.startsWith('/api/reports/')) {
+    const parts = path.split('/');
+    return (
+      listingId.test(parts[3]) &&
+      inject(Session).roles().includes('moderateur') &&
+      ((method === 'GET' && parts.length === 4) ||
+        (method === 'PUT' && parts.length === 5 && parts[4] === 'decision'))
+    );
+  }
   switch (method) {
     case 'GET':
       return path === '/api/listings/mine';

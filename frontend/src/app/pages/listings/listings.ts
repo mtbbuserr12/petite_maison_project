@@ -1,3 +1,4 @@
+import { ReportForm } from '../../reports/report-form';
 import { Component, inject, signal, DestroyRef, Injector, afterNextRender } from '@angular/core';
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,7 +11,7 @@ import { PageLayout } from '../../shared/page-layout/page-layout';
 
 @Component({
   selector: 'app-listings',
-  imports: [ListingForm, PageLayout, ListingCard, RouterLink],
+  imports: [ReportForm, ListingForm, PageLayout, ListingCard, RouterLink],
   templateUrl: './listings.html',
   styleUrl: './listings.css',
 })

@@ -1,0 +1,142 @@
+:host {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+article,
+details,
+dialog,
+.empty {
+  border-radius: 1.2rem;
+  border: 1px solid var(--line);
+  margin: 1rem auto;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--panel);
+  color: var(--paper);
+}
+article {
+  background: linear-gradient(130deg, #b7a3ff0e, transparent 65%), var(--panel);
+}
+details {
+  padding-block: 0.8rem;
+}
+summary {
+  cursor: pointer;
+  color: var(--amber);
+  font-weight: 650;
+  line-height: 2.75;
+}
+form {
+  margin: 1.1rem 0;
+}
+label {
+  font-weight: 650;
+}
+textarea {
+  display: block;
+  color: inherit;
+  width: 100%;
+  border: 1px solid #aeb8cc;
+  background: var(--night);
+  border-radius: 0.7rem;
+  resize: vertical;
+  font: inherit;
+  padding: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+p {
+  line-height: 1.6;
+}
+.reason {
+  white-space: pre-wrap;
+  margin: 0 0 1.4rem;
+}
+[role='alert'] {
+  color: #ffbfa8;
+}
+[role='status'],
+.empty {
+  color: var(--paper);
+  text-align: center;
+}
+button {
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.action {
+  color: var(--night);
+}
+.action:after {
+  display: none;
+}
+.outline {
+  border: 1px solid var(--amber);
+  background: transparent;
+  color: var(--amber);
+  border-radius: 2rem;
+  padding: 0.7rem 1.3rem;
+}
+.outline:hover {
+  color: var(--night);
+  background: var(--paper);
+}
+.actions,
+header,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+header,
+.toolbar {
+  justify-content: space-between;
+}
+article .toolbar {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.toolbar a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.badge {
+  color: #e1d6ff;
+  background: #433861;
+  padding: 0.4rem 0.8rem;
+  border-radius: 1rem;
+  font-weight: 650;
+}
+time {
+  font-size: 0.92rem;
+}
+h2,
+h3 {
+  font:
+    600 1.55rem/1.2 Fraunces,
+    Georgia,
+    serif;
+  margin: 1.1rem 0 0.45rem;
+}
+dialog {
+  margin: auto;
+  max-width: min(90vw, 29rem);
+}
+dialog::backdrop {
+  background: #050916cc;
+}
+dialog h3 {
+  margin-top: 0;
+}
+nav.actions {
+  justify-content: center;
+}

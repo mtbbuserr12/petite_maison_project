@@ -1,0 +1,76 @@
+<app-page-layout
+  heading="File de modération"
+  intro="Examinez les signalements, du plus ancien au plus récent."
+>
+  <div class="toolbar">
+    <strong>Signalements actifs</strong>
+    <button class="outline" type="button" [disabled]="busy()" (click)="load()">Actualiser</button>
+  </div>
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p role="status">{{ notice() }}</p>
+  }
+  @if (busy()) {
+    <p role="status">Traitement en cours…</p>
+  }
+  @for (item of rows(); track item.id) {
+    <article [attr.data-report]="item.id">
+      <header>
+        <span class="badge">{{
+          item.status === 'PENDING'
+            ? 'À examiner'
+            : item.status === 'HIDE_FAILED'
+              ? 'Échec du masquage'
+              : 'Confirmation en attente'
+        }}</span>
+        <time [attr.datetime]="item.createdAt">{{
+          item.createdAt | date: 'dd/MM/yyyy · HH:mm'
+        }}</time>
+      </header>
+      <h2>Motif du signalement</h2>
+      <p class="reason">{{ item.reason }}</p>
+      <div class="toolbar">
+        <a [routerLink]="['/annonces', item.listingId]">Voir l’annonce</a>
+        <div class="actions">
+          @if (item.status === 'PENDING') {
+            <button class="outline" [disabled]="busy()" (click)="decide(item, 'DISMISS')">
+              Classer
+            </button>
+          }
+          <button class="action" [disabled]="busy()" (click)="confirm.showModal()">
+            {{ item.status === 'PENDING' ? 'Masquer' : 'Relancer le masquage' }}
+          </button>
+        </div>
+      </div>
+      <dialog #confirm [attr.aria-labelledby]="'hide-' + item.id">
+        <h3 [id]="'hide-' + item.id">Masquer cette annonce ?</h3>
+        <p>Les visiteurs ne pourront plus consulter cette annonce.</p>
+        <div class="actions">
+          <button class="outline" autofocus (click)="confirm.close()">Annuler</button>
+          <button class="action" (click)="confirm.close(); decide(item, 'HIDE')">
+            Confirmer le masquage
+          </button>
+        </div>
+      </dialog>
+    </article>
+  } @empty {
+    @if (!busy() && !error()) {
+      <p class="empty">
+        {{ page() === 0 ? 'Aucun signalement en attente.' : 'Aucun autre signalement.' }}
+      </p>
+    }
+  }
+  @if (page() > 0 || rows().length === size) {
+    <nav class="actions" aria-label="Pagination">
+      @if (page() > 0) {
+        <button class="outline" [disabled]="busy()" (click)="load(page() - 1)">Précédente</button>
+      }
+      <span aria-current="page">Page {{ page() + 1 }}</span>
+      @if (rows().length === size) {
+        <button class="outline" [disabled]="busy()" (click)="load(page() + 1)">Suivante</button>
+      }
+    </nav>
+  }
+</app-page-layout>

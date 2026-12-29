@@ -760,3 +760,17 @@ Une absence de réponse ne vaut pas confirmation. Le dossier garde le statut HID
 La relance est explicite et réservée au modérateur initial. La simulation d’une réponse perdue confirme une seule décision et un seul effet malgré deux tentatives.
 
 > Après fusion, rendre le signalement et la modération accessibles dans Angular en #45.
+
+# Partie 5 • Signalement et file de modération dans Angular
+
+29/12/2026 • Issue #45 • feature/45-moderation-ui • e5bdbc9
+
+Un membre signale une annonce depuis son détail. Un modérateur accède à une file paginée depuis Ma session, consulte l’annonce, classe le signalement ou confirme le masquage au clavier. Un échec de confirmation permet de relancer la décision.
+
+## Vérification
+
+Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwright réussis. En HTTPS, motif vide refusé, dépôt 201, classement suivi de 200, annulation au clavier puis masquage confirmé et lecture 404. Aucune violation axe détectée sur le formulaire mobile, la file et le dialogue sur tablette.
+
+Après un premier échec de lecture de la file, la recette attend explicitement la réponse HTTP et le motif. La suite tablette a été rejouée sans compilation simultanée. Ces contrôles ciblés ne constituent pas un audit complet d’accessibilité.
+
+> Après intégration, vérifier les quatre parcours et la persistance après redémarrage en #46.

@@ -116,3 +116,9 @@ Se connecter avec pme-demo-membre, pme-demo-autre ou pme-demo-moderateur. Saisir
 Dans le terminal qui définit $c, `docker @c stop` arrête uniquement cette démonstration et conserve ses données. Pour la reprendre, lancer `docker @c up -d`. Fermer le terminal dédié après les essais pour limiter la confiance Node à cette session.
 
 [Recette finale par profil et preuves de la #36](../docs/preuves/04/36/README.md) · [Architecture et séquence de connexion PKCE](../docs/05-ARCHITECTURE.md)
+
+## Signaler et traiter une annonce (#45)
+
+Dans la [recette HTTPS](#démarrer-en-https), publier une annonce avec le premier membre. Ouvrir le détail avec l’autre membre et envoyer un motif depuis « Signaler cette annonce ». Avec le profil modérateur, ouvrir « Ma session » puis « File de modération ». Vérifier le motif et consulter l’annonce. Classer le signalement pour laisser l’annonce visible. La signaler de nouveau, puis confirmer le masquage pour vérifier le refus de lecture.
+
+Depuis la racine, dans le terminal configuré pour le certificat, `node frontend/recette/moderation.cjs` automatise ces étapes sur des données fictives. Les captures locales sont écrites dans `.local/auth-recette/`. La décision de masquage reste enregistrée. [Captures et contrôles](../docs/preuves/05/45/README.md).

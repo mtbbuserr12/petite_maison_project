@@ -1,3 +1,4 @@
+import { Moderation } from './reports/moderation';
 import { Routes } from '@angular/router';
 import { environment } from '../environments/environment';
 import { requireRole } from './auth/role-guard';
@@ -41,6 +42,13 @@ export const routes: Routes = [
     canActivate: [requireRole('membre')],
     data: { private: true, mine: true },
     title: 'Mes annonces | ' + siteTitle,
+  },
+  {
+    path: 'moderation',
+    component: Moderation,
+    canActivate: [requireRole('moderateur')],
+    data: { private: true },
+    title: 'File de modération | ' + siteTitle,
   },
   { path: 'annonces/:id', component: Listings, title: 'Détail de l’annonce | ' + siteTitle },
   { path: '**', component: NotFound, title: 'Page introuvable | ' + siteTitle },

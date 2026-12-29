@@ -1,3 +1,4 @@
+import { listingId } from '../listings/listing-api';
 import { computed, inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import Keycloak from 'keycloak-js';
@@ -40,7 +41,14 @@ export class Session {
         checkLoginIframe: false,
         ...(restore ? { onLoad: 'check-sso' } : {}),
       });
-      if (previousPath && /^\/[a-z\d-]*$/.test(previousPath) && location.pathname === '/session') {
+      const detail =
+        previousPath?.startsWith('/annonces/') &&
+        listingId.test(previousPath.slice('/annonces/'.length));
+      if (
+        previousPath &&
+        (detail || /^\/[a-z\d-]*$/.test(previousPath)) &&
+        location.pathname === '/session'
+      ) {
         history.replaceState(history.state, '', previousPath);
       }
       this.available.set(true);

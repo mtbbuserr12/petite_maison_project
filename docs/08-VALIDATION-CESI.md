@@ -560,3 +560,21 @@ Depuis la racine, dans le terminal HTTPS, lancer node frontend/recette/reports.c
 La relance est explicite et réservée au modérateur initial. La simulation d’une réponse perdue confirme une seule décision et un seul effet malgré deux tentatives.
 
 > Preuves et fichiers dans docs/preuves/05/44/.
+
+# Partie 5 • Contrôles de la #45
+
+Signalement et file de modération dans Angular • 29/12/2026 • e5bdbc9
+
+Un membre signale une annonce depuis son détail. Un modérateur accède à une file paginée depuis Ma session, consulte l’annonce, classe le signalement ou confirme le masquage au clavier. Un échec de confirmation permet de relancer la décision.
+
+## Reproduction
+
+Dans frontend/, exécuter npm.cmd run build, npm.cmd run test:ci puis npm.cmd run test:e2e -- --workers=2. Depuis la racine, suivre le démarrage HTTPS du README Angular, puis lancer node frontend/recette/moderation.cjs dans le terminal configuré pour le certificat.
+
+## Résultats
+
+Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwright réussis. En HTTPS, motif vide refusé, dépôt 201, classement suivi de 200, annulation au clavier puis masquage confirmé et lecture 404. Aucune violation axe détectée sur le formulaire mobile, la file et le dialogue sur tablette.
+
+Après un premier échec de lecture de la file, la recette attend explicitement la réponse HTTP et le motif. La suite tablette a été rejouée sans compilation simultanée. Ces contrôles ciblés ne constituent pas un audit complet d’accessibilité.
+
+> Preuves et fichiers dans docs/preuves/05/45/.

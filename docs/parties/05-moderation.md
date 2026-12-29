@@ -86,3 +86,11 @@ Une absence de réponse ne vaut pas confirmation. Le dossier garde le statut HID
 23 tests réussis, 182 lignes couvertes sur 186. Suspension réelle, 503 en 5 067 ms et échec relu. Après reprise, 200 puis détail 404. Les cinq conteneurs fonctionnent à nouveau.
 
 [Issue #44](https://github.com/mtbbuserr12/petite_maison_project/issues/44) · [Commit 4bcd85c](https://github.com/mtbbuserr12/petite_maison_project/commit/4bcd85c) · [Fichiers, commandes et résultats](../preuves/05/44/README.md)
+
+## #45 • Signalement et file de modération dans Angular
+
+Un membre signale une annonce depuis son détail. Un modérateur accède à une file paginée depuis Ma session, consulte l’annonce, classe le signalement ou confirme le masquage au clavier. Un échec de confirmation permet de relancer la décision.
+
+Compilation réussie, 63 tests Angular, 91,90 % des lignes et 30 tests Playwright réussis. En HTTPS, motif vide refusé, dépôt 201, classement suivi de 200, annulation au clavier puis masquage confirmé et lecture 404. Aucune violation axe détectée sur le formulaire mobile, la file et le dialogue sur tablette.
+
+[Issue #45](https://github.com/mtbbuserr12/petite_maison_project/issues/45) · [Commit e5bdbc9](https://github.com/mtbbuserr12/petite_maison_project/commit/e5bdbc9) · [Fichiers, commandes et résultats](../preuves/05/45/README.md)
