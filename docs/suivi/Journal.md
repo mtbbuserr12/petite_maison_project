@@ -816,3 +816,7 @@ Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers c
 Le rapport historique illustre la mesure sur des changements réels. Sans nouvelle ligne exécutable, la couverture différentielle reste sans objet. Le serveur temporaire est réservé au runner GitHub, les rapports archivés assurent la traçabilité.
 
 > Après validation, construire et démarrer les trois images applicatives en #49.
+
+## Reprise du contrôle #48
+
+Après l’envoi à SonarQube, le client HTTP ne récupérait pas les résultats. La lecture utilise désormais une connexion neuve et une reprise bornée. Cinq tests locaux réussis, dont le contrôle du refus HTTP. La PR #88 conserve les exécutions avant et après correction.

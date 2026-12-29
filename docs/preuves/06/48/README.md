@@ -39,6 +39,10 @@ Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers c
 
 Le rapport historique illustre la mesure sur des changements réels. Sans nouvelle ligne exécutable, la couverture différentielle reste sans objet. Le serveur temporaire est réservé au runner GitHub, les rapports archivés assurent la traçabilité.
 
+## Incident lors de la validation
+
+Le [second lancement](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52627861131) a terminé les deux compilations et les deux envois SonarScanner. La lecture HTTP suivante a échoué avant réception des mesures. Le client ferme désormais chaque connexion et réessaie uniquement les lectures interrompues, avec au plus trois tentatives. Un cinquième test vérifie la récupération et l’absence de relance sur un refus HTTP. Les cinq tests locaux réussissent. La fusion reste conditionnée à la CI sur la dernière révision.
+
 ## Suite
 
 Après validation, construire et démarrer les trois images applicatives en #49.
