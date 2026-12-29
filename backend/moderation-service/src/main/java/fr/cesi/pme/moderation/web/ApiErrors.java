@@ -38,4 +38,9 @@ class ApiErrors {
     ProblemDetail unavailable() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Service des annonces indisponible");
     }
+
+    @ExceptionHandler(IllegalStateException.class)
+    ProblemDetail conflict() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Décision incompatible avec l’état actuel");
+    }
 }
