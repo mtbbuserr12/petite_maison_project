@@ -2,10 +2,16 @@ name: Qualité Java
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'backend/*/src/**'
+      - 'backend/*/pom.xml'
+      - '.github/workflows/quality.yml'
+      - 'scripts/quality*.cjs'
   push:
     branches: [main]
     paths:
-      - 'backend/**'
+      - 'backend/*/src/**'
+      - 'backend/*/pom.xml'
       - '.github/workflows/quality.yml'
       - 'scripts/quality*.cjs'
 
@@ -44,13 +50,7 @@ jobs:
       - name: Comparer la production Java et importer JaCoCo
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          BRANCH: ${{ github.head_ref }}
         run: |
-          # La PR d’installation ne modifie aucun Java. Mesurer aussi le dernier changement métier.
-          if [ "$BRANCH" = "feature/48-sonarqube-jacoco" ]; then
-            git diff --exit-code "$BASE" HEAD -- backend/*/src/main/java
-            BASE=e902bfcdfa8a7d09ff5100914e515419fd6d5a03
-          fi
           node scripts/quality.cjs "${{ matrix.service }}" "$BASE"
       - name: Conserver les mesures et la couverture
         if: always()
