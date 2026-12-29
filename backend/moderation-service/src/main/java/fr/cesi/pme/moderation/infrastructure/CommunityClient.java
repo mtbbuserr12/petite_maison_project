@@ -60,4 +60,17 @@ class CommunityClient implements ListingDirectory {
             throw new Unavailable();
         }
     }
+
+    @Override
+    public void hide(UUID listingId, UUID decisionId) {
+        try {
+            var response = community.put().uri("/internal/listings/{id}/hidden", listingId)
+                    .headers(h -> h.setBearerAuth(accessToken()))
+                    .header("Idempotency-Key", decisionId.toString())
+                    .retrieve().toBodilessEntity();
+            if (response.getStatusCode().value() != 204) throw new Unavailable();
+        } catch (RestClientException error) {
+            throw new Unavailable();
+        }
+    }
 }

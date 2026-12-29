@@ -25,10 +25,9 @@ class JpaListingRepository implements ListingRepository {
     }
 
     @Override
-    public Optional<Listing> findPublished(UUID id) {
+    public Optional<Listing> find(UUID id) {
         return Optional.ofNullable(manager.find(ListingEntity.class, id))
-                .map(ListingEntity::toDomain)
-                .filter(listing -> listing.status() == Listing.Status.PUBLISHED);
+                .map(ListingEntity::toDomain);
     }
 
     @Override

@@ -166,7 +166,12 @@ class ListingApiIT {
         String owner = member("hidden-it");
         UUID id = UUID.fromString(request("POST", "", owner, DON, 201).get("id").asString());
         String visible = request("POST", "", owner, DON, 201).get("id").asString();
-        db.update("UPDATE listings SET status='HIDDEN' WHERE id=?", id);
+        var route = "/internal/listings/" + id + "/hidden";
+        request("PUT", route, owner, null, 403);
+        request("PUT", route, serviceToken(), null, 204);
+        request("PUT", route, serviceToken(), null, 204);
+        assertThat(db.queryForObject("SELECT version FROM listings WHERE id=?", Long.class, id)).isEqualTo(1);
+        request("GET", "/internal/listings/" + id, serviceToken(), null, 404);
         request("GET", "/" + id, null, null, 404);
         request("PUT", "/" + id, owner, DON, 404);
         JsonNode page = request("GET", "", null, null, 200);
@@ -192,5 +197,6 @@ class ListingApiIT {
         assertThat(result.get("owner").asString()).isEqualTo("owner-it");
         request("DELETE", "/" + created.get("id").asString(), member("owner-it"), null, 204);
         request("GET", path, serviceToken(), null, 404);
+        request("PUT", path + "/hidden", serviceToken(), null, 404);
     }
 }

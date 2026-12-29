@@ -31,6 +31,7 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/listings", "/api/listings/*").permitAll()
                         .requestMatchers("/api/listings", "/api/listings/*").hasRole("membre")
                         .requestMatchers(HttpMethod.GET, "/internal/listings/*").hasAuthority("listing:moderate")
+                        .requestMatchers(HttpMethod.PUT, "/internal/listings/*/hidden").hasAuthority("listing:moderate")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();

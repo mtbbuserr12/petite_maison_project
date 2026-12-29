@@ -36,6 +36,11 @@ public class ReportService {
     }
 
     public Report decide(UUID id, Decision.Action action, String actor) {
-        return reports.update(id, report -> report.decide(action, actor));
+        var saved = reports.update(id, report -> report.decide(action, actor));
+        if (!saved.active()) return saved;
+
+        // La transaction de décision est terminée avant tout appel à Annonces.
+        listings.hide(saved.listingId(), saved.decision().id());
+        return reports.update(id, current -> current.active() ? current.recordHideResult(true) : current);
     }
 }

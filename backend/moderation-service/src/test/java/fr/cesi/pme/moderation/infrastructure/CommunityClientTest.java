@@ -29,6 +29,13 @@ class CommunityClientTest {
         });
         server.createContext("/internal/listings/", exchange -> {
             boolean valid = "Bearer test-only".equals(exchange.getRequestHeaders().getFirst("Authorization"));
+            if (exchange.getRequestMethod().equals("PUT") && valid &&
+                    exchange.getRequestURI().getPath().endsWith(listing + "/hidden")
+                    && exchange.getRequestHeaders().containsKey("Idempotency-Key")) {
+                exchange.sendResponseHeaders(204, -1);
+                exchange.close();
+                return;
+            }
             boolean found = exchange.getRequestURI().getPath().endsWith(listing.toString());
             respond(exchange, !valid ? 403 : found ? 200 : 404, "{\"owner\":\"alice\"}");
         });
@@ -53,6 +60,7 @@ class CommunityClientTest {
 
     @Test
     void exchangesCredentialsAndChecksVisibleListing() {
+        client.hide(listing, UUID.randomUUID());
         assertThat(client.visibleOwner(listing)).isEqualTo("alice");
         assertThatThrownBy(() -> client.visibleOwner(UUID.randomUUID())).isInstanceOf(NoSuchElementException.class);
     }
