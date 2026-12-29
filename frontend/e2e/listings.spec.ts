@@ -45,6 +45,8 @@ test('liste publique paginée, détail et retour', async ({ page }, info) => {
   await page.getByText('Précédente').click();
   await page.getByRole('link', { name: /Voir l’annonce Le grimoire/ }).click();
   await expect(page.getByRole('heading', { name: items[0].title })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Modifier|Retirer)$/ })).toHaveCount(0);
+  await expect(page.getByText('Signaler cette annonce')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('detail.png'), fullPage: true });
   await page.getByText('Retour aux annonces').click();
   await expect(page.getByRole('article')).toHaveCount(6);

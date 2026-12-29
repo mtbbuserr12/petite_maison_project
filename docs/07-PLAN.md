@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Après validation GitHub du jalon M05, la prochaine étape prévue est la #47, consolidation des tests des huit parcours en partie 06. Voir docs/preuves/05/46/.
+Après validation de la #47, évaluer la couverture et la maintenabilité du nouveau code Java en #48. Voir docs/preuves/06/47/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 

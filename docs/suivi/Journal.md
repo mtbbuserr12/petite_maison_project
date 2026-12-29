@@ -788,3 +788,17 @@ Deux membres, un modérateur et un visiteur vérifient le parcours de bout en bo
 La recette utilise un certificat local et un réseau Docker interne en HTTP. La panne réelle est provoquée uniquement sur la pile isolée. L’audit complet et le déploiement relèvent de la partie 06.
 
 > Après validation GitHub du jalon M05, la prochaine étape prévue est la #47, consolidation des tests des huit parcours en partie 06.
+
+# Partie 6 • Tests automatisés des huit parcours et rapports CI
+
+29/12/2026 • Issue #47 • feature/47-automated-test-strategy • 989e738
+
+Relier les huit parcours aux tests exécutés et rendre les résultats consultables. Les nouveaux cas vérifient le retrait définitif, la perte du rôle membre et le refus de reprise par un autre modérateur.
+
+## Vérification
+
+142 tests réussis, dont 23 par API, 63 tests Angular et 33 tests Playwright. Couverture des lignes de 97,90 % pour Community, 97,85 % pour Modération et 91,90 % pour Angular. Les rapports XML comptent 63 et 33 tests. Les trois recettes HTTPS ont réussi.
+
+La CI exécute les tests unitaires, les intégrations PostgreSQL et les parcours navigateur isolés. Les scénarios réels avec Keycloak sont locaux. La panne et le redémarrage restent documentés en #46.
+
+> Après validation de la #47, évaluer la couverture et la maintenabilité du nouveau code Java en #48.

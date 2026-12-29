@@ -206,6 +206,9 @@ class ReportApiIT extends TestDatabase {
         assertThat(request("GET", path, moderator(), null, 200).get("status").asString()).isEqualTo("HIDE_FAILED");
         request("PUT", decision, moderator(), DISMISS, 409);
         request("PUT", decision, member("bob"), HIDE, 403);
+        var otherModerator = jwt("second-moderator", "moderateur", ISSUER, AUDIENCE, 300);
+        request("PUT", decision, otherModerator, HIDE, 409);
+        verify(listings, times(1)).hide(eq(listing), any());
         var confirmed = request("PUT", decision, moderator(), HIDE, 200);
         assertThat(confirmed.get("status").asString()).isEqualTo("HIDDEN");
         request("PUT", decision, moderator(), HIDE, 200);
