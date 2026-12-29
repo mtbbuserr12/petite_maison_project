@@ -70,7 +70,8 @@ function scan(target, image) {
       '--format',
       'json',
     ];
-    if (source) args.push('/input/source');
+    // Le verrou npm est local. Les dépendances Maven résolues sont contrôlées dans les JAR livrés.
+    if (source) args.push('--offline-scan', '/input/source');
     else args.push('--input', '/input/input.tar');
     // La sortie détaillée reste en mémoire. Aucun extrait de secret dans les rapports ou les logs.
     const raw = execFileSync('docker', args, {
