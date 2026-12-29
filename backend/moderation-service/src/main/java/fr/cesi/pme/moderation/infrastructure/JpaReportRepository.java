@@ -25,7 +25,13 @@ class JpaReportRepository implements ReportRepository {
     @Override
     @Transactional
     public void insert(Report report) {
-        manager.persist(new ReportEntity(report));
+        try {
+            manager.persist(new ReportEntity(report));
+            manager.flush();
+        } catch (org.hibernate.exception.ConstraintViolationException error) {
+            if ("one_active_report".equals(error.getConstraintName())) throw new Report.Duplicate();
+            throw error;
+        }
     }
 
     @Override

@@ -5,7 +5,6 @@ import fr.cesi.pme.moderation.domain.Report;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.NoSuchElementException;
@@ -56,7 +55,7 @@ class ReportIT extends TestDatabase {
             try {
                 reports.insert(report);
                 return report.id();
-            } catch (DataIntegrityViolationException duplicate) {
+            } catch (Report.Duplicate duplicate) {
                 return null;
             }
         };
