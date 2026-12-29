@@ -137,4 +137,50 @@ class ReportApiIT extends TestDatabase {
         request("POST", "", token, body(listing), 503);
         assertThat(db.queryForObject("select count(*) from reports where listing_id=?", Integer.class, listing)).isZero();
     }
+
+    private static final String DISMISS = "{\"action\":\"DISMISS\"}";
+    private static final String HIDE = "{\"action\":\"HIDE\"}";
+
+    private String moderator() throws Exception {
+        return jwt("mod", "moderateur", ISSUER, AUDIENCE, 300);
+    }
+
+    private String createReport(UUID listing) throws Exception {
+        when(listings.visibleOwner(listing)).thenReturn("owner");
+        return "/" + request("POST", "", member("bob"), body(listing), 201).get("id").asString();
+    }
+
+    @Test
+    void restrictsModerationToModerator() throws Exception {
+        var path = createReport(UUID.randomUUID());
+        request("GET", "", null, null, 401);
+        request("GET", "", member("bob"), null, 403);
+        request("GET", path, member("bob"), null, 403);
+        request("PUT", path + "/decision", member("bob"), HIDE, 403);
+        request("GET", "?size=101", moderator(), null, 400);
+        request("GET", "/" + UUID.randomUUID(), moderator(), null, 404);
+        request("PUT", path + "/decision", moderator(), "{\"action\":0}", 400);
+    }
+
+    @Test
+    void listsAndDismissesWithoutDisclosingUsers() throws Exception {
+        var listing = UUID.randomUUID();
+        var path = createReport(listing);
+        var queue = request("GET", "", moderator(), null, 200);
+        assertThat(queue.toString()).contains(listing.toString());
+        var detail = request("GET", path, moderator(), null, 200);
+        assertThat(detail.get("reason").asString()).isEqualTo("Hors sujet");
+        assertThat(detail.has("reporter")).isFalse();
+        var result = request("PUT", path + "/decision", moderator(), DISMISS, 200);
+        assertThat(result.get("status").asString()).isEqualTo("DISMISSED");
+        assertThat(request("GET", "", moderator(), null, 200).toString()).doesNotContain(listing.toString());
+        request("PUT", path + "/decision", moderator(), HIDE, 409);
+    }
+
+    @Test
+    void recordsHideAsPending() throws Exception {
+        var path = createReport(UUID.randomUUID());
+        var result = request("PUT", path + "/decision", moderator(), HIDE, 202);
+        assertThat(result.get("status").asString()).isEqualTo("HIDE_PENDING");
+    }
 }

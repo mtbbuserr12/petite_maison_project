@@ -28,6 +28,8 @@ class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/reports").hasRole("membre")
+                        .requestMatchers(HttpMethod.GET, "/api/reports", "/api/reports/*").hasRole("moderateur")
+                        .requestMatchers(HttpMethod.PUT, "/api/reports/*/decision").hasRole("moderateur")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();

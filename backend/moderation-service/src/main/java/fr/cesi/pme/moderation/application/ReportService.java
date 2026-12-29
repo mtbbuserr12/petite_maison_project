@@ -3,6 +3,8 @@ package fr.cesi.pme.moderation.application;
 import fr.cesi.pme.moderation.domain.Report;
 import org.springframework.stereotype.Service;
 
+import fr.cesi.pme.moderation.domain.Decision;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -20,5 +22,20 @@ public class ReportService {
         var report = Report.submit(listingId, listings.visibleOwner(listingId), reporter, reason);
         reports.insert(report);
         return report;
+    }
+
+    public List<Report> queue(int page, int size) {
+        if (page < 0 || size < 1 || size > 100 || page > Integer.MAX_VALUE / size) {
+            throw new IllegalArgumentException("Pagination invalide");
+        }
+        return reports.queue(page * size, size);
+    }
+
+    public Report find(UUID id) {
+        return reports.find(id).orElseThrow();
+    }
+
+    public Report decide(UUID id, Decision.Action action, String actor) {
+        return reports.update(id, report -> report.decide(action, actor));
     }
 }

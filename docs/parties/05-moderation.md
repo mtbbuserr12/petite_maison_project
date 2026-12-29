@@ -54,3 +54,11 @@ POST /api/reports identifie le membre par le sujet du JWT vérifié. Le corps co
 17 tests réussis, 125 lignes couvertes sur 128. Création 201 et auteur relu en base. Les refus 400, 401, 403, 404, 409 et 503 sont vérifiés.
 
 [Issue #40](https://github.com/mtbbuserr12/petite_maison_project/issues/40) · [Commit f11c33a](https://github.com/mtbbuserr12/petite_maison_project/commit/f11c33a) · [Fichiers, commandes et résultats](../preuves/05/40/README.md)
+
+## #41 • File et décisions du modérateur
+
+La consultation de la file paginée, le détail et la décision exigent le rôle moderateur. Les vues HTTP excluent les identités de l’auteur et du modérateur.
+
+20 tests réussis, 141 lignes couvertes sur 144. Membre refusé sur les trois routes (403). Classement 200, décision contraire 409 et demande de masquage en attente 202.
+
+[Issue #41](https://github.com/mtbbuserr12/petite_maison_project/issues/41) · [Commit 9326a87](https://github.com/mtbbuserr12/petite_maison_project/commit/9326a87) · [Fichiers, commandes et résultats](../preuves/05/41/README.md)

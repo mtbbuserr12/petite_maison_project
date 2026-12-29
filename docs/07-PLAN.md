@@ -1,4 +1,4 @@
-# Bilan et feuille de route • 28 décembre 2026
+# Bilan et feuille de route • 29 décembre 2026
 
 Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et les tâches à venir. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
 
@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular
 
 ## Prochaine action vérifiable
 
-Après fusion, réserver la file et le traitement aux modérateurs en #41. Voir docs/preuves/05/40/.
+Après fusion, établir la communication interservices authentifiée en #42. Voir docs/preuves/05/41/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. À partir de la partie 05, créer les fichiers indiqués avant de lancer les commandes. En cas d’échec, noter le test à rejouer.
 
