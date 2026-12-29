@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Modération
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:18084
+security:
+  - bearer: []
+paths:
+  /api/reports:
+    post:
+      summary: Signaler une annonce visible en tant que membre
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [listingId, reason]
+              properties:
+                listingId: {type: string, format: uuid}
+                reason: {type: string, minLength: 1, description: Motif non blanc}
+      responses:
+        '201':
+          description: Signalement enregistré
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id: {type: string, format: uuid}
+                  status: {type: string, enum: [PENDING]}
+        '400': {description: Requête invalide}
+        '401': {description: Jeton absent ou invalide}
+        '403': {description: Rôle insuffisant ou auto-signalement}
+        '404': {description: Annonce indisponible}
+        '409': {description: Signalement déjà actif}
+        '503': {description: Vérification de l’annonce impossible}
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

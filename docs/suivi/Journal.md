@@ -690,3 +690,17 @@ PostgreSQL stocke le signalement et son éventuelle décision dans une ligne. Un
 Les deux rôles applicatifs sont privés du droit de connexion à la base de l’autre service. Les essais utilisent deux instances jetables séparées pour les phases Maven.
 
 > Après fusion, exposer le dépôt de signalement authentifié en #40.
+
+# Partie 5 • Dépôt authentifié des signalements
+
+28/12/2026 • Issue #40 • feature/40-report-api • f11c33a
+
+POST /api/reports identifie le membre par le sujet du JWT vérifié. Le corps contient uniquement listingId et reason. Le serveur consulte le propriétaire avant tout enregistrement.
+
+## Vérification
+
+17 tests réussis, 125 lignes couvertes sur 128. Création 201 et auteur relu en base. Les refus 400, 401, 403, 404, 409 et 503 sont vérifiés.
+
+La vérification de l’annonce est simulée dans ReportApiIT. En dehors du test, le client refuse toute écriture sans raccordement sécurisé. Celui-ci est prévu en #42.
+
+> Après fusion, réserver la file et le traitement aux modérateurs en #41.

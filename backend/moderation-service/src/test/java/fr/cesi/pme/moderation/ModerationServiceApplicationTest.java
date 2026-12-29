@@ -19,10 +19,10 @@ class ModerationServiceApplicationTest extends TestDatabase {
                 .timeout(Duration.ofSeconds(5))
                 .build();
 
-        // La racine ne publie aucune ressource métier.
+        // Le service refuse les requêtes anonymes.
         try (var client = HttpClient.newHttpClient()) {
             var response = client.send(request, HttpResponse.BodyHandlers.discarding());
-            assertThat(response.statusCode()).isEqualTo(404);
+            assertThat(response.statusCode()).isEqualTo(401);
         }
     }
 }
