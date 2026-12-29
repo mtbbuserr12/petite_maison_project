@@ -1,0 +1,19 @@
+# Surcharge de la recette HTTPS. Les données et les identités restent inchangées.
+services:
+  community:
+    image: ${PME_REGISTRY:-pme}/community:${PME_TAG:?PME_TAG requis}
+    build: ../backend/community-service
+    command: !reset null
+    volumes: !reset []
+  moderation:
+    image: ${PME_REGISTRY:-pme}/moderation:${PME_TAG:?PME_TAG requis}
+    build: ../backend/moderation-service
+    command: !reset null
+    volumes: !reset []
+  web:
+    image: ${PME_REGISTRY:-pme}/web:${PME_TAG:?PME_TAG requis}
+    build: ../frontend
+    volumes: !override
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../.local/https/localhost.crt:/etc/nginx/localhost.crt:ro
+      - ../.local/https/localhost.key:/etc/nginx/localhost.key:ro
