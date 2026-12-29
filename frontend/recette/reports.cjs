@@ -45,6 +45,26 @@ async function request(actor, method, route, expected, body) {
   return expected === 204 ? null : response.json().catch(() => null);
 }
 
+async function verifyOutage(mod, decision) {
+  const { execFileSync } = require('node:child_process');
+  const container = 'pme-moderation-community-1';
+  const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8' }).trim();
+  if (docker('inspect', '--format', '{{.State.Status}}', container) !== 'running') throw Error();
+  docker('pause', container);
+  try {
+    const start = Date.now();
+    const failed = await request(mod, 'PUT', decision, 503, { action: 'HIDE' });
+    assert.equal(failed.status, 'HIDE_FAILED');
+    const duration = Date.now() - start;
+    console.log('Masquage non confirmé, délai en ms', duration);
+    assert.ok(duration < 15000);
+    const report = await request(mod, 'GET', decision.replace('/decision', ''), 200);
+    assert.equal(report.status, 'HIDE_FAILED');
+  } finally {
+    docker('unpause', container);
+  }
+}
+
 async function run() {
   const browser = await launch(true);
   try {
@@ -85,6 +105,7 @@ async function run() {
       const second = await request(other, 'POST', reports, 201, { ...body, listingId: target.id });
       const decision = reports + '/' + second.id + '/decision';
       await request(owner, 'PUT', decision, 403, { action: 'HIDE' });
+      if (process.argv.includes('--incident')) await verifyOutage(mod, decision);
       const hidden = await request(mod, 'PUT', decision, 200, { action: 'HIDE' });
       assert.equal(hidden.status, 'HIDDEN');
       await request(mod, 'PUT', decision, 200, { action: 'HIDE' });

@@ -52,7 +52,7 @@ class ReportController {
     @PutMapping("/{id}/decision")
     ResponseEntity<View> decide(@PathVariable UUID id, @RequestBody Choice input, @AuthenticationPrincipal Jwt jwt) {
         var result = service.decide(id, input.action(), jwt.getSubject());
-        var status = result.active() ? HttpStatus.ACCEPTED : HttpStatus.OK;
+        var status = result.active() ? HttpStatus.SERVICE_UNAVAILABLE : HttpStatus.OK;
         return ResponseEntity.status(status).body(View.from(result));
     }
 }

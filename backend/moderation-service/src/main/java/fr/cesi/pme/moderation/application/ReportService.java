@@ -40,7 +40,17 @@ public class ReportService {
         if (!saved.active()) return saved;
 
         // La transaction de décision est terminée avant tout appel à Annonces.
-        listings.hide(saved.listingId(), saved.decision().id());
-        return reports.update(id, current -> current.active() ? current.recordHideResult(true) : current);
+        try {
+            listings.hide(saved.listingId(), saved.decision().id());
+        } catch (ListingDirectory.Unavailable failure) {
+            // Le délai dépassé ne prouve pas l’échec de l’écriture distante.
+            return finish(id, false);
+        }
+        return finish(id, true);
+    }
+
+    private Report finish(UUID id, boolean confirmed) {
+        // Une réponse tardive ne doit jamais rouvrir une décision déjà confirmée.
+        return reports.update(id, current -> current.active() ? current.recordHideResult(confirmed) : current);
     }
 }
