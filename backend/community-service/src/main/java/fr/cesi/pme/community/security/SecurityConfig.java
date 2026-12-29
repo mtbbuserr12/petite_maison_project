@@ -30,12 +30,18 @@ class SecurityConfig {
                         .requestMatchers("/api/listings/mine").hasRole("membre")
                         .requestMatchers(HttpMethod.GET, "/api/listings", "/api/listings/*").permitAll()
                         .requestMatchers("/api/listings", "/api/listings/*").hasRole("membre")
+                        .requestMatchers(HttpMethod.GET, "/internal/listings/*").hasAuthority("listing:moderate")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();
     }
 
     static Collection<GrantedAuthority> roles(Jwt jwt) {
+        // Client confidentiel limité au flux client_credentials, distinct du client Angular.
+        if ("moderation-internal".equals(jwt.getClaimAsString("azp"))
+                && jwt.getSubject() != null && !jwt.getSubject().isBlank()) {
+            return List.of(new SimpleGrantedAuthority("listing:moderate"));
+        }
         if (jwt.getSubject() == null || jwt.getSubject().isBlank()
                 || !(jwt.getClaim("realm_access") instanceof Map<?, ?> access)
                 || !(access.get("roles") instanceof List<?> roles)) {

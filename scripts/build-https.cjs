@@ -10,10 +10,15 @@ const cwd = fs.mkdtempSync(path.join(target, 'build-'));
 for (const name of ['src', '.mvn', 'mvnw.cmd', 'mvnw', 'pom.xml']) {
   fs.cpSync(path.join(source,name),path.join(cwd,name),{recursive:true});
 }
-const options = {cwd, stdio:'inherit'};
-if (process.platform === 'win32') {
-  execFileSync('cmd.exe',['/d','/c','mvnw.cmd','-B','-ntp','verify'],options);
-} else {
-  execFileSync('sh',['mvnw','-B','-ntp','verify'],options);
+function verify(directory, service) {
+  const options = {cwd:directory, stdio:'inherit'};
+  if (process.platform === 'win32') {
+    execFileSync('cmd.exe',['/d','/c','mvnw.cmd','-B','-ntp','verify'],options);
+  } else {
+    execFileSync('sh',['mvnw','-B','-ntp','verify'],options);
+  }
+  fs.copyFileSync(path.join(directory,'target',service+'-service-0.0.1-SNAPSHOT.jar'),path.join(target,service+'.jar'));
 }
-fs.copyFileSync(path.join(cwd,'target/community-service-0.0.1-SNAPSHOT.jar'),path.join(target,'community.jar'));
+
+verify(cwd,'community');
+verify(path.join(__dirname,'../backend/moderation-service'),'moderation');

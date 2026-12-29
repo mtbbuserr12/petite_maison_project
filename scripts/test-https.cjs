@@ -21,7 +21,12 @@ async function waitForServices() {
     const responses = await Promise.all(paths.map(path =>
       fetch(origin + path, {redirect:'error', signal:AbortSignal.timeout(10000)})));
     for (const response of responses) await response.body?.cancel();
-    if (responses.every(response => response.ok)) return;
+    if (responses.every(response => response.ok)) {
+      const probe = await fetch(origin + '/api/reports', {redirect:'error', signal:AbortSignal.timeout(10000)});
+      await probe.body?.cancel();
+      if (probe.status === 401) return;
+      if (![502,503,504].includes(probe.status)) break;
+    }
     if (responses.some(response => ![200,502,503,504].includes(response.status))) break;
     await new Promise(resolve => setTimeout(resolve,3000));
   } while (Date.now() < deadline);
@@ -43,6 +48,7 @@ async function run() {
   assert.equal(doc.token_endpoint,issuer+'/protocol/openid-connect/token');
   await check('/api/listings?page=0&size=6',200,{headers:{Origin:origin}});
   await check('/api/listings/mine',401);
+  await check('/api/reports',401);
   for(const path of ['/admin/', '/realms/master/', '/internal/', '/actuator/health', '/api/unknown']) {
     await check(path,404);
   }
