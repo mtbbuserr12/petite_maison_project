@@ -1,0 +1,66 @@
+name: Qualité Java
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/quality.yml'
+      - 'scripts/quality*.cjs'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: SonarQube / ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [community-service, moderation-service]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/${{ matrix.service }}/pom.xml
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.22.3'
+      - name: Tester les seuils
+        run: node --test scripts/quality.test.cjs
+      - name: Lancer une instance temporaire réservée au runner
+        run: |
+          docker run -d --name analyse-ci -p 127.0.0.1:19000:9000 \
+            sonarqube@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc
+      - name: Comparer la production Java et importer JaCoCo
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          # La PR d’installation ne modifie aucun Java. Mesurer aussi le dernier changement métier.
+          if [ "$BRANCH" = "feature/48-sonarqube-jacoco" ]; then
+            git diff --exit-code "$BASE" HEAD -- backend/*/src/main/java
+            BASE=e902bfcdfa8a7d09ff5100914e515419fd6d5a03
+          fi
+          node scripts/quality.cjs "${{ matrix.service }}" "$BASE"
+      - name: Conserver les mesures et la couverture
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: quality-${{ matrix.service }}
+          if-no-files-found: warn
+          path: |
+            quality.json
+            backend/${{ matrix.service }}/target/site/jacoco/
+      - name: Arrêter le serveur temporaire
+        if: always()
+        run: docker stop analyse-ci
