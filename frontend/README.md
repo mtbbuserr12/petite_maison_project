@@ -124,3 +124,7 @@ Dans la [recette HTTPS](#démarrer-en-https), publier une annonce avec le premie
 Depuis la racine, dans le terminal configuré pour le certificat, `node frontend/recette/moderation.cjs` automatise ces étapes sur des données fictives. Les captures locales sont écrites dans `.local/auth-recette/`. La décision de masquage reste enregistrée. [Captures et contrôles](../docs/preuves/05/45/README.md).
 
 Pour vérifier l’échec puis la relance dans Angular, exécuter `node frontend/recette/moderation.cjs --incident` depuis la racine dans le même terminal. Cette option suspend brièvement Community sur la recette Docker pme-moderation. L’exécuter seule sans autre démonstration en cours. [Bilan complet et procédure de reprise](../docs/preuves/05/46/README.md).
+
+## Tester les images Docker (#49)
+
+Une fois la recette HTTPS démarrée, suivre la [procédure des trois images](../docs/preuves/06/49/README.md). La surcharge Compose remplace les JAR et le site montés par des images autonomes. Le navigateur conserve la même adresse. Pour revenir au montage de développement, relancer le fichier compose.https.yaml seul.

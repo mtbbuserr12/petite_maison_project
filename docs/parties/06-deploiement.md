@@ -38,3 +38,11 @@ Mesurer les lignes exécutables couvertes et la maintenabilité du nouveau code 
 Quatre tests de seuils réussis. Comparaison historique de la #42 aux derniers changements métier, Community 14 lignes exécutables sur 14 couvertes et Modération 16 sur 18, soit 100 % et 88,9 %. Maintenabilité A des deux côtés. Aucun changement de production Java propre à la #48.
 
 [Issue #48](https://github.com/mtbbuserr12/petite_maison_project/issues/48) · [Commit 15a64ed](https://github.com/mtbbuserr12/petite_maison_project/commit/15a64ed) · [Fichiers, commandes et résultats](../preuves/06/48/README.md)
+
+## #49 • Construction et démarrage des trois images applicatives
+
+Construire les deux services et le site à partir des sources, puis exécuter les mêmes parcours sans monter de JAR ou de répertoire dist. Le navigateur garde le port HTTPS 18443.
+
+Deux constructions, dont une sans cache de couches, ont produit des JAR et des fichiers web identiques. Les API tournent sous le compte 10001 et Nginx sous le compte 101. TLS, routage, tests API et parcours Angular de modération réussis.
+
+[Issue #49](https://github.com/mtbbuserr12/petite_maison_project/issues/49) · [Commit 9825073](https://github.com/mtbbuserr12/petite_maison_project/commit/9825073) · [Fichiers, commandes et résultats](../preuves/06/49/README.md)

@@ -820,3 +820,17 @@ Le rapport historique illustre la mesure sur des changements réels. Sans nouvel
 ## Reprise du contrôle #48
 
 Après l’envoi à SonarQube, le client HTTP ne récupérait pas les résultats. La lecture utilise désormais une connexion neuve et une reprise bornée. Cinq tests locaux réussis, dont le contrôle du refus HTTP. La PR #88 conserve les exécutions avant et après correction.
+
+# Partie 6 • Construction et démarrage des trois images applicatives
+
+29/12/2026 • Issue #49 • feature/49-docker-images • 9825073
+
+Construire les deux services et le site à partir des sources, puis exécuter les mêmes parcours sans monter de JAR ou de répertoire dist. Le navigateur garde le port HTTPS 18443.
+
+## Vérification
+
+Deux constructions, dont une sans cache de couches, ont produit des JAR et des fichiers web identiques. Les API tournent sous le compte 10001 et Nginx sous le compte 101. TLS, routage, tests API et parcours Angular de modération réussis.
+
+Les empreintes comparées concernent le contenu applicatif. Les métadonnées et attestations peuvent modifier les identifiants des images. PostgreSQL et Keycloak conservent leurs volumes. Aucune publication durant cette étape.
+
+> Après validation, vérifier les dépendances, les secrets et les images en #50.
