@@ -834,3 +834,17 @@ Deux constructions, dont une sans cache de couches, ont produit des JAR et des f
 Les empreintes comparées concernent le contenu applicatif. Les métadonnées et attestations peuvent modifier les identifiants des images. PostgreSQL et Keycloak conservent leurs volumes. Aucune publication durant cette étape.
 
 > Après validation, vérifier les dépendances, les secrets et les images en #50.
+
+# Partie 6 • Contrôles des dépendances, des images et des secrets
+
+30/12/2026 • Issue #50 • feature/50-security-scans • b0d20c3
+
+Bloquer les images présentant une alerte critique ou un secret détecté et surveiller les dépendances sur les PR, sur main et chaque lundi. Une absence de rapport empêche aussi la validation.
+
+## Vérification
+
+Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction.
+
+La mesure est datée et dépend des bases du scanner. Le contrôle porte sur les trois images applicatives et les sources Git. Il ne couvre ni l’historique Git, ni les services tiers, ni les fichiers locaux exclus. Les paquets Alpine évoluent entre deux constructions.
+
+> Après validation, automatiser le contrôle des versions et la livraison privée dans GHCR en #51.

@@ -650,3 +650,21 @@ Deux constructions, dont une sans cache de couches, ont produit des JAR et des f
 Les empreintes comparées concernent le contenu applicatif. Les métadonnées et attestations peuvent modifier les identifiants des images. PostgreSQL et Keycloak conservent leurs volumes. Aucune publication durant cette étape.
 
 > Preuves et fichiers dans docs/preuves/06/49/.
+
+# Partie 6 • Contrôles de la #50
+
+Contrôles des dépendances, des images et des secrets • 30/12/2026 • b0d20c3
+
+Bloquer les images présentant une alerte critique ou un secret détecté et surveiller les dépendances sur les PR, sur main et chaque lundi. Une absence de rapport empêche aussi la validation.
+
+## Reproduction
+
+À la racine, lancer node --test scripts/check-delivery.test.cjs puis node scripts/check-delivery.cjs sources. Construire les trois images selon la #49 puis lancer le même script avec la cible community, moderation ou web et le nom de l’image comme second argument. Relire les rapports filtrés dans .local/checks/ pour la révision testée.
+
+## Résultats
+
+Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction.
+
+La mesure est datée et dépend des bases du scanner. Le contrôle porte sur les trois images applicatives et les sources Git. Il ne couvre ni l’historique Git, ni les services tiers, ni les fichiers locaux exclus. Les paquets Alpine évoluent entre deux constructions.
+
+> Preuves et fichiers dans docs/preuves/06/50/.
