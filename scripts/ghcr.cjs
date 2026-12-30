@@ -5,11 +5,17 @@ const fs = require('node:fs');
 const { setTimeout: wait } = require('node:timers/promises');
 const assert = require('node:assert/strict');
 
-function allowPackage(status, data, name, creating) {
-  if (status === 404 && creating) return;
+function allowPackage(status, data, name) {
+  // Un paquet inaccessible ne fournit aucune garantie sur sa visibilité initiale.
   assert.equal(status, 200, 'Lecture de la visibilité impossible');
   assert.equal(data.name, name, 'Nom inattendu');
   assert.equal(data.visibility, 'private', 'Paquet non privé');
+  assert.equal(
+    data.repository?.full_name,
+    'mtbbuserr12/petite_maison_project',
+    'Dépôt non vérifié',
+  );
+  assert.ok(Number.isSafeInteger(data.id) && data.id > 0, 'Identifiant absent');
 }
 
 function checkReport(report, sha, target, id) {
@@ -57,7 +63,7 @@ async function run() {
     );
     checkReport(report, sha, target, id);
     const { status, data } = await request(name);
-    allowPackage(status, data, name, true);
+    allowPackage(status, data, name);
     if (status === 200) {
       const versions = await request(name, '/versions?per_page=100');
       assert.equal(versions.status, 200);
@@ -66,11 +72,14 @@ async function run() {
         'Révision déjà publiée',
       );
     }
-    entries.push({ name, image, id });
+    entries.push({ name, image, id, packageId: data.id });
   }
   for (const entry of entries) {
     const { name, image, id } = entry;
     assert.equal(docker('image', 'inspect', image, '--format', '{{.Id}}'), id);
+    const metadata = await request(name);
+    allowPackage(metadata.status, metadata.data, name);
+    assert.equal(metadata.data.id, entry.packageId, 'Paquet remplacé');
     console.log('Envoi du manifeste Linux AMD64', name);
     const output = docker('push', '--platform', 'linux/amd64', image);
     const digest = output.match(/digest: (sha256:[a-f0-9]{64})/)?.[1];
@@ -79,8 +88,8 @@ async function run() {
     for (let i = 0; i < 12; i++) {
       await wait(3000);
       const { status, data } = await request(name);
-      if (status === 404) continue;
-      allowPackage(status, data, name, false);
+      allowPackage(status, data, name);
+      assert.equal(data.id, entry.packageId, 'Paquet remplacé');
       const result = await request(name, '/versions?per_page=100');
       if (
         result.status === 200 &&

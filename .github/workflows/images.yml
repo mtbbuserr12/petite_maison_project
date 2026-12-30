@@ -1,8 +1,6 @@
 name: Livraison privée
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/51-delivery-ghcr]
 
 permissions:
   contents: read
@@ -33,7 +31,7 @@ jobs:
                 jq -e --arg repo "$GITHUB_REPOSITORY" '.visibility == "private" and (.repository.full_name == $repo)' "$RUNNER_TEMP/package.json"
                 jq '{name,visibility,version_count}' "$RUNNER_TEMP/package.json"
                 ;;
-              404) echo "Aucun paquet accessible sous ce nom" ;;
+              404) echo "Paquet absent ou inaccessible, envoi interdit"; exit 1 ;;
               *) exit 1 ;;
             esac
           done
@@ -46,7 +44,7 @@ jobs:
   deliver:
     name: Vérifier et livrer les images privées
     needs: [inspect, tests, quality, security]
-    if: github.repository == 'mtbbuserr12/petite_maison_project' && github.actor == 'mtbbuserr12' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/feature/51-delivery-ghcr' && contains(github.event.head_commit.message, '[livrer-51]')))
+    if: github.repository == 'mtbbuserr12/petite_maison_project' && github.actor == 'mtbbuserr12' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
