@@ -668,3 +668,21 @@ Quatre tests de politique réussis. Les cinq alertes critiques de l’image web 
 La mesure est datée et dépend des bases du scanner. Le contrôle porte sur les trois images applicatives et les sources Git. Il ne couvre ni l’historique Git, ni les services tiers, ni les fichiers locaux exclus. Les paquets Alpine évoluent entre deux constructions.
 
 > Preuves et fichiers dans docs/preuves/06/50/.
+
+# Partie 6 • Contrôles de la #51
+
+Livraison privée en attente des trois paquets GHCR • 30/12/2026 • 94cd31c
+
+La livraison reste suspendue à la demande de la responsable du projet. Les trois paquets GHCR doivent être privés et liés au dépôt avant tout nouvel envoi. La #51 reste ouverte et la partie 06 est partiellement réalisée.
+
+## Reproduction
+
+À la racine, lancer node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs puis gh pr checks 91. Consulter la fiche de la #51 avant toute reprise. Ne pas relancer les anciennes versions du workflow.
+
+## Résultats
+
+Treize tests locaux réussis. CI, SonarQube et Trivy réussis sur 94cd31c. Le premier envoi a créé un paquet Community public sans étiquette malgré le refus de GHCR. Retrait ciblé autorisé et vérifié par absence dans la liste, réponse 404 et accès anonyme refusé.
+
+Aucune livraison privée validée. La création automatique des paquets est interdite. La PR #91 doit rester ouverte. Le déploiement, les mesures, l’audit et la soutenance restent à réaliser.
+
+> Preuves et fichiers dans docs/preuves/06/51/.

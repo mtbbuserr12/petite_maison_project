@@ -9,7 +9,7 @@
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
 | [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | [Bilan et recette US01 à US04](preuves/04/36/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | US05 à US08 vérifiées, [bilan et démonstration #46](preuves/05/46/README.md) |
-| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | En cours, [Recette #50](preuves/06/50/README.md) |
+| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | En attente, [bilan intermédiaire et conditions de reprise #51](preuves/06/51/README.md) |
 
 ## Partie 03 • Accès direct
 
@@ -63,6 +63,8 @@
 [Construction et démarrage des trois images applicatives #49](preuves/06/49/README.md)
 
 [Contrôles des dépendances, des images et des secrets #50](preuves/06/50/README.md)
+
+[Livraison privée en attente des trois paquets GHCR #51](preuves/06/51/README.md)
 
 ## Huit parcours métier
 

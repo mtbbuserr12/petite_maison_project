@@ -2,6 +2,8 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
+**[Bilan intermédiaire illustré et conditions de reprise de la #51](../preuves/06/51/README.md)**
+
 Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
@@ -54,3 +56,11 @@ Bloquer les images présentant une alerte critique ou un secret détecté et sur
 Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction.
 
 [Issue #50](https://github.com/mtbbuserr12/petite_maison_project/issues/50) · [Commit b0d20c3](https://github.com/mtbbuserr12/petite_maison_project/commit/b0d20c3) · [Fichiers, commandes et résultats](../preuves/06/50/README.md)
+
+## #51 • Livraison privée en attente des trois paquets GHCR
+
+La livraison reste suspendue à la demande de la responsable du projet. Les trois paquets GHCR doivent être privés et liés au dépôt avant tout nouvel envoi. La #51 reste ouverte et la partie 06 est partiellement réalisée.
+
+Treize tests locaux réussis. CI, SonarQube et Trivy réussis sur 94cd31c. Le premier envoi a créé un paquet Community public sans étiquette malgré le refus de GHCR. Retrait ciblé autorisé et vérifié par absence dans la liste, réponse 404 et accès anonyme refusé.
+
+[Issue #51](https://github.com/mtbbuserr12/petite_maison_project/issues/51) · [Commit 94cd31c](https://github.com/mtbbuserr12/petite_maison_project/commit/94cd31c) · [Fichiers, commandes et résultats](../preuves/06/51/README.md)
