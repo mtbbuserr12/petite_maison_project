@@ -1,5 +1,6 @@
 name: Qualité Java
 on:
+  workflow_call:
   pull_request:
     branches: [main]
     paths:
@@ -51,6 +52,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          if [[ "$BASE" =~ ^0{40}$ ]]; then BASE=$(git merge-base HEAD origin/main); fi
           node scripts/quality.cjs "${{ matrix.service }}" "$BASE"
       - name: Conserver les mesures et la couverture
         if: always()

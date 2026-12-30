@@ -1,0 +1,67 @@
+name: Livraison privée
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/51-delivery-ghcr]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ghcr-private
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+  quality:
+    uses: ./.github/workflows/quality.yml
+  security:
+    uses: ./.github/workflows/security.yml
+  deliver:
+    name: Vérifier et livrer les images privées
+    needs: [tests, quality, security]
+    if: github.repository == 'mtbbuserr12/petite_maison_project' && github.actor == 'mtbbuserr12' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/feature/51-delivery-ghcr'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24.22.3'
+      - name: Vérifier les règles de livraison
+        run: node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs
+      - name: Construire et vérifier les images exactes à livrer
+        run: |
+          for target in community moderation web; do
+            context="backend/$target-service"
+            if [ "$target" = web ]; then context=frontend; fi
+            image="ghcr.io/$GITHUB_REPOSITORY_OWNER/pme-cesi-$target:$GITHUB_SHA"
+            build() {
+              docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$image" "$context"
+            }
+            build || { sleep 60; build; }
+            node scripts/check-delivery.cjs "$target" "$image"
+          done
+      - name: Publier après vérification des droits et contrôler la visibilité
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          node scripts/ghcr.cjs
+      - name: Conserver les empreintes et rapports filtrés
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: delivery
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            delivery.json
+            .local/checks/*/*.json

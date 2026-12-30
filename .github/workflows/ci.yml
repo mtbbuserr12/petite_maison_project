@@ -1,5 +1,6 @@
 name: Validation du projet
 on:
+  workflow_call:
   push:
     branches: [main, 'feature/**']
   pull_request:
