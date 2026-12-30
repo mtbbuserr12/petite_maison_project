@@ -71,7 +71,8 @@ async function run() {
   for (const entry of entries) {
     const { name, image, id } = entry;
     assert.equal(docker('image', 'inspect', image, '--format', '{{.Id}}'), id);
-    const output = docker('push', image);
+    console.log('Envoi du manifeste Linux AMD64', name);
+    const output = docker('push', '--platform', 'linux/amd64', image);
     const digest = output.match(/digest: (sha256:[a-f0-9]{64})/)?.[1];
     assert.ok(digest, 'Empreinte manquante');
     let verified = false;

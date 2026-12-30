@@ -12,6 +12,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  inspect:
+    name: Vérifier les paquets existants
+    runs-on: ubuntu-latest
+    permissions:
+      packages: read
+    steps:
+      - name: Lire les métadonnées des trois paquets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for target in community moderation web; do
+            name=pme-cesi-$target
+            api="https://api.github.com/users/$GITHUB_REPOSITORY_OWNER/packages/container/$name"
+            status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/package.json" -H "Authorization: Bearer $GH_TOKEN" "$api")
+            echo "$name HTTP $status"
+            case "$status" in
+              200)
+                jq -e --arg repo "$GITHUB_REPOSITORY" '.visibility == "private" and (.repository.full_name == $repo)' "$RUNNER_TEMP/package.json"
+                jq '{name,visibility,version_count}' "$RUNNER_TEMP/package.json"
+                ;;
+              404) echo "Aucun paquet accessible sous ce nom" ;;
+              *) exit 1 ;;
+            esac
+          done
   tests:
     uses: ./.github/workflows/ci.yml
   quality:
@@ -20,8 +45,8 @@ jobs:
     uses: ./.github/workflows/security.yml
   deliver:
     name: Vérifier et livrer les images privées
-    needs: [tests, quality, security]
-    if: github.repository == 'mtbbuserr12/petite_maison_project' && github.actor == 'mtbbuserr12' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/feature/51-delivery-ghcr'))
+    needs: [inspect, tests, quality, security]
+    if: github.repository == 'mtbbuserr12/petite_maison_project' && github.actor == 'mtbbuserr12' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref == 'refs/heads/feature/51-delivery-ghcr' && contains(github.event.head_commit.message, '[livrer-51]')))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -43,7 +68,7 @@ jobs:
             if [ "$target" = web ]; then context=frontend; fi
             image="ghcr.io/$GITHUB_REPOSITORY_OWNER/pme-cesi-$target:$GITHUB_SHA"
             build() {
-              docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$image" "$context"
+              docker build --platform linux/amd64 --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$image" "$context"
             }
             build || { sleep 60; build; }
             node scripts/check-delivery.cjs "$target" "$image"
