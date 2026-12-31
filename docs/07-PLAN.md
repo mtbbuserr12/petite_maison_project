@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Déployer dans le namespace pme-demo après validation de la #51.
+Mesurer les deux API dans Prometheus et Grafana en #53. Voir docs/preuves/06/52/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
@@ -360,16 +360,18 @@ node frontend/recette/moderation.cjs --incident
 | infra/k8s/base/ | kustomization.yaml, deployments.yaml, services.yaml, config.yaml, stockage PostgreSQL persistant et sondes. Définir les demandes et limites à partir des mesures. |
 | infra/k8s/overlays/minikube/ | kustomization.yaml, namespace dédié pme-demo, images vérifiées, routes HTTPS, références aux secrets provisionnés localement. |
 
-## 6B. Déploiement manuel futur
+## 6B. Déploiement validé en #52
 
 Préparer les outils de scan, l’accès aux images, l’espace pme-demo et les secrets hors dépôt. Analyser les trois images avant chargement. Ne pas utiliser pme-essai comme cible de démonstration.
 
 ~~~powershell
 git status --short --branch
-node scripts/local-images.cjs
 docker stats minikube --no-stream
-kubectl --context minikube apply --dry-run=server -k infra/k8s/overlays/minikube
-kubectl --context minikube apply -k infra/k8s/overlays/minikube
+kubectl --context minikube top nodes
+# Après confirmation de la stabilité pour une nouvelle livraison.
+node scripts/local-images.cjs
+if ($LASTEXITCODE) { throw 'Livraison à reprendre' }
+node scripts/deploy.cjs (git rev-parse HEAD)
 kubectl --context minikube -n pme-demo get deploy,svc,pods,pvc
 ~~~
 
@@ -382,9 +384,9 @@ kubectl --context minikube -n pme-demo get deploy,svc,pods,pvc
 Configurer infra/monitoring/prometheus.yml pour collecter les métriques internes des API, sans exposition publique. Dans tests/k6/lectures.js, préparer les données fictives, l’échauffement isolé et un scénario de lecture de deux minutes avec dix utilisateurs virtuels. Définir un seuil sur les lectures réussies mesurées hors échauffement. Compter aussi les erreurs.
 
 ~~~powershell
-kubectl --context minikube -n pme-demo rollout status deployment/annonces
+kubectl --context minikube -n pme-demo rollout status deployment/community
 kubectl --context minikube -n pme-demo rollout status deployment/moderation
-kubectl --context minikube -n pme-demo port-forward svc/web 8443:443
+kubectl --context minikube -n pme-demo port-forward --address=127.0.0.1 svc/web 19443:443
 ~~~
 
 Ouvrir un autre terminal à la racine. Le certificat doit couvrir localhost et être reconnu par les clients. Utiliser le même chemin réseau pour comparer deux versions. Le tunnel fait partie des conditions de mesure.

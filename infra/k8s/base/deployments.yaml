@@ -1,0 +1,266 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+          args: ["postgres","-c","shared_buffers=32MB","-c","max_connections=60"]
+          ports:
+            - {name: main, containerPort: 5432}
+          resources:
+            requests: {memory: 96Mi, cpu: 50m}
+            limits: {memory: 160Mi, cpu: "2"}
+          startupProbe:
+            exec: {command: ["pg_isready","-h","127.0.0.1","-U","postgres","-d","annonces"]}
+            periodSeconds: 5
+            failureThreshold: 80
+            timeoutSeconds: 4
+          readinessProbe:
+            exec: {command: ["pg_isready","-h","127.0.0.1","-U","postgres","-d","annonces"]}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 15
+            failureThreshold: 4
+          env:
+            - {name: PGDATA, value: "/var/lib/postgresql/data/pme"}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: POSTGRES_PASSWORD}}
+            - name: COMMUNITY_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: COMMUNITY_PASSWORD}}
+            - name: MODERATION_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: MODERATION_PASSWORD}}
+            - name: KEYCLOAK_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: KEYCLOAK_PASSWORD}}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: pgdata}
+        - name: init
+          configMap: {name: pme-sql}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: keycloak}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: keycloak}}
+  template:
+    metadata: {labels: {app: keycloak}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          args: ["start-dev","--import-realm"]
+          ports:
+            - {name: main, containerPort: 8080}
+          resources:
+            requests: {memory: 326Mi, cpu: 50m}
+            limits: {memory: 544Mi, cpu: "2"}
+          startupProbe:
+            httpGet: {port: main, path: /realms/pme/.well-known/openid-configuration}
+            periodSeconds: 5
+            failureThreshold: 80
+            timeoutSeconds: 4
+          readinessProbe:
+            httpGet: {port: main, path: /realms/pme/.well-known/openid-configuration}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 15
+            failureThreshold: 4
+          env:
+            - {name: KC_DB, value: "postgres"}
+            - {name: KC_DB_URL, value: "jdbc:postgresql://postgres:5432/keycloak"}
+            - {name: KC_DB_USERNAME, value: "keycloak"}
+            - {name: KC_HOSTNAME, value: "https://localhost:19443"}
+            - {name: KC_PROXY_HEADERS, value: "xforwarded"}
+            - {name: KC_HTTP_ENABLED, value: "true"}
+            - {name: KC_DB_POOL_MAX_SIZE, value: "10"}
+            - {name: JAVA_OPTS_KC_HEAP, value: "-Xms64m -Xmx256m"}
+            - {name: JAVA_OPTS_APPEND, value: "-XX:ActiveProcessorCount=2"}
+            - name: KC_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: KEYCLOAK_PASSWORD}}
+            - name: MODERATION_CLIENT_SECRET
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: MODERATION_CLIENT_SECRET}}
+          volumeMounts:
+            - {name: realm, mountPath: /opt/keycloak/data/import, readOnly: true}
+      volumes:
+        - name: realm
+          secret: {secretName: pme-realm}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: community}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: community}}
+  template:
+    metadata: {labels: {app: community}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: community
+          image: pme/community:REVISION
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: main, containerPort: 8080}
+          resources:
+            requests: {memory: 192Mi, cpu: 50m}
+            limits: {memory: 320Mi, cpu: "2"}
+          startupProbe:
+            httpGet: {port: main, path: /api/listings}
+            periodSeconds: 5
+            failureThreshold: 80
+            timeoutSeconds: 4
+          readinessProbe:
+            httpGet: {port: main, path: /api/listings}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 15
+            failureThreshold: 4
+          env:
+            - {name: JAVA_TOOL_OPTIONS, value: "-Xms32m -Xmx112m -Xss512k -XX:ActiveProcessorCount=2 -XX:+UseSerialGC"}
+            - {name: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE, value: "5"}
+            - {name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI, value: "http://keycloak:8080/realms/pme/protocol/openid-connect/certs"}
+            - {name: COMMUNITY_URL, value: "jdbc:postgresql://postgres:5432/annonces"}
+            - {name: COMMUNITY_ISSUER, value: "https://localhost:19443/realms/pme"}
+            - name: COMMUNITY_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: COMMUNITY_PASSWORD}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: moderation}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: moderation}}
+  template:
+    metadata: {labels: {app: moderation}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: moderation
+          image: pme/moderation:REVISION
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: main, containerPort: 18084}
+          resources:
+            requests: {memory: 192Mi, cpu: 50m}
+            limits: {memory: 320Mi, cpu: "2"}
+          startupProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 5
+            failureThreshold: 80
+            timeoutSeconds: 4
+          readinessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 15
+            failureThreshold: 4
+          env:
+            - {name: JAVA_TOOL_OPTIONS, value: "-Xms32m -Xmx112m -Xss512k -XX:ActiveProcessorCount=2 -XX:+UseSerialGC"}
+            - {name: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE, value: "5"}
+            - {name: SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI, value: "http://keycloak:8080/realms/pme/protocol/openid-connect/certs"}
+            - {name: MODERATION_URL, value: "jdbc:postgresql://postgres:5432/moderation"}
+            - {name: MODERATION_ISSUER, value: "https://localhost:19443/realms/pme"}
+            - {name: SERVER_ADDRESS, value: "0.0.0.0"}
+            - {name: IDENTITY_URL, value: "http://keycloak:8080/realms/pme"}
+            - {name: COMMUNITY_API, value: "http://community:8080"}
+            - name: MODERATION_PASSWORD
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: MODERATION_PASSWORD}}
+            - name: MODERATION_CLIENT_SECRET
+              valueFrom: {secretKeyRef: {name: pme-credentials, key: MODERATION_CLIENT_SECRET}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+        fsGroup: 101
+      containers:
+        - name: web
+          image: pme/web:REVISION
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: main, containerPort: 8443}
+          resources:
+            requests: {memory: 29Mi, cpu: 50m}
+            limits: {memory: 48Mi, cpu: "2"}
+          startupProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 5
+            failureThreshold: 80
+            timeoutSeconds: 4
+          readinessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            tcpSocket: {port: main}
+            periodSeconds: 15
+            failureThreshold: 4
+          volumeMounts:
+            - {name: nginx, mountPath: /etc/nginx/conf.d, readOnly: true}
+            - {name: tls, mountPath: /etc/nginx/tls, readOnly: true}
+      volumes:
+        - name: nginx
+          configMap: {name: pme-nginx}
+        - name: tls
+          secret: {secretName: pme-tls, defaultMode: 288}

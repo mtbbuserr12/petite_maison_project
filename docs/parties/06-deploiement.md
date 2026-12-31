@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)**
+**[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)** · **[Recette de la #52](../preuves/06/52/README.md)**
 
 Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
 
@@ -23,7 +23,7 @@ Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent
 
 ## Vérification de la cible
 
-Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Aucun déploiement ni audit de la V1 à ce stade. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
+Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Déploiement validé en #52. Audit en attente. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
 
 ## #47 • Tests automatisés des huit parcours et rapports CI
 
@@ -64,3 +64,9 @@ Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision 
 13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
 
 [Code ff184c8, commandes, empreintes et historique](../preuves/06/51/README.md)
+
+## #52 • Déploiement HTTPS des cinq composants sur Minikube
+
+16 tests Node réussis. Cinq pods prêts, 14 contrôles HTTPS et US01 à US08 validés. Quatre annonces et quatre signalements identiques sur le même volume après remplacement de PostgreSQL. Sept contrôles espacés de 20 s sans redémarrage ni erreur HTTPS.
+
+[Code, preuves et commandes](../preuves/06/52/README.md)

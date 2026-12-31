@@ -83,7 +83,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Vérifier les règles de livraison et de confidentialité
         working-directory: .
-        run: node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs
+        run: node --test scripts/local-images.test.cjs scripts/deploy.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs
       - name: Installer les versions verrouillées
         run: npm ci
       - name: Compiler la version de production

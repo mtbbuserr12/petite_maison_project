@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Service
+metadata: {name: postgres}
+spec:
+  selector: {app: postgres}
+  ports:
+    - {name: main, port: 5432, targetPort: main}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: keycloak}
+spec:
+  selector: {app: keycloak}
+  ports:
+    - {name: main, port: 8080, targetPort: main}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: community}
+spec:
+  selector: {app: community}
+  ports:
+    - {name: main, port: 8080, targetPort: main}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: moderation}
+spec:
+  selector: {app: moderation}
+  ports:
+    - {name: main, port: 18084, targetPort: main}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec:
+  selector: {app: web}
+  ports:
+    - {name: main, port: 443, targetPort: main}

@@ -1,7 +1,7 @@
 'use strict';
 // Lancer avec NODE_EXTRA_CA_CERTS limité au certificat de la recette.
 const assert = require('node:assert/strict');
-const origin = 'https://localhost:18443';
+const { origin } = require('./recipe-target.cjs');
 const issuer = origin + '/realms/pme';
 
 async function check(path, status, options = {}) {
