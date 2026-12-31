@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Consolider les observations de sécurité et les risques résiduels en #56. Voir docs/preuves/06/55/.
+En #57, isoler les flux internes manquants, effectuer les contre-tests et classer les actions restantes. Voir docs/preuves/06/56/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 

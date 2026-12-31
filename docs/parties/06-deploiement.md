@@ -94,3 +94,11 @@ Mesurer l’effet du remplacement d’un réplica sur les visiteurs. Le test por
 Pod remplacé, même image, même volume et six fiches identiques. Coupure observée de 17,906 s. Première réponse rétablie à 18,943 s après déclenchement, suivie de deux succès. Les 14 contrôles HTTPS passent après reprise.
 
 [Issue #55](https://github.com/mtbbuserr12/petite_maison_project/issues/55) · [Commit f97aea8](https://github.com/mtbbuserr12/petite_maison_project/commit/f97aea8) · [Fichiers, commandes et résultats](../preuves/06/55/README.md)
+
+## #56 • Audit de sécurité du prototype V1
+
+Évaluer les protections du prototype sur données fictives et identifier les risques résiduels avant toute extension du périmètre. Les tests fonctionnels complètent la revue des configurations et des résultats de la CI.
+
+TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun motif sensible relevé. Trois autorisations refusées au compte par défaut. Trivy sans alerte critique et maintenabilité A pour les deux services. Cinq pods prêts.
+
+[Issue #56](https://github.com/mtbbuserr12/petite_maison_project/issues/56) · [Commit 9d52a69](https://github.com/mtbbuserr12/petite_maison_project/commit/9d52a69) · [Fichiers, commandes et résultats](../preuves/06/56/README.md)

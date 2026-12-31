@@ -790,3 +790,21 @@ Pod remplacé, même image, même volume et six fiches identiques. Coupure obser
 Une seule répétition sur un nœud. Les sondes réduisent l’envoi vers un pod non prêt mais un réplica unique laisse une interruption. Aucune conclusion sur une panne du nœud, la restauration de sauvegarde ou la disponibilité mensuelle.
 
 > Preuves et fichiers dans docs/preuves/06/55/.
+
+# Partie 6 • Contrôles de la #56
+
+Audit de sécurité du prototype V1 • 01/01/2027 • 9d52a69
+
+Évaluer les protections du prototype sur données fictives et identifier les risques résiduels avant toute extension du périmètre. Les tests fonctionnels complètent la revue des configurations et des résultats de la CI.
+
+## Reproduction
+
+À la racine avec le transfert HTTPS de la #52, exécuter node scripts/audit.cjs suivi du SHA de la livraison. Rejouer les tests HTTPS et les recettes des comptes fictifs. Vérifier les permissions effectives avec kubectl auth can-i.
+
+## Résultats
+
+TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun motif sensible relevé. Trois autorisations refusées au compte par défaut. Trivy sans alerte critique et maintenabilité A pour les deux services. Cinq pods prêts.
+
+Contrôle daté sur le nœud local, limité aux configurations et scénarios décrits. Les journaux sont échantillonnés. Ni test d’intrusion, ni validation d’un hébergement de production. Les services tiers et les anciennes images demandent une revue séparée.
+
+> Preuves et fichiers dans docs/preuves/06/56/.

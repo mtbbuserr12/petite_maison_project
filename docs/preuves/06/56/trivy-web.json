@@ -1,0 +1,16 @@
+{
+  "revision": "c5dfe2188c066d6279b4d6c27a83a05b2513ad1a",
+  "id": "sha256:0dd3881791e509f4c3d12e51538ac945626049073b60537e9d91db18627a3045",
+  "trivy": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+  "target": "web",
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0,
+    "UNKNOWN": 0
+  },
+  "secrets": 0,
+  "priorities": [],
+  "accepted": true
+}
