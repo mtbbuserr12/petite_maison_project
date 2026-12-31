@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Mesurer les lectures avec k6 en #54. Voir docs/preuves/06/53/.
+Tester la reprise automatique d’un pod PME et mesurer la durée d’indisponibilité en #55. Voir docs/preuves/06/54/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
@@ -389,11 +389,12 @@ kubectl --context minikube -n pme-demo rollout status deployment/moderation
 kubectl --context minikube -n pme-demo port-forward --address=127.0.0.1 svc/web 19443:443
 ~~~
 
-Ouvrir un autre terminal à la racine. Le certificat doit couvrir localhost et être reconnu par les clients. Utiliser le même chemin réseau pour comparer deux versions. Le tunnel fait partie des conditions de mesure.
+Ouvrir un autre terminal à la racine. Le certificat doit couvrir localhost et être reconnu par les clients. Utiliser le même chemin réseau pour comparer deux versions. Le transfert sert à préparer le jeu de données. Le trafic k6 passe par le service web du cluster. Si les scripts PowerShell sont bloqués, lire le fichier et exécuter ses commandes dans le terminal sans modifier la politique du poste.
 
 ~~~powershell
-curl.exe --cacert .local/ca.crt -i https://localhost:8443/api/listings
-k6 run -e BASE_URL=https://localhost:8443 tests/k6/lectures.js
+$env:NODE_EXTRA_CA_CERTS = (Resolve-Path .local/minikube/localhost.crt).Path
+node tests/k6/seed.cjs
+.\tests\k6\run.ps1
 ~~~
 
 ## Indicateurs proposés dans le suivi CESI

@@ -754,3 +754,21 @@ Depuis la racine, après livraison et déploiement des images instrumentées, ap
 Le tableau affiche la disponibilité de la collecte, la mémoire du tas et le CPU de la JVM. Le p95 serveur est estimé sur des classes de latence. La mesure utilisateur est distincte. L’API Grafana refuse l’accès sans session avec 401. Le rendu authentifié reste à contrôler visuellement.
 
 > Preuves et fichiers dans docs/preuves/06/53/.
+
+# Partie 6 • Contrôles de la #54
+
+Charge HTTPS avec k6 et mesure du p95 • 01/01/2027 • af6af40
+
+Comparer les lectures de la liste et des fiches sur six annonces fictives. Les deux phases mesurées excluent les 20 secondes de préchauffage et la préparation. La cible du projet est un p95 inférieur à 500 ms.
+
+## Reproduction
+
+Depuis la racine, garder le transfert HTTPS pour préparer le jeu avec node tests/k6/seed.cjs et NODE_EXTRA_CA_CERTS. Exécuter les commandes de tests/k6/run.ps1. Si le poste bloque les scripts PowerShell, sélectionner les commandes vérifiées dans VS Code et les envoyer au terminal sans changer la politique.
+
+## Résultats
+
+À 10 utilisateurs sur 120 s, 2 360 lectures, 19,67 par seconde, p95 de 15,83 ms et zéro erreur. Les 2 497 vérifications de contenu passent. Sept observations HTTPS et cinq pods stables pendant et après la charge.
+
+Données limitées, sans écriture concurrente. Le client et la cible partagent le nœud. Les temps HTTP excluent le rendu Angular et les négociations initiales. Une seule série ne permet pas de déduire une capacité de production.
+
+> Preuves et fichiers dans docs/preuves/06/54/.
