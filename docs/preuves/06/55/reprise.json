@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "utc": "2026-12-31T23:10:49.461Z",
+    "failedAt": 1037,
+    "recoveredAt": 18943,
+    "gapMs": 17906,
+    "success": 5,
+    "total": 27,
+    "consecutive": 3,
+    "sameSixListings": true,
+    "newPod": true,
+    "sameImage": true,
+    "sameVolume": true
+  },
+  "samples": [
+    {
+      "at": 42,
+      "status": 200
+    },
+    {
+      "at": 527,
+      "status": 200
+    },
+    {
+      "at": 1037,
+      "status": 502
+    },
+    {
+      "at": 1534,
+      "status": 502
+    },
+    {
+      "at": 3081,
+      "status": 502
+    },
+    {
+      "at": 3088,
+      "status": 502
+    },
+    {
+      "at": 3592,
+      "status": 502
+    },
+    {
+      "at": 4101,
+      "status": 502
+    },
+    {
+      "at": 4600,
+      "status": 502
+    },
+    {
+      "at": 5113,
+      "status": 502
+    },
+    {
+      "at": 5628,
+      "status": 502
+    },
+    {
+      "at": 6128,
+      "status": 502
+    },
+    {
+      "at": 6643,
+      "status": 502
+    },
+    {
+      "at": 7142,
+      "status": 502
+    },
+    {
+      "at": 8684,
+      "status": 502
+    },
+    {
+      "at": 9704,
+      "status": 502
+    },
+    {
+      "at": 10727,
+      "status": 502
+    },
+    {
+      "at": 11751,
+      "status": 502
+    },
+    {
+      "at": 12775,
+      "status": 502
+    },
+    {
+      "at": 13804,
+      "status": 502
+    },
+    {
+      "at": 14828,
+      "status": 502
+    },
+    {
+      "at": 15847,
+      "status": 502
+    },
+    {
+      "at": 16871,
+      "status": 502
+    },
+    {
+      "at": 18896,
+      "status": 0
+    },
+    {
+      "at": 18943,
+      "status": 200
+    },
+    {
+      "at": 19457,
+      "status": 200
+    },
+    {
+      "at": 19951,
+      "status": 200
+    }
+  ]
+}

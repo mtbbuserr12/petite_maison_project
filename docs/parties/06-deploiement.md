@@ -86,3 +86,11 @@ Comparer les lectures de la liste et des fiches sur six annonces fictives. Les d
 À 10 utilisateurs sur 120 s, 2 360 lectures, 19,67 par seconde, p95 de 15,83 ms et zéro erreur. Les 2 497 vérifications de contenu passent. Sept observations HTTPS et cinq pods stables pendant et après la charge.
 
 [Issue #54](https://github.com/mtbbuserr12/petite_maison_project/issues/54) · [Commit af6af40](https://github.com/mtbbuserr12/petite_maison_project/commit/af6af40) · [Fichiers, commandes et résultats](../preuves/06/54/README.md)
+
+## #55 • Reprise après remplacement du pod Community
+
+Mesurer l’effet du remplacement d’un réplica sur les visiteurs. Le test porte sur le profil Minikube, la stratégie Recreate et le jeu de six annonces de la #54.
+
+Pod remplacé, même image, même volume et six fiches identiques. Coupure observée de 17,906 s. Première réponse rétablie à 18,943 s après déclenchement, suivie de deux succès. Les 14 contrôles HTTPS passent après reprise.
+
+[Issue #55](https://github.com/mtbbuserr12/petite_maison_project/issues/55) · [Commit f97aea8](https://github.com/mtbbuserr12/petite_maison_project/commit/f97aea8) · [Fichiers, commandes et résultats](../preuves/06/55/README.md)

@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Tester la reprise automatique d’un pod PME et mesurer la durée d’indisponibilité en #55. Voir docs/preuves/06/54/.
+Consolider les observations de sécurité et les risques résiduels en #56. Voir docs/preuves/06/55/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
