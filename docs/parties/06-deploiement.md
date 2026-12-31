@@ -2,6 +2,8 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
+**[Bilan final et release locale](../preuves/06/58/README.md)** · [Soutenance et schémas](../soutenance/scenario.md)
+
 **[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)** · **[Recette de la #52](../preuves/06/52/README.md)**
 
 Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
@@ -17,13 +19,13 @@ Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent
 | [#53](https://github.com/mtbbuserr12/petite_maison_project/issues/53) | Observer les services | Rassembler les métriques avec Prometheus. | infra/monitoring/. Corréler latence, erreurs et ressources. |
 | [#54](https://github.com/mtbbuserr12/petite_maison_project/issues/54) | Mesurer les performances | Préparer tests/k6/lectures.js avec données fictives. | Comparer le p95 à 500 ms avec 10 utilisateurs pendant 2 minutes après échauffement. |
 | [#55](https://github.com/mtbbuserr12/petite_maison_project/issues/55) | Tester la reprise | Simuler un incident maîtrisé sur le laboratoire. | Vérifier délai de retour et intégrité des données. |
-| [#56](https://github.com/mtbbuserr12/petite_maison_project/issues/56) | Auditer | Contrôler accès, dépendances, disponibilité et journaux. | docs/preuves/06/ devra contenir constats et impacts vérifiables. |
+| [#56](https://github.com/mtbbuserr12/petite_maison_project/issues/56) | Auditer | Contrôler accès, dépendances, disponibilité et journaux. | docs/preuves/06/56/ regroupe les constats et les limites. |
 | [#57](https://github.com/mtbbuserr12/petite_maison_project/issues/57) | Planifier les corrections | Prioriser par impact et probabilité. | Associer à chaque écart une correction et un contre-test. |
 | [#58](https://github.com/mtbbuserr12/petite_maison_project/issues/58) | Préparer la soutenance | Structurer docs/soutenance/ et la démonstration. | Répéter 20 minutes de présentation et 15 minutes d’échanges. |
 
 ## Vérification de la cible
 
-Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. Le scénario de la #54 est lancé par `tests/k6/run.ps1` sur le cluster. Déploiement validé en #52. Audit en attente. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
+Suivre le [mode opératoire](../soutenance/installation.md) depuis la racine. Déploiement en #52, supervision en #53, charge et reprise en #54 et #55, audit et contre-tests en #56 et #57. La [matrice de soutenance](../soutenance/matrice.md) sépare les résultats mesurés des exigences à vérifier.
 
 ## #47 • Tests automatisés des huit parcours et rapports CI
 
@@ -110,3 +112,11 @@ Réduire les flux entrants autorisés dans le cluster partagé. Prioriser les au
 16 tests Node réussis. Ancienne configuration refusée, quatre politiques vérifiées après correction. Lecture métier permise depuis Nginx et collecte directe bloquée. Deux API supervisées. Sur 120 s à 10 utilisateurs, 2 370 lectures, p95 de 9,69 ms et zéro erreur.
 
 [Issue #57](https://github.com/mtbbuserr12/petite_maison_project/issues/57) · [Commit 968e3af](https://github.com/mtbbuserr12/petite_maison_project/commit/968e3af) · [Fichiers, commandes et résultats](../preuves/06/57/README.md)
+
+## #58 • Livraison locale et soutenance CESI
+
+Livrer le prototype local avec les preuves des huit parcours et le scénario de 20 minutes. Distinguer les exigences des six pages CESI des points à vérifier dans la grille complémentaire.
+
+Archive candidate extraite, 16 tests Node réussis et cinq déploiements rendus. Cinq composants prêts, 14 contrôles HTTPS et dix requêtes de supervision réussis. Huit US clôturées. Vidéo locale relue.
+
+[Issue #58](https://github.com/mtbbuserr12/petite_maison_project/issues/58) · [Commit 7615390](https://github.com/mtbbuserr12/petite_maison_project/commit/7615390) · [Fichiers, commandes et résultats](../preuves/06/58/README.md)

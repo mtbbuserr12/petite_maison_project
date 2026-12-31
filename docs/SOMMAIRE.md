@@ -4,12 +4,14 @@
 
 | Partie et accès aux étapes | Issues | État technique |
 |---|---|---|
-| [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, #15 ouverte |
+| [01 — Cadrage, architecture et environnement](parties/01-cadrage.md) | #9 à #15 | Réalisée, revue #9 à #15 ouverte |
 | [02 — Expérimentations Keycloak et Kubernetes](parties/02-experimentations.md) | #16 à #18 | Essais réalisés, revue ouverte |
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
 | [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | [Bilan et recette US01 à US04](preuves/04/36/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | US05 à US08 vérifiées, [bilan et démonstration #46](preuves/05/46/README.md) |
-| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | En cours, [Recette #57](preuves/06/57/README.md) |
+| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | Terminée, [Recette #58](preuves/06/58/README.md) |
+
+**[Installation et arrêt](soutenance/installation.md)** · [Scénario de soutenance](soutenance/scenario.md) · [Exigences et écarts CESI](soutenance/matrice.md) · [Formation proposée](soutenance/competences.md)
 
 ## Partie 03 • Accès direct
 
@@ -77,6 +79,8 @@
 [Audit de sécurité du prototype V1 #56](preuves/06/56/README.md)
 
 [Plan de remédiation et isolation réseau #57](preuves/06/57/README.md)
+
+[Livraison locale et soutenance CESI #58](preuves/06/58/README.md)
 
 ## Huit parcours métier
 

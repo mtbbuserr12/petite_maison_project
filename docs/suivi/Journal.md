@@ -978,3 +978,17 @@ Réduire les flux entrants autorisés dans le cluster partagé. Prioriser les au
 Le filtrage dépend des labels et du CNI. Le certificat local et le mode de développement restent limités au prototype. Les mesures de disponibilité et les risques résiduels restent à présenter.
 
 > En #58, préparer la livraison locale et la soutenance, vérifier les critères et les limites de preuve.
+
+# Partie 6 • Livraison locale et soutenance CESI
+
+01/01/2027 • Issue #58 • feature/58-cesi-delivery • 7615390
+
+Livrer le prototype local avec les preuves des huit parcours et le scénario de 20 minutes. Distinguer les exigences des six pages CESI des points à vérifier dans la grille complémentaire.
+
+## Vérification
+
+Archive candidate extraite, 16 tests Node réussis et cinq déploiements rendus. Cinq composants prêts, 14 contrôles HTTPS et dix requêtes de supervision réussis. Huit US clôturées. Vidéo locale relue.
+
+La grille séparée reste introuvable. Deux types de tests sont exigés page 5. Aucune obligation de deux plateformes dans les six pages. Rendu Grafana connecté et répétition chronométrée à confirmer.
+
+> Répéter la démonstration avec k6 en direct et confronter la matrice à la grille dès réception.
