@@ -66,7 +66,7 @@
 
 [Livraison locale vérifiée dans Minikube #51](preuves/06/51/README.md)
 
-[Déploiement Minikube suspendu après échec des sondes #52](preuves/06/52/README.md)
+[Déploiement HTTPS des cinq composants sur Minikube #52](preuves/06/52/README.md)
 
 ## Huit parcours métier
 

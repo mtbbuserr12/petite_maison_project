@@ -1,10 +1,37 @@
-# #52 • Déploiement Minikube suspendu après échec des sondes
+# #52 • Déploiement HTTPS des cinq composants sur Minikube
 
-[Issue #52](https://github.com/mtbbuserr12/petite_maison_project/issues/52) · [Commit acb569e](https://github.com/mtbbuserr12/petite_maison_project/commit/acb569e) · [Partie 06](../../../parties/06-deploiement.md) · [Plan](../../../07-PLAN.md)
+[Issue #52](https://github.com/mtbbuserr12/petite_maison_project/issues/52) · [PR #92](https://github.com/mtbbuserr12/petite_maison_project/pull/92) · [Code f65913d](https://github.com/mtbbuserr12/petite_maison_project/commit/f65913d) · [Premier essai suspendu](https://github.com/mtbbuserr12/petite_maison_project/blob/ce4d461/docs/preuves/06/52/README.md)
 
-31/12/2026 • Branche `feature/52-kubernetes` depuis `c8e4e62`.
+31 décembre 2026. Isoler la démonstration dans pme-demo sur le profil partagé, sans toucher aux données des autres projets. La livraison locale ce4d461 est réutilisée après contrôle des trois empreintes. Le choix du port dépend de PME_MINIKUBE.
 
-La #51 est intégrée par la PR #91. La #52 doit rendre les huit parcours accessibles en HTTPS dans pme-demo, séparément de la recette Compose. Le profil partagé reste actif. La recette est interrompue sur décision de la responsable en cas d’instabilité persistante.
+## Résultats de la reprise
+
+16 tests Node réussis. Cinq pods prêts, 14 contrôles HTTPS et US01 à US08 validés. Quatre annonces et quatre signalements identiques sur le même volume après remplacement de PostgreSQL. Sept contrôles espacés de 20 s sans redémarrage ni erreur HTTPS.
+
+| Moment | Mesure Docker du conteneur Minikube | CPU instantané |
+|---|---|---|
+| Avant | 7,423 Gio sur 8 | 125,57 % |
+| Après mise au repos des anciens services | 6,115 Gio sur 8 | 60,53 % |
+| Après la recette | 7,260 Gio sur 8 | 53,77 % |
+
+Les valeurs instantanées de Docker sont rapportées à un cœur pour le CPU. Elles diffèrent de kubectl top qui mesure le nœud Linux. Les mesures ne suffisent pas à attribuer un gain CPU durable.
+
+1. Inventaire des volumes, dépendances, réplicas, conteneurs éphémères, propriétaires et de la synchronisation GitOps. Sauvegarde locale de l’état initial et des commandes inverses. Aucun secret enregistré dans les rapports.
+2. Arrêt ordonné d’un ancien environnement Compose avec volume et réduction à zéro du contrôleur de synchronisation dédié à l’autre projet, puis de ses cinq déploiements et deux StatefulSets. Les deux volumes de 2 Gio restent liés avec rétention. Les services système, la supervision, le laboratoire sans volume et le conteneur à suppression automatique restent actifs.
+3. Contrôle du contexte, des trois images et des rapports Trivy de ce4d461. Démarrage ordonné en 85 s environ. Import du realm confirmé. Les seuils de sonde et les limites sont restés actifs. PostgreSQL, Keycloak, Community, Modération et Nginx avec Angular étaient prêts simultanément.
+4. Le navigateur de recette suivait toujours le port 18443. Le correctif dans `frontend/recette/browser.cjs` réutilise la même origine que le reste de la recette. `scripts/deploy.test.cjs` détecte le retour d’un port fixe.
+5. Les commandes de restauration propres au poste sont dans `.local/restore-pme52.ps1`. Une fois la démonstration mise au repos, exécuter ce script depuis la racine. Il contrôle les identifiants des volumes avant remise à un réplica des bases, des applications et du contrôleur, puis relance les deux conteneurs locaux. Ne pas l’exécuter pendant la démonstration.
+
+## Parcours vérifiés
+
+| US | Contrôle réel |
+|---|---|
+| 01 et 02 | Consultation mobile, refus sans jeton 401, identité invalide, renouvellement puis déconnexion |
+| 03 et 04 | Publication 201, titre vide 400, modification 200, retrait 204 puis 404. Autre membre refusé sur PUT et DELETE avec 403 |
+| 05 et 06 | Signalement 201, doublon 409, consultation de la file réservée au modérateur |
+| 07 et 08 | Classement et masquage, nouvelle décision identique acceptée, fiche masquée 404 et autre annonce accessible |
+
+[Signalement mobile](report.png) · [Confirmation de masquage](hide.png). Aucune violation axe remontée sur les états de signalement, file et masquage testés.
 
 ## Fichiers et responsabilités
 
@@ -13,25 +40,10 @@ La #51 est intégrée par la PR #91. La #52 doit rendre les huit parcours access
 - `scripts/recipe-target.cjs`, `scripts/auth-recipe.cjs`, `scripts/test-https.cjs` et `frontend/recette/` séparent les deux origines, certificats et comptes fictifs. L’option de simulation de panne Docker est bloquée en mode Minikube.
 - `scripts/deploy.test.cjs` et `.github/workflows/ci.yml` contrôlent l’isolation des recettes, les propriétés des manifestes et le rejet des révisions incorrectes. La CI appelle le test de livraison locale qui remplace l’ancien test GHCR.
 
-## Reproduire
 
-Depuis la racine, vérifier le contexte et les ressources avec kubectl --context minikube get nodes et kubectl --context minikube top nodes. La procédure complète de reprise et les critères de validation figurent dans docs/preuves/06/52/.
+## Démarrage et validation
 
-## Mesures du 31 décembre
-
-| Contrôle | Constat |
-|---|---|
-| Livraison | Les trois images de `ff184c83625cf10d67058a950e664c3e5d2e3319` ont été retrouvées sur le nœud. [Empreintes et historique](../51/README.md) |
-| Premier démarrage | Le provisionnement a pris environ deux minutes. PostgreSQL a été prêt après environ sept minutes. L’image 17-alpine a également été chargée depuis Docker après contrôle de sa référence. |
-| Deuxième tentative | Le script attend désormais PostgreSQL puis Keycloak avant les deux API et Nginx. Le nœud est passé temporairement indisponible. Le contrôle de découverte du realm a subi des refus de connexion et des délais dépassés. Le lancement de Keycloak a atteint l’import, puis Kubernetes a redémarré le conteneur après échec de la sonde. |
-| Limite | Un déploiement à zéro peut présenter un rollout terminé. Le script exige maintenant un réplica prêt pour chacun des cinq composants. La sonde TCP de Modération ne suffit pas à valider ses règles métier. |
-| Arrêt | Nginx a redémarré quatre fois, PostgreSQL et Keycloak une fois chacun sur la dernière observation. Arrêt des applications, puis de PostgreSQL. Aucun pod restant dans pme-demo. Volume pgdata Bound. Nœud Ready à la fin. |
-
-## Procédure de reprise, non validée de bout en bout
-
-Ne relancer sur ce poste qu’une fois le profil partagé stable. Préserver les données de `.local/minikube/` et le volume du laboratoire. Les secrets Kubernetes sont des ressources sensibles, sans présomption de chiffrement au repos. Vérifier la disponibilité des métriques dans la durée et les événements de la sonde. Contrôler si l’import du realm s’est terminé avant d’envisager une correction. Ne pas effacer le volume pour recommencer.
-
-À la racine dans PowerShell, exécuter chaque commande après réussite de la précédente. Le chargement des images exige un dépôt propre. Sur un nouveau poste, utiliser une révision validée. Lors du test initial, les trois images avaient déjà été chargées et analysées lors de la #51.
+Depuis la racine dans PowerShell, sélectionner le contexte minikube et vérifier la stabilité du nœud. Les secrets Kubernetes sont des ressources sensibles, sans présomption de chiffrement au repos. Conserver les fichiers ignorés dans `.local/minikube/` et le volume de données. Le premier contrôle de cette recette a utilisé `node scripts/deploy.cjs ce4d461057626ce957db9e2d9167fbac356802c4`. Pour une livraison plus récente, suivre la séquence ci-dessous.
 
 ~~~powershell
 git status --short --branch
@@ -49,7 +61,7 @@ kubectl --context minikube -n pme-demo get deploy,pod,svc,pvc
 kubectl --context minikube -n pme-demo port-forward --address=127.0.0.1 svc/web 19443:443
 ~~~
 
-Le transfert reste au premier plan. Après confirmation des cinq réplicas prêts, ouvrir un second terminal à la racine. Ces tests n’ont pas été exécutés contre Minikube lors de cet essai.
+Le transfert reste au premier plan. Après confirmation des cinq réplicas prêts, ouvrir un second terminal à la racine. Le certificat de recette est limité à ce terminal.
 
 ~~~powershell
 $env:PME_MINIKUBE = '1'
@@ -58,6 +70,9 @@ node scripts/test-https.cjs
 node frontend/recette/reports.cjs
 node frontend/recette/moderation.cjs
 node frontend/recette/session.cjs --https
+# Après la recette uniquement, le premier script interrompt temporairement la base de démonstration.
+.\scripts\test-persistence.ps1
+.\scripts\test-stability.ps1
 ~~~
 
 Vérifier le refus des routes internes et les réponses des parcours membre et modérateur. Confirmer la persistance avec une donnée fictive témoin après remplacement contrôlé du pod PostgreSQL. Ne pas utiliser les options Docker de panne ou de redémarrage.
@@ -71,14 +86,5 @@ kubectl --context minikube -n pme-demo scale deployment postgres --replicas=0
 kubectl --context minikube -n pme-demo get deploy,pod,pvc
 ~~~
 
-[PR #92 en brouillon](https://github.com/mtbbuserr12/petite_maison_project/pull/92) · [Dernière intégration validée](https://github.com/mtbbuserr12/petite_maison_project/pull/91)
 
-## Résultats
-
-16 tests Node réussis. Validation serveur des 11 objets réussie. Volume de 2 Gio lié. Keycloak a échoué à la sonde de démarrage et le déploiement a dépassé 480 s. Les cinq réplicas prêts ensemble, HTTPS et la conservation des données après reprise restent à vérifier.
-
-Un événement NodeNotReady, des redémarrages et des interruptions des métriques ont persisté. Aucun arrêt par manque de mémoire observé dans le compteur du nœud. La cause exacte reste ouverte. Seuls les cinq déploiements de pme-demo sont à zéro, avec volume conservé. Le profil partagé reste actif.
-
-## Suite
-
-Reprendre la #52 sur le profil partagé une fois stable, contrôler l’import du realm, les cinq réplicas et la recette HTTPS. Maintenir les #53 à #58 en attente.
+Un seul nœud, un réplica par composant, certificat local et Keycloak en mode développement. La reprise du volume ne démontre ni sauvegarde externe ni haute disponibilité.

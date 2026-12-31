@@ -722,3 +722,17 @@ Depuis la racine, vérifier le contexte et les ressources avec kubectl --context
 Un événement NodeNotReady, des redémarrages et des interruptions des métriques ont persisté. Aucun arrêt par manque de mémoire observé dans le compteur du nœud. La cause exacte reste ouverte. Seuls les cinq déploiements de pme-demo sont à zéro, avec volume conservé. Le profil partagé reste actif.
 
 > Preuves et fichiers dans docs/preuves/06/52/.
+
+# Partie 6 • Déploiement HTTPS des cinq composants sur Minikube
+
+31/12/2026 • #52 • f65913d
+
+Isoler la démonstration dans pme-demo sur le profil partagé, sans toucher aux données des autres projets. La livraison locale ce4d461 est réutilisée après contrôle des trois empreintes. Le choix du port dépend de PME_MINIKUBE.
+
+## Résultats
+
+16 tests Node réussis. Cinq pods prêts, 14 contrôles HTTPS et US01 à US08 validés. Quatre annonces et quatre signalements identiques sur le même volume après remplacement de PostgreSQL. Sept contrôles espacés de 20 s sans redémarrage ni erreur HTTPS.
+
+Un seul nœud, un réplica par composant, certificat local et Keycloak en mode développement. La reprise du volume ne démontre ni sauvegarde externe ni haute disponibilité.
+
+> Voir docs/preuves/06/52/ pour les mesures, captures et commandes.

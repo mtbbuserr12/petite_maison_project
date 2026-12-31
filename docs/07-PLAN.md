@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Reprendre la #52 sur le profil partagé une fois stable, contrôler l’import du realm, les cinq réplicas et la recette HTTPS. Maintenir les #53 à #58 en attente. Voir docs/preuves/06/52/.
+Mesurer les deux API dans Prometheus et Grafana en #53. Voir docs/preuves/06/52/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
@@ -360,7 +360,7 @@ node frontend/recette/moderation.cjs --incident
 | infra/k8s/base/ | kustomization.yaml, deployments.yaml, services.yaml, config.yaml, stockage PostgreSQL persistant et sondes. Définir les demandes et limites à partir des mesures. |
 | infra/k8s/overlays/minikube/ | kustomization.yaml, namespace dédié pme-demo, images vérifiées, routes HTTPS, références aux secrets provisionnés localement. |
 
-## 6B. Déploiement suspendu • reprise de la #52
+## 6B. Déploiement validé en #52
 
 Préparer les outils de scan, l’accès aux images, l’espace pme-demo et les secrets hors dépôt. Analyser les trois images avant chargement. Ne pas utiliser pme-essai comme cible de démonstration.
 
