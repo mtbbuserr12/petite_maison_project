@@ -950,3 +950,17 @@ Pod remplacé, même image, même volume et six fiches identiques. Coupure obser
 Une seule répétition sur un nœud. Les sondes réduisent l’envoi vers un pod non prêt mais un réplica unique laisse une interruption. Aucune conclusion sur une panne du nœud, la restauration de sauvegarde ou la disponibilité mensuelle.
 
 > Consolider les observations de sécurité et les risques résiduels en #56.
+
+# Partie 6 • Audit de sécurité du prototype V1
+
+01/01/2027 • Issue #56 • feature/56-security-audit • 9d52a69
+
+Évaluer les protections du prototype sur données fictives et identifier les risques résiduels avant toute extension du périmètre. Les tests fonctionnels complètent la revue des configurations et des résultats de la CI.
+
+## Vérification
+
+TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun motif sensible relevé. Trois autorisations refusées au compte par défaut. Trivy sans alerte critique et maintenabilité A pour les deux services. Cinq pods prêts.
+
+Contrôle daté sur le nœud local, limité aux configurations et scénarios décrits. Les journaux sont échantillonnés. Ni test d’intrusion, ni validation d’un hébergement de production. Les services tiers et les anciennes images demandent une revue séparée.
+
+> En #57, isoler les flux internes manquants, effectuer les contre-tests et classer les actions restantes.
