@@ -1,0 +1,55 @@
+█ THRESHOLDS
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    erreurs_10vu
+    ✓ 'count==0' count=0
+
+    erreurs_1vu
+    ✓ 'count==0' count=0
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+    lecture_10vu
+    ✓ 'p(95)<500' p(95)=9.69ms
+
+    lectures_10vu
+    ✓ 'count>0' count=2370
+
+    lectures_1vu
+    ✓ 'count>0' count=59
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 2507    14.216194/s
+    checks_succeeded...: 100.00% 2507 out of 2507
+    checks_failed......: 0.00%   0 out of 2507
+
+    ✓ r?ponse conforme
+
+    CUSTOM
+    erreurs_10vu...................: 0      0/s
+    erreurs_1vu....................: 0      0/s
+    lecture_10vu...................: avg=5.97ms   med=4.85ms   p(95)=9.69ms  max=91.7ms   count=2370
+    lecture_1vu....................: avg=10.28ms  med=8.05ms   p(95)=22.06ms max=51.98ms  count=59
+    lectures_10vu..................: 2370   13.439322/s
+    lectures_1vu...................: 59     0.334565/s
+
+    HTTP
+    http_req_duration..............: avg=6.3ms    med=4.94ms   p(95)=10.5ms  max=91.7ms   count=2508
+      { expected_response:true }...: avg=6.3ms    med=4.94ms   p(95)=10.5ms  max=91.7ms   count=2508
+    http_req_failed................: 0.00%  0 out of 2508
+    http_reqs......................: 2508   14.221865/s
+
+    EXECUTION
+    iteration_duration.............: avg=507.58ms med=506.03ms p(95)=512.6ms max=595.32ms count=2507
+    iterations.....................: 2507   14.216194/s
+    vus............................: 10     min=0         max=10
+    vus_max........................: 10     min=10        max=10
+
+    NETWORK
+    data_received..................: 2.9 MB 16 kB/s
+    data_sent......................: 345 kB 2.0 kB/s

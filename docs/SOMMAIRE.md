@@ -9,7 +9,7 @@
 | [03 — Community Service](parties/03-community.md) | #19 à #28 | Intégrée à main, #19 à #28 clôturées |
 | [04 — Interface et sécurité](parties/04-interface.md) | #29 à #36 | [Bilan et recette US01 à US04](preuves/04/36/README.md) |
 | [05 — Moderation Service](parties/05-moderation.md) | #37 à #46 | US05 à US08 vérifiées, [bilan et démonstration #46](preuves/05/46/README.md) |
-| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | En cours, [Recette #56](preuves/06/56/README.md) |
+| [06 — Déploiement et audit](parties/06-deploiement.md) | #47 à #58 | En cours, [Recette #57](preuves/06/57/README.md) |
 
 ## Partie 03 • Accès direct
 
@@ -75,6 +75,8 @@
 [Reprise après remplacement du pod Community #55](preuves/06/55/README.md)
 
 [Audit de sécurité du prototype V1 #56](preuves/06/56/README.md)
+
+[Plan de remédiation et isolation réseau #57](preuves/06/57/README.md)
 
 ## Huit parcours métier
 

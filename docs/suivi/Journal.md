@@ -964,3 +964,17 @@ TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun 
 Contrôle daté sur le nœud local, limité aux configurations et scénarios décrits. Les journaux sont échantillonnés. Ni test d’intrusion, ni validation d’un hébergement de production. Les services tiers et les anciennes images demandent une revue séparée.
 
 > En #57, isoler les flux internes manquants, effectuer les contre-tests et classer les actions restantes.
+
+# Partie 6 • Plan de remédiation et isolation réseau
+
+01/01/2027 • Issue #57 • feature/57-remediation-plan • 968e3af
+
+Réduire les flux entrants autorisés dans le cluster partagé. Prioriser les autres risques selon leur impact et leur exposition. Distinguer les correctifs appliqués des actions proposées avant une ouverture externe.
+
+## Vérification
+
+16 tests Node réussis. Ancienne configuration refusée, quatre politiques vérifiées après correction. Lecture métier permise depuis Nginx et collecte directe bloquée. Deux API supervisées. Sur 120 s à 10 utilisateurs, 2 370 lectures, p95 de 9,69 ms et zéro erreur.
+
+Le filtrage dépend des labels et du CNI. Le certificat local et le mode de développement restent limités au prototype. Les mesures de disponibilité et les risques résiduels restent à présenter.
+
+> En #58, préparer la livraison locale et la soutenance, vérifier les critères et les limites de preuve.

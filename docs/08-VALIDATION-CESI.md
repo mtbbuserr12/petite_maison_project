@@ -808,3 +808,21 @@ TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun 
 Contrôle daté sur le nœud local, limité aux configurations et scénarios décrits. Les journaux sont échantillonnés. Ni test d’intrusion, ni validation d’un hébergement de production. Les services tiers et les anciennes images demandent une revue séparée.
 
 > Preuves et fichiers dans docs/preuves/06/56/.
+
+# Partie 6 • Contrôles de la #57
+
+Plan de remédiation et isolation réseau • 01/01/2027 • 968e3af
+
+Réduire les flux entrants autorisés dans le cluster partagé. Prioriser les autres risques selon leur impact et leur exposition. Distinguer les correctifs appliqués des actions proposées avant une ouverture externe.
+
+## Reproduction
+
+Depuis la racine, contrôler le rendu Kustomize puis appliquer uniquement les trois nouvelles politiques dans pme-demo. Rejouer les scripts d’audit, HTTPS, modération, supervision et charge. Les commandes et les responsables figurent dans docs/preuves/06/57/.
+
+## Résultats
+
+16 tests Node réussis. Ancienne configuration refusée, quatre politiques vérifiées après correction. Lecture métier permise depuis Nginx et collecte directe bloquée. Deux API supervisées. Sur 120 s à 10 utilisateurs, 2 370 lectures, p95 de 9,69 ms et zéro erreur.
+
+Le filtrage dépend des labels et du CNI. Le certificat local et le mode de développement restent limités au prototype. Les mesures de disponibilité et les risques résiduels restent à présenter.
+
+> Preuves et fichiers dans docs/preuves/06/57/.
