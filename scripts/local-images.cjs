@@ -40,7 +40,8 @@ function deliver() {
   for (const target of targets) {
     const tag = 'pme/' + target + ':' + revision;
     const context = target === 'web' ? 'frontend' : 'backend/' + target + '-service';
-    run('docker', 'build', '--quiet', '--platform=linux/amd64', '--provenance=false',
+    // Actualiser les paquets Alpine même si le code métier n’a pas changé.
+    run('docker', 'build', '--quiet', '--no-cache-filter=runtime', '--platform=linux/amd64', '--provenance=false',
       '--label', 'org.opencontainers.image.revision=' + revision, '-t', tag, context);
     run(process.execPath, 'scripts/check-delivery.cjs', target, tag);
     const report = JSON.parse(fs.readFileSync(root + '/' + target + '.json', 'utf8'));
@@ -51,7 +52,8 @@ function deliver() {
   // Aucun import tant que les quatre analyses n'ont pas réussi.
   assert.equal(cleanRevision(), revision);
   for (const record of records) {
-    const archive = root + '/' + record.target + '.tar';
+    const dir = fs.mkdtempSync(root + '/export-');
+    const archive = dir + '/' + record.target + '.tar';
     try {
       run('docker', 'image', 'save', '-o', archive, record.tag);
       assert.equal(read('docker', 'image', 'inspect', record.tag, '--format', '{{.Id}}'), record.id);
@@ -64,6 +66,7 @@ function deliver() {
       run('minikube', '-p', 'minikube', 'image', 'load', archive);
     } finally {
       fs.rmSync(archive, { force: true });
+      fs.rmdirSync(dir);
     }
   }
   const inventory = JSON.parse(read('minikube', '-p', 'minikube', 'ssh', '--', 'sudo crictl images -o json'));
