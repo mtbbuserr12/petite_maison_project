@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const realm = require('../infra/keycloak/realm-pme.json');
 const config = require('../frontend/src/recette/config.json');
-const local = path.join(__dirname, '../.local/auth-recette');
+const { origin, accounts: local, tls } = require('./recipe-target.cjs');
 const file = path.join(local, 'pme-realm.json');
 const name = 'pme-auth-recette';
 
@@ -40,7 +40,7 @@ function prepareRealm(target, origin) {
   // Durée courte pour observer le renouvellement dans le navigateur.
   const data = {...realm, clients, users, accessTokenLifespan: 60};
   if (origin) {
-    // Les navigateurs passent exclusivement par HTTPS. Le réseau privé Compose dessert les API Java.
+    // Les navigateurs passent exclusivement par HTTPS. Le réseau interne dessert les API Java.
     data.sslRequired = 'external';
     const audience = clients[0].protocolMappers.find(m => m.name === 'community-audience');
     clients[0].protocolMappers.push({...audience, name:'moderation-audience',
@@ -59,7 +59,7 @@ function prepareRealm(target, origin) {
 }
 
 function prepareHttps() {
-  const dir = path.join(local, '../https');
+  const dir = tls;
   fs.mkdirSync(dir, {recursive:true});
   const key = path.join(dir,'localhost.key');
   const cert = path.join(dir,'localhost.crt');
@@ -77,7 +77,7 @@ function prepareHttps() {
     fs.writeFileSync(env, `MODERATION_CLIENT_SECRET=${randomBytes(32).toString('hex')}\n`,
       {flag:'wx',mode:0o600});
   }
-  prepareRealm(path.join(dir,'moderation-realm.json'),'https://localhost:18443');
+  prepareRealm(path.join(dir,'moderation-realm.json'),origin);
   console.log('Certificat localhost vérifié et import HTTPS prêt.');
 }
 

@@ -1,4 +1,5 @@
 'use strict';
+const { accounts } = require('../../scripts/recipe-target.cjs');
 const { expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { launch } = require('./browser.cjs');
@@ -21,7 +22,7 @@ async function audit(page, name) {
   expect(result.violations).toHaveLength(0);
   expect(result.passes.some((rule) => rule.id === 'color-contrast')).toBe(true);
   await page.screenshot({
-    path: path.join(__dirname, '../../.local/auth-recette/' + name + '.png'),
+    path: path.join(accounts, name + '.png'),
     fullPage: true,
   });
 }

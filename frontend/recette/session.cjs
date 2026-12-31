@@ -1,4 +1,5 @@
 'use strict';
+const { origin, accounts: output } = require('../../scripts/recipe-target.cjs');
 // Parcours local réservé aux comptes fictifs de l’instance de recette.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,11 +8,10 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const { start } = require('../../scripts/community.cjs');
 const { launch } = require('./browser.cjs');
 const https = process.argv.includes('--https');
-const baseURL = https ? 'https://localhost:18443' : 'http://127.0.0.1:4200';
+const baseURL = https ? origin : 'http://127.0.0.1:4200';
 const issuer = https ? baseURL + '/realms/pme' : 'http://127.0.0.1:18082/realms/pme';
 const endpoint = issuer + '/protocol/openid-connect/';
 const apiURL = baseURL + '/api/listings/mine';
-const output = path.join(__dirname, '../../.local/auth-recette');
 let stage = 'démarrage';
 
 async function verifyOtherMember(browser, item) {

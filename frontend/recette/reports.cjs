@@ -1,12 +1,11 @@
 'use strict';
+const { origin, accounts: output, cluster } = require('../../scripts/recipe-target.cjs');
 // Cette recette ne publie ni les réponses d’identité ni les identifiants des comptes.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { launch } = require('./browser.cjs');
-const origin = 'https://localhost:18443';
 const endpoint = origin + '/realms/pme/protocol/openid-connect/';
-const output = path.join(__dirname, '../../.local/auth-recette');
 let stage = 'démarrage';
 
 async function login(browser, role) {
@@ -51,6 +50,7 @@ const container = 'pme-moderation-community-1';
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8' }).trim();
 
 async function withoutCommunity(check) {
+  if (cluster) throw Error('Incident réservé à Compose');
   if (docker('inspect', '--format', '{{.State.Status}}', container) !== 'running') throw Error();
   docker('pause', container);
   try {
@@ -82,6 +82,7 @@ async function verifyVisibility(hiddenId, visibleId) {
 }
 
 async function verifyRestart(browser, hidden, closed) {
+  if (cluster) throw Error('Redémarrage réservé à Compose');
   stage = 'redémarrage des services de recette';
   docker('restart', container, 'pme-moderation-moderation-1');
   execFileSync(process.execPath, [path.resolve(__dirname, '../../scripts/test-https.cjs')], {
