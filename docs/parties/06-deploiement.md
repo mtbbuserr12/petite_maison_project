@@ -102,3 +102,11 @@ Pod remplacé, même image, même volume et six fiches identiques. Coupure obser
 TLS 1.3, origine et droits vérifiés. 251 lignes de journaux examinées, aucun motif sensible relevé. Trois autorisations refusées au compte par défaut. Trivy sans alerte critique et maintenabilité A pour les deux services. Cinq pods prêts.
 
 [Issue #56](https://github.com/mtbbuserr12/petite_maison_project/issues/56) · [Commit 9d52a69](https://github.com/mtbbuserr12/petite_maison_project/commit/9d52a69) · [Fichiers, commandes et résultats](../preuves/06/56/README.md)
+
+## #57 • Plan de remédiation et isolation réseau
+
+Réduire les flux entrants autorisés dans le cluster partagé. Prioriser les autres risques selon leur impact et leur exposition. Distinguer les correctifs appliqués des actions proposées avant une ouverture externe.
+
+16 tests Node réussis. Ancienne configuration refusée, quatre politiques vérifiées après correction. Lecture métier permise depuis Nginx et collecte directe bloquée. Deux API supervisées. Sur 120 s à 10 utilisateurs, 2 370 lectures, p95 de 9,69 ms et zéro erreur.
+
+[Issue #57](https://github.com/mtbbuserr12/petite_maison_project/issues/57) · [Commit 968e3af](https://github.com/mtbbuserr12/petite_maison_project/commit/968e3af) · [Fichiers, commandes et résultats](../preuves/06/57/README.md)
