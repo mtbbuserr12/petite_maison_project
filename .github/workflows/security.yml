@@ -1,5 +1,6 @@
 name: Contrôle des livrables
 on:
+  workflow_call:
   pull_request:
     branches: [main]
   push:
@@ -35,7 +36,7 @@ jobs:
         with:
           node-version: '24.22.3'
       - name: Vérifier les règles de blocage et le filtrage
-        run: node --test scripts/check-delivery.test.cjs
+        run: node --test scripts/check-delivery.test.cjs scripts/local-images.test.cjs
       - name: Construire sans publier
         if: matrix.target != 'sources'
         run: |

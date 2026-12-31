@@ -53,13 +53,13 @@ Besoin et risque → Branche Git → Tests et analyse → Revue avant fusion
 | Conception | Identifier acteur, propriétaire de la donnée, frontière de confiance et refus attendu | Relier la règle à une US. Bloquer un contrat qui accepte le propriétaire depuis le formulaire. |
 | Développement | Identités fictives, secrets hors dépôt, dépendances fixées et revue du diff | Examiner les fichiers prêts au commit et les versions avant envoi. |
 | CI sur branche | Droits GitHub minimaux, aucun secret de déploiement dans les tests. JUnit, PostgreSQL isolé, tests Angular et analyse statique. | Rapports unitaires, intégration, couverture et maintenabilité. Corriger tout échec avant fusion. |
-| Livraison sur main | Construire les trois images, identifier la version et scanner avant GHCR | Lier les rapports aux empreintes. Ne publier que les images validées. |
+| Livraison sur main | Construire les trois images, identifier la version et scanner avant chargement local | Lier les rapports aux empreintes. Contrôler la configuration sur le nœud. |
 | Déploiement manuel | Séparer pme-demo du laboratoire. Restreindre les droits, monter les secrets, vérifier TLS, sondes et disponibilité. | Contrôler les routes et la version réellement servie. Revenir à la version compatible connue si nécessaire. |
 | Exploitation et audit | Métriques internes, journaux filtrés, revue des erreurs et de la charge | Examiner les écarts en partie 6 et rattacher chaque correction à un nouveau test. |
 
 ## Après fusion
 
-Images du commit → Scan Trivy → GHCR → Minikube manuel
+Images du commit → Scan Trivy → Import local → Minikube
 
 Sondes et HTTPS → Tests Bruno → k6 et Prometheus → Remédiation
 
@@ -668,3 +668,39 @@ Quatre tests de politique réussis. Les cinq alertes critiques de l’image web 
 La mesure est datée et dépend des bases du scanner. Le contrôle porte sur les trois images applicatives et les sources Git. Il ne couvre ni l’historique Git, ni les services tiers, ni les fichiers locaux exclus. Les paquets Alpine évoluent entre deux constructions.
 
 > Preuves et fichiers dans docs/preuves/06/50/.
+
+# Partie 6 • Contrôles de la #51
+
+Livraison privée en attente des trois paquets GHCR • 30/12/2026 • 94cd31c
+
+La livraison reste suspendue à la demande de la responsable du projet. Les trois paquets GHCR doivent être privés et liés au dépôt avant tout nouvel envoi. La #51 reste ouverte et la partie 06 est partiellement réalisée.
+
+## Reproduction
+
+À la racine, lancer node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs puis gh pr checks 91. Consulter la fiche de la #51 avant toute reprise. Ne pas relancer les anciennes versions du workflow.
+
+## Résultats
+
+Treize tests locaux réussis. CI, SonarQube et Trivy réussis sur 94cd31c. Le premier envoi a créé un paquet Community public sans étiquette malgré le refus de GHCR. Retrait ciblé autorisé et vérifié par absence dans la liste, réponse 404 et accès anonyme refusé.
+
+Aucune livraison privée validée. La création automatique des paquets est interdite. La PR #91 doit rester ouverte. Le déploiement, les mesures, l’audit et la soutenance restent à réaliser.
+
+> Preuves et fichiers dans docs/preuves/06/51/.
+
+# Partie 6 • Livraison locale vérifiée dans Minikube
+
+31/12/2026 • #51 • ff184c8
+
+Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision de la responsable, le critère de la #51 devient la livraison locale vérifiée. Le workflow ne dispose plus du droit de publier. Les images restent sur le poste et le nœud de démonstration.
+
+## Reproduction
+
+Depuis la racine propre du dépôt avec Docker et Minikube démarrés, sélectionner le contexte minikube. Exécuter node --test scripts/local-images.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs puis node scripts/local-images.cjs. Lire les rapports filtrés et delivery.json sous .local/checks/<commit>/. Consulter gh pr checks 91 pour le contrôle indépendant de la PR.
+
+## Résultats
+
+13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
+
+Le chargement est local et explicite. La CI analyse une reconstruction indépendante. Seule la comparaison locale des configurations établit le lien entre le contenu contrôlé et le nœud. Les bases Trivy et les mises à jour Alpine évoluent. Aucun déploiement de pod dans cette étape.
+
+> Voir docs/preuves/06/51/ pour le détail des empreintes.

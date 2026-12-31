@@ -2,6 +2,8 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
+**[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)**
+
 Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
 
 | Issue | Étape | Objectif | Fichiers et vérification attendue |
@@ -10,7 +12,7 @@ Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent
 | [#48](https://github.com/mtbbuserr12/petite_maison_project/issues/48) | Analyser la qualité | Importer JaCoCo dans SonarQube. | Comparer le nouveau code à main et vérifier la maintenabilité A. |
 | [#49](https://github.com/mtbbuserr12/petite_maison_project/issues/49) | Construire les images | Préparer les Dockerfile des services et du site. | Prouver la reconstruction et le démarrage des images. |
 | [#50](https://github.com/mtbbuserr12/petite_maison_project/issues/50) | Scanner les livrables | Contrôler vulnérabilités et secrets dans la CI. | Conserver les rapports filtrés et rejouer après correction. |
-| [#51](https://github.com/mtbbuserr12/petite_maison_project/issues/51) | Finaliser la livraison | Préparer les workflows GitHub Actions et GHCR. | Vérifier droits et traçabilité avant toute publication autorisée. |
+| [#51](https://github.com/mtbbuserr12/petite_maison_project/issues/51) | Finaliser la livraison | Construire et scanner pour Minikube. | Vérifier les empreintes des trois images locales. |
 | [#52](https://github.com/mtbbuserr12/petite_maison_project/issues/52) | Déployer sur Kubernetes | Créer les manifestes infra/k8s/ pour le prototype complet. | Contrôler disponibilité, configuration et stockage. |
 | [#53](https://github.com/mtbbuserr12/petite_maison_project/issues/53) | Observer les services | Rassembler les métriques avec Prometheus. | infra/monitoring/. Corréler latence, erreurs et ressources. |
 | [#54](https://github.com/mtbbuserr12/petite_maison_project/issues/54) | Mesurer les performances | Préparer tests/k6/lectures.js avec données fictives. | Comparer le p95 à 500 ms avec 10 utilisateurs pendant 2 minutes après échauffement. |
@@ -54,3 +56,11 @@ Bloquer les images présentant une alerte critique ou un secret détecté et sur
 Quatre tests de politique réussis. Les cinq alertes critiques de l’image web ont disparu après correction. Les scans des trois images et des sources ne remontent plus d’alerte critique ou élevée ni de secret. Recettes HTTPS, API et interface réussies après reconstruction.
 
 [Issue #50](https://github.com/mtbbuserr12/petite_maison_project/issues/50) · [Commit b0d20c3](https://github.com/mtbbuserr12/petite_maison_project/commit/b0d20c3) · [Fichiers, commandes et résultats](../preuves/06/50/README.md)
+
+## #51 • Livraison locale vérifiée dans Minikube
+
+Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision de la responsable, le critère de la #51 devient la livraison locale vérifiée. Le workflow ne dispose plus du droit de publier. Les images restent sur le poste et le nœud de démonstration.
+
+13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
+
+[Code ff184c8, commandes, empreintes et historique](../preuves/06/51/README.md)

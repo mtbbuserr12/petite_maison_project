@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Après validation, automatiser le contrôle des versions et la livraison privée dans GHCR en #51. Voir docs/preuves/06/50/.
+Déployer dans le namespace pme-demo après validation de la #51.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
@@ -356,19 +356,17 @@ node frontend/recette/moderation.cjs --incident
 |---|---|
 | .github/workflows/ci.yml | Sur branche et demande de fusion, exécuter les vérifications Maven des deux API et la compilation Angular. Publier rapports JUnit, JaCoCo et analyse SonarQube. |
 | Dockerfile et .dockerignore de chaque composant | Construction en plusieurs phases, runtime réduit, utilisateur non privilégié, exclusion des paramètres locaux. |
-| .github/workflows/images.yml | Sur main validée, construire les images étiquetées avec le commit, scanner chacune avec Trivy, publier dans GHCR uniquement après réussite et autorisation. |
+| .github/workflows/images.yml et scripts/local-images.cjs | Vérifier la révision, construire et analyser avant chargement local dans Minikube. |
 | infra/k8s/base/ | kustomization.yaml, deployments.yaml, services.yaml, config.yaml, stockage PostgreSQL persistant et sondes. Définir les demandes et limites à partir des mesures. |
 | infra/k8s/overlays/minikube/ | kustomization.yaml, namespace dédié pme-demo, images vérifiées, routes HTTPS, références aux secrets provisionnés localement. |
 
 ## 6B. Déploiement manuel futur
 
-Préparer les outils de scan, l’accès aux images, l’espace pme-demo et les secrets hors dépôt. Exemple de contrôle d’une image construite localement, à répéter pour les autres avant publication. Ne pas utiliser pme-essai comme cible de démonstration.
+Préparer les outils de scan, l’accès aux images, l’espace pme-demo et les secrets hors dépôt. Analyser les trois images avant chargement. Ne pas utiliser pme-essai comme cible de démonstration.
 
 ~~~powershell
 git status --short --branch
-$tag = git rev-parse --short HEAD
-docker build -t "pme-annonces:$tag" backend/community-service
-trivy image --severity CRITICAL --exit-code 1 "pme-annonces:$tag"
+node scripts/local-images.cjs
 docker stats minikube --no-stream
 kubectl --context minikube apply --dry-run=server -k infra/k8s/overlays/minikube
 kubectl --context minikube apply -k infra/k8s/overlays/minikube

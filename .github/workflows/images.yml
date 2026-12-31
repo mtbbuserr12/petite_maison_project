@@ -1,0 +1,14 @@
+name: Vérification avant livraison locale
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+  quality:
+    uses: ./.github/workflows/quality.yml
+  security:
+    uses: ./.github/workflows/security.yml

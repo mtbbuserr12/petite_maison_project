@@ -1,5 +1,6 @@
 name: Validation du projet
 on:
+  workflow_call:
   push:
     branches: [main, 'feature/**']
   pull_request:
@@ -80,6 +81,9 @@ jobs:
           node-version: '24.22.3'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Vérifier les règles de livraison et de confidentialité
+        working-directory: .
+        run: node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs
       - name: Installer les versions verrouillées
         run: npm ci
       - name: Compiler la version de production
