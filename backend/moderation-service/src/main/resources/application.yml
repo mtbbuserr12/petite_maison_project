@@ -24,3 +24,18 @@ spring:
 server:
   address: 127.0.0.1
   port: 18084
+
+# Le port de collecte est désactivé hors du déploiement supervisé.
+management:
+  server:
+    port: ${PME_METRICS_PORT:-1}
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 500ms

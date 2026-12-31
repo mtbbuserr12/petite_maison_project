@@ -45,6 +45,15 @@ class ReportApiIT extends TestDatabase {
     private static HttpServer keys;
     private static RSAKey key;
 
+    @Test
+    void managementIsNotExposedOnApplicationPort() throws Exception {
+        for (String endpoint : List.of("prometheus", "env", "health")) {
+            URI uri = URI.create("http://127.0.0.1:" + port + "/actuator/" + endpoint);
+            var result = CLIENT.send(HttpRequest.newBuilder(uri).GET().build(), HttpResponse.BodyHandlers.discarding());
+            assertThat(result.statusCode()).isIn(401, 403, 404);
+        }
+    }
+
     @LocalServerPort int port;
     @Autowired JdbcTemplate db;
     @Autowired JsonMapper json;
