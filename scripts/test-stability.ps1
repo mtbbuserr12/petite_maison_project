@@ -4,7 +4,7 @@ $k=@('--context=minikube','-n','pme-demo')
 $env:PME_MINIKUBE='1'
 $env:NODE_EXTRA_CA_CERTS=(Resolve-Path .local/minikube/localhost.crt).Path
 for($i=0;$i -lt 7;$i++){
- $p=(kubectl @k get pods -o json|ConvertFrom-Json).items
+ $p=(kubectl @k get pods -l 'app!=pme-k6' -o json|ConvertFrom-Json).items
  $ids=($p | Sort-Object {$_.metadata.name} | ForEach-Object {"$($_.metadata.uid)/$($_.status.containerStatuses[0].restartCount)"}) -join ','
  if(!$i){$start=$ids}
  if($ids -ne $start -or $p.Count -ne 5 -or @($p|Where-Object {!$_.status.containerStatuses[0].ready}).Count){throw 'instable'}
