@@ -936,3 +936,17 @@ Comparer les lectures de la liste et des fiches sur six annonces fictives. Les d
 Données limitées, sans écriture concurrente. Le client et la cible partagent le nœud. Les temps HTTP excluent le rendu Angular et les négociations initiales. Une seule série ne permet pas de déduire une capacité de production.
 
 > Tester la reprise automatique d’un pod PME et mesurer la durée d’indisponibilité en #55.
+
+# Partie 6 • Reprise après remplacement du pod Community
+
+01/01/2027 • Issue #55 • feature/55-recovery • f97aea8
+
+Mesurer l’effet du remplacement d’un réplica sur les visiteurs. Le test porte sur le profil Minikube, la stratégie Recreate et le jeu de six annonces de la #54.
+
+## Vérification
+
+Pod remplacé, même image, même volume et six fiches identiques. Coupure observée de 17,906 s. Première réponse rétablie à 18,943 s après déclenchement, suivie de deux succès. Les 14 contrôles HTTPS passent après reprise.
+
+Une seule répétition sur un nœud. Les sondes réduisent l’envoi vers un pod non prêt mais un réplica unique laisse une interruption. Aucune conclusion sur une panne du nœud, la restauration de sauvegarde ou la disponibilité mensuelle.
+
+> Consolider les observations de sécurité et les risques résiduels en #56.

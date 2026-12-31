@@ -772,3 +772,21 @@ Depuis la racine, garder le transfert HTTPS pour préparer le jeu avec node test
 Données limitées, sans écriture concurrente. Le client et la cible partagent le nœud. Les temps HTTP excluent le rendu Angular et les négociations initiales. Une seule série ne permet pas de déduire une capacité de production.
 
 > Preuves et fichiers dans docs/preuves/06/54/.
+
+# Partie 6 • Contrôles de la #55
+
+Reprise après remplacement du pod Community • 01/01/2027 • f97aea8
+
+Mesurer l’effet du remplacement d’un réplica sur les visiteurs. Le test porte sur le profil Minikube, la stratégie Recreate et le jeu de six annonces de la #54.
+
+## Reproduction
+
+À la racine, garder ouvert le transfert web sur 19443. Définir NODE_EXTRA_CA_CERTS sur le certificat local puis lancer node scripts/test-recovery.cjs --restart-community uniquement en démonstration isolée. Terminer avec node scripts/test-https.cjs.
+
+## Résultats
+
+Pod remplacé, même image, même volume et six fiches identiques. Coupure observée de 17,906 s. Première réponse rétablie à 18,943 s après déclenchement, suivie de deux succès. Les 14 contrôles HTTPS passent après reprise.
+
+Une seule répétition sur un nœud. Les sondes réduisent l’envoi vers un pod non prêt mais un réplica unique laisse une interruption. Aucune conclusion sur une panne du nœud, la restauration de sauvegarde ou la disponibilité mensuelle.
+
+> Preuves et fichiers dans docs/preuves/06/55/.
