@@ -70,3 +70,11 @@ Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision 
 16 tests Node réussis. Cinq pods prêts, 14 contrôles HTTPS et US01 à US08 validés. Quatre annonces et quatre signalements identiques sur le même volume après remplacement de PostgreSQL. Sept contrôles espacés de 20 s sans redémarrage ni erreur HTTPS.
 
 [Code, preuves et commandes](../preuves/06/52/README.md)
+
+## #53 • Supervision des deux API dans Prometheus et Grafana
+
+Relier la charge et les refus HTTP aux ressources de chaque processus Java. Utiliser la supervision existante et réserver le port de gestion à Prometheus.
+
+48 tests Java réussis. Les deux cibles sont UP, les dix requêtes du tableau renvoient des valeurs et le fichier de configuration est présent dans Grafana. Les 14 contrôles HTTPS et la recette de signalement passent. Les chemins de gestion externes répondent 404.
+
+[Issue #53](https://github.com/mtbbuserr12/petite_maison_project/issues/53) · [Commit c5dfe21](https://github.com/mtbbuserr12/petite_maison_project/commit/c5dfe21) · [Fichiers, commandes et résultats](../preuves/06/53/README.md)
