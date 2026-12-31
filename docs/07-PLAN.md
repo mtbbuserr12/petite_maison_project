@@ -14,7 +14,7 @@ Poste validé → Identité testée → API intégrée → Client Angular → Mo
 
 ## Prochaine action vérifiable
 
-Mesurer les deux API dans Prometheus et Grafana en #53. Voir docs/preuves/06/52/.
+Mesurer les lectures avec k6 en #54. Voir docs/preuves/06/53/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
@@ -381,7 +381,7 @@ kubectl --context minikube -n pme-demo get deploy,svc,pods,pvc
 
 ## 6C. Rejouer la démonstration et la charge
 
-Configurer infra/monitoring/prometheus.yml pour collecter les métriques internes des API, sans exposition publique. Dans tests/k6/lectures.js, préparer les données fictives, l’échauffement isolé et un scénario de lecture de deux minutes avec dix utilisateurs virtuels. Définir un seuil sur les lectures réussies mesurées hors échauffement. Compter aussi les erreurs.
+Appliquer infra/monitoring/ sur le profil équipé de Prometheus Operator et Grafana. Vérifier les deux cibles avec scripts/test-monitoring.cjs. Dans tests/k6/lectures.js, préparer les données fictives, l’échauffement isolé et un scénario de lecture de deux minutes avec dix utilisateurs virtuels. Définir un seuil sur les lectures réussies mesurées hors échauffement. Compter aussi les erreurs.
 
 ~~~powershell
 kubectl --context minikube -n pme-demo rollout status deployment/community

@@ -30,6 +30,8 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/reports").hasRole("membre")
                         .requestMatchers(HttpMethod.GET, "/api/reports", "/api/reports/*").hasRole("moderateur")
                         .requestMatchers(HttpMethod.PUT, "/api/reports/*/decision").hasRole("moderateur")
+                        // Seul le serveur de gestion interne publie cette route.
+                        .requestMatchers(HttpMethod.GET, "/actuator/prometheus").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();

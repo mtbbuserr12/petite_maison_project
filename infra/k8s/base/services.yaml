@@ -16,19 +16,21 @@ spec:
 ---
 apiVersion: v1
 kind: Service
-metadata: {name: community}
+metadata: {name: community, labels: {pme-metrics: enabled}}
 spec:
   selector: {app: community}
   ports:
     - {name: main, port: 8080, targetPort: main}
+    - {name: management, port: 9091, targetPort: management}
 ---
 apiVersion: v1
 kind: Service
-metadata: {name: moderation}
+metadata: {name: moderation, labels: {pme-metrics: enabled}}
 spec:
   selector: {app: moderation}
   ports:
     - {name: main, port: 18084, targetPort: main}
+    - {name: management, port: 9091, targetPort: management}
 ---
 apiVersion: v1
 kind: Service

@@ -908,3 +908,17 @@ Isoler la démonstration dans pme-demo sur le profil partagé, sans toucher aux 
 Un seul nœud, un réplica par composant, certificat local et Keycloak en mode développement. La reprise du volume ne démontre ni sauvegarde externe ni haute disponibilité.
 
 > Voir docs/preuves/06/52/ pour les mesures, captures et commandes.
+
+# Partie 6 • Supervision des deux API dans Prometheus et Grafana
+
+31/12/2026 • Issue #53 • feature/53-observability • c5dfe21
+
+Relier la charge et les refus HTTP aux ressources de chaque processus Java. Utiliser la supervision existante et réserver le port de gestion à Prometheus.
+
+## Vérification
+
+48 tests Java réussis. Les deux cibles sont UP, les dix requêtes du tableau renvoient des valeurs et le fichier de configuration est présent dans Grafana. Les 14 contrôles HTTPS et la recette de signalement passent. Les chemins de gestion externes répondent 404.
+
+Le tableau affiche la disponibilité de la collecte, la mémoire du tas et le CPU de la JVM. Le p95 serveur est estimé sur des classes de latence. La mesure utilisateur est distincte. L’API Grafana refuse l’accès sans session avec 401. Le rendu authentifié reste à contrôler visuellement.
+
+> Mesurer les lectures avec k6 en #54.

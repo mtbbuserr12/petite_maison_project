@@ -32,6 +32,8 @@ class SecurityConfig {
                         .requestMatchers("/api/listings", "/api/listings/*").hasRole("membre")
                         .requestMatchers(HttpMethod.GET, "/internal/listings/*").hasAuthority("listing:moderate")
                         .requestMatchers(HttpMethod.PUT, "/internal/listings/*/hidden").hasAuthority("listing:moderate")
+                        // Seul le serveur de gestion interne publie cette route.
+                        .requestMatchers(HttpMethod.GET, "/actuator/prometheus").permitAll()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
                 .build();
