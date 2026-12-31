@@ -21,6 +21,9 @@ test('les identités de la recette Minikube sont distinctes de Compose', () => {
   const targets = ['0','1'].map(PME_MINIKUBE=>JSON.parse(execFileSync(process.execPath,
     ['-p',"JSON.stringify(require('./scripts/recipe-target.cjs'))"],{env:{...process.env,PME_MINIKUBE}})));
   assert.deepEqual(targets.map(t=>t.origin),['https://localhost:18443','https://localhost:19443']);
+  const browser = fs.readFileSync('frontend/recette/browser.cjs','utf8');
+  assert.match(browser,/page\.goto\(origin \+ '\/'\)/);
+  assert.doesNotMatch(browser,/localhost:\d+/);
   for(const key of ['accounts','tls']) assert.notEqual(targets[0][key],targets[1][key]);
 });
 test('aucune livraison ne passe avec une révision mal formée', () => {

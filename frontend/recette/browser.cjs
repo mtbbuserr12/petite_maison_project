@@ -20,7 +20,7 @@ async function open() {
   const browser = await launch(true, false);
   const page = await browser.newPage({locale:'fr-FR'});
   page.on('close', () => browser.close());
-  await page.goto('https://localhost:18443/');
+  await page.goto(origin + '/');
 }
 
 if (require.main === module) open().catch(() => { console.error('Vérifier le serveur HTTPS et le certificat.'); process.exit(1); });
