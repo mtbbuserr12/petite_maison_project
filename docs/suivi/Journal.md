@@ -922,3 +922,17 @@ Relier la charge et les refus HTTP aux ressources de chaque processus Java. Util
 Le tableau affiche la disponibilité de la collecte, la mémoire du tas et le CPU de la JVM. Le p95 serveur est estimé sur des classes de latence. La mesure utilisateur est distincte. L’API Grafana refuse l’accès sans session avec 401. Le rendu authentifié reste à contrôler visuellement.
 
 > Mesurer les lectures avec k6 en #54.
+
+# Partie 6 • Charge HTTPS avec k6 et mesure du p95
+
+01/01/2027 • Issue #54 • feature/54-load-tests • af6af40
+
+Comparer les lectures de la liste et des fiches sur six annonces fictives. Les deux phases mesurées excluent les 20 secondes de préchauffage et la préparation. La cible du projet est un p95 inférieur à 500 ms.
+
+## Vérification
+
+À 10 utilisateurs sur 120 s, 2 360 lectures, 19,67 par seconde, p95 de 15,83 ms et zéro erreur. Les 2 497 vérifications de contenu passent. Sept observations HTTPS et cinq pods stables pendant et après la charge.
+
+Données limitées, sans écriture concurrente. Le client et la cible partagent le nœud. Les temps HTTP excluent le rendu Angular et les négociations initiales. Une seule série ne permet pas de déduire une capacité de production.
+
+> Tester la reprise automatique d’un pod PME et mesurer la durée d’indisponibilité en #55.

@@ -4,7 +4,7 @@
 
 Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub réussit. Voir les [commandes et résultats](03-INSTALLATION.md).
 
-**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 31 décembre 2026.
+**[Journal technique illustré en PDF](suivi/Journal.pdf)** · [Historique](suivi/Journal.md) · [Plan détaillé](07-PLAN.md) · [Critères et preuves par partie](08-VALIDATION-CESI.md). Mise à jour du 1er janvier 2027.
 
 | Étape | Périmètre | Statut | Preuve ou prochaine action |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Le 17 décembre 2026, les 11 contrôles du poste passent et la lecture GitHub r�
 | 3 | Community Service | Terminé | PR #59 à #68 fusionnées. Issues #19 à #28 clôturées, CI de main réussie. |
 | 4 | Interface et sécurité | Terminé | US01 à US04 vérifiées en HTTPS. Branche et CI dans la PR #76. |
 | 5 | Modération | Terminé | US05 à US08 vérifiées, panne et redémarrage inclus. [Bilan #46](preuves/05/46/README.md) |
-| 6 | Déploiement et audit | En cours | #53 · Supervision des deux API dans Prometheus et Grafana |
+| 6 | Déploiement et audit | En cours | #54 · Charge HTTPS avec k6 et mesure du p95 |
 
 **Point de contrôle.** Les statuts décrivent les livrables techniques. Les consignes individuelles (p. 2 à 6) et le contexte V1 ont été relus. La grille séparée citée en annexe reste à confronter à la matrice. Aucune pondération ni validation du jury n’est présumée. Ne démarrer aucune partie suivante avant preuve des critères de la précédente.
 
@@ -123,3 +123,4 @@ Contrôle suivant · La mémoire du cluster passe de 7,545 à 7,585 Gio sur 8. U
 | 31/12/2026 | 6 · #52 | Déploiement Minikube suspendu après échec des sondes | 16 tests Node réussis. Validation serveur des 11 objets réussie. Volume de 2 Gio lié. Keycloak a échoué à la sonde de démarrage et le déploiement a dépassé 480 s. Les cinq réplicas prêts ensemble, HTTPS et la conservation des données après reprise restent à vérifier. | [Recette #52](preuves/06/52/README.md) · [Commit acb569e](https://github.com/mtbbuserr12/petite_maison_project/commit/acb569e) | Reprendre la #52 sur le profil partagé une fois stable, contrôler l’import du realm, les cinq réplicas et la recette HTTPS. Maintenir les #53 à #58 en attente. |
 | 31/12/2026 | 6 · #52 | Déploiement HTTPS des cinq composants sur Minikube | 16 tests Node réussis. Cinq pods prêts, 14 contrôles HTTPS et US01 à US08 validés. Quatre annonces et quatre signalements identiques sur le même volume après remplacement de PostgreSQL. Sept contrôles espacés de 20 s sans redémarrage ni erreur HTTPS. | [Recette](preuves/06/52/README.md) · f65913d | Mesurer les deux API dans Prometheus et Grafana en #53. |
 | 31/12/2026 | 6 · #53 | Supervision des deux API dans Prometheus et Grafana | 48 tests Java réussis. Les deux cibles sont UP, les dix requêtes du tableau renvoient des valeurs et le fichier de configuration est présent dans Grafana. Les 14 contrôles HTTPS et la recette de signalement passent. Les chemins de gestion externes répondent 404. | [Recette #53](preuves/06/53/README.md) · [Commit c5dfe21](https://github.com/mtbbuserr12/petite_maison_project/commit/c5dfe21) | Mesurer les lectures avec k6 en #54. |
+| 01/01/2027 | 6 · #54 | Charge HTTPS avec k6 et mesure du p95 | À 10 utilisateurs sur 120 s, 2 360 lectures, 19,67 par seconde, p95 de 15,83 ms et zéro erreur. Les 2 497 vérifications de contenu passent. Sept observations HTTPS et cinq pods stables pendant et après la charge. | [Recette #54](preuves/06/54/README.md) · [Commit af6af40](https://github.com/mtbbuserr12/petite_maison_project/commit/af6af40) | Tester la reprise automatique d’un pod PME et mesurer la durée d’indisponibilité en #55. |

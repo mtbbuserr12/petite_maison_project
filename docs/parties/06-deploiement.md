@@ -23,7 +23,7 @@ Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent
 
 ## Vérification de la cible
 
-Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Déploiement validé en #52. Audit en attente. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
+Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. Le scénario de la #54 est lancé par `tests/k6/run.ps1` sur le cluster. Déploiement validé en #52. Audit en attente. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
 
 ## #47 • Tests automatisés des huit parcours et rapports CI
 
@@ -78,3 +78,11 @@ Relier la charge et les refus HTTP aux ressources de chaque processus Java. Util
 48 tests Java réussis. Les deux cibles sont UP, les dix requêtes du tableau renvoient des valeurs et le fichier de configuration est présent dans Grafana. Les 14 contrôles HTTPS et la recette de signalement passent. Les chemins de gestion externes répondent 404.
 
 [Issue #53](https://github.com/mtbbuserr12/petite_maison_project/issues/53) · [Commit c5dfe21](https://github.com/mtbbuserr12/petite_maison_project/commit/c5dfe21) · [Fichiers, commandes et résultats](../preuves/06/53/README.md)
+
+## #54 • Charge HTTPS avec k6 et mesure du p95
+
+Comparer les lectures de la liste et des fiches sur six annonces fictives. Les deux phases mesurées excluent les 20 secondes de préchauffage et la préparation. La cible du projet est un p95 inférieur à 500 ms.
+
+À 10 utilisateurs sur 120 s, 2 360 lectures, 19,67 par seconde, p95 de 15,83 ms et zéro erreur. Les 2 497 vérifications de contenu passent. Sept observations HTTPS et cinq pods stables pendant et après la charge.
+
+[Issue #54](https://github.com/mtbbuserr12/petite_maison_project/issues/54) · [Commit af6af40](https://github.com/mtbbuserr12/petite_maison_project/commit/af6af40) · [Fichiers, commandes et résultats](../preuves/06/54/README.md)
