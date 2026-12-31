@@ -63,7 +63,7 @@ Images du commit → Scan Trivy → Import local → Minikube
 
 Sondes et HTTPS → Tests Bruno → k6 et Prometheus → Remédiation
 
-Le workflow ci.yml est prêt pour les tests Java. Le workflow images.yml reste à construire. Les tests unitaires et d’intégration doivent tous deux s’exécuter dans la CI. Le déploiement local reste manuel. Les consignes admettent l’absence de préproduction et demandent le test de charge en soutenance, même si ce test reste hors CI.
+La CI exécute les tests unitaires et d’intégration, Angular et Playwright. La livraison reste locale. La page 5 fixe un minimum de deux types de tests. Les six pages ne prescrivent ni Jenkins ni deux plateformes. Voir docs/soutenance/matrice.md pour les preuves et les limites de cette lecture.
 
 # Partie 1 • Compétences et formation
 
@@ -826,3 +826,21 @@ Depuis la racine, contrôler le rendu Kustomize puis appliquer uniquement les tr
 Le filtrage dépend des labels et du CNI. Le certificat local et le mode de développement restent limités au prototype. Les mesures de disponibilité et les risques résiduels restent à présenter.
 
 > Preuves et fichiers dans docs/preuves/06/57/.
+
+# Partie 6 • Contrôles de la #58
+
+Livraison locale et soutenance CESI • 01/01/2027 • 7615390
+
+Livrer le prototype local avec les preuves des huit parcours et le scénario de 20 minutes. Distinguer les exigences des six pages CESI des points à vérifier dans la grille complémentaire.
+
+## Reproduction
+
+Depuis la racine, suivre docs/soutenance/installation.md pour vérifier la révision, le ZIP, les cinq déploiements, les tests HTTPS et la supervision. Consulter les rapports de la PR pour les suites Java et Angular.
+
+## Résultats
+
+Archive candidate extraite, 16 tests Node réussis et cinq déploiements rendus. Cinq composants prêts, 14 contrôles HTTPS et dix requêtes de supervision réussis. Huit US clôturées. Vidéo locale relue.
+
+La grille séparée reste introuvable. Deux types de tests sont exigés page 5. Aucune obligation de deux plateformes dans les six pages. Rendu Grafana connecté et répétition chronométrée à confirmer.
+
+> Preuves et fichiers dans docs/preuves/06/58/.

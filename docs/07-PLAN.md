@@ -1,6 +1,6 @@
-# Bilan et feuille de route • 30 décembre 2026
+# Bilan et feuille de route • 1er janvier 2027
 
-Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et les tâches à venir. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
+Le tableau courant figure dans docs/02-SUIVI.md. Les six parties réunissent les preuves historiques et la livraison locale. Les critères, les tests de recette et les références aux consignes sont détaillés dans docs/08-VALIDATION-CESI.md.
 
 ## État des six étapes
 
@@ -10,17 +10,17 @@ Consulter le [tableau des six étapes](02-SUIVI.md). L’export PDF en reprend d
 
 La partie 03 est intégrée à main en b4e235d. Les Issues #19 à #28 sont closes. La PR #69 a intégré la #29 dans a32fefc. La PR #70 a intégré la navigation en 3d3b64f. Les #31 à #35 relient la session, les annonces et le routage HTTPS. La PR #76 a intégré la recette en 8a8f784. Les douze éléments du jalon M04 sont clos. Voir docs/SOMMAIRE.md pour accéder à chaque Issue.
 
-Poste validé → Identité testée → API intégrée → Client Angular → Modération vérifiée sur deux services
+Poste validé → Identité testée → API intégrée → Angular → Modération → Déploiement et audit
 
 ## Prochaine action vérifiable
 
-En #58, préparer la livraison locale et la soutenance, vérifier les critères et les limites de preuve. Voir docs/preuves/06/57/.
+Répéter la démonstration avec k6 en direct et confronter la matrice à la grille dès réception. Voir docs/preuves/06/58/.
 
 > Convention de lecture • Les commandes partent de la racine du dépôt sous PowerShell. Les étapes 1 et 2 sont des contrôles de reprise. Pour la partie 05, suivre la recette de la #46. En cas d’échec, noter le test à rejouer.
 
-# Arborescence cible • un seul dépôt
+# Arborescence de la V1 • un seul dépôt
 
-Les deux services, Angular et la recette HTTPS sont opérationnels. Les éléments propres à la partie 06 sont prévisionnels. Les créer au fil des étapes, sans générer des fichiers vides. Les sources existantes restent à leur emplacement. Les chemins relatifs ci-dessous sont ceux utilisés dans les commandes.
+Installation et arrêt dans docs/soutenance/installation.md. Schémas et démonstration dans docs/soutenance/scenario.md.
 
 ~~~text
 petite_maison_project/
@@ -32,7 +32,7 @@ petite_maison_project/
     suivi/Journal.md   suivi/Journal.pdf   suivi/Guide.md   suivi/Guide.pdf
     contrats/annonces.yaml   contrats/moderation.yaml
     preuves/03/bilan.md   preuves/04/<issue>/README.md   preuves/05/<issue>/README.md
-    preuves/06/<commit>/audit.md   preuves/06/<commit>/remediations.md
+    preuves/06/<issue>/README.md   soutenance/installation.md   soutenance/matrice.md
     soutenance/scenario.md   soutenance/competences.md
   scripts/diagnostic.cjs   essai-keycloak.cjs   rapport.cjs
   backend/
@@ -48,9 +48,9 @@ petite_maison_project/
     compose.yaml   compose.https.yaml   .env.example   postgres/init.sql
     keycloak/realm-pme.json   nginx/default.conf
     k8s/base/   k8s/overlays/minikube/
-    monitoring/prometheus.yml
+    monitoring/services.yaml   monitoring/pme-overview.json
   tests/bruno/   tests/k6/lectures.js
-  .github/workflows/ci.yml   .github/workflows/images.yml
+  .github/workflows/   # ci.yml, images.yml, security.yml et quality.yml
   .local/       # ignoré par Git, certificats et paramètres personnels
 ~~~
 
@@ -352,12 +352,12 @@ node frontend/recette/moderation.cjs --incident
 
 ## 6A. Automatiser les contrôles
 
-| Fichier prévu | Configuration à fournir |
+| Fichier | Responsabilité |
 |---|---|
-| .github/workflows/ci.yml | Sur branche et demande de fusion, exécuter les vérifications Maven des deux API et la compilation Angular. Publier rapports JUnit, JaCoCo et analyse SonarQube. |
+| .github/workflows/ci.yml | Sur branche et demande de fusion, exécuter les vérifications Maven des deux API et la compilation Angular. Archiver les rapports. quality.yml analyse les changements Java et security.yml exécute Trivy. |
 | Dockerfile et .dockerignore de chaque composant | Construction en plusieurs phases, runtime réduit, utilisateur non privilégié, exclusion des paramètres locaux. |
 | .github/workflows/images.yml et scripts/local-images.cjs | Vérifier la révision, construire et analyser avant chargement local dans Minikube. |
-| infra/k8s/base/ | kustomization.yaml, deployments.yaml, services.yaml, config.yaml, stockage PostgreSQL persistant et sondes. Définir les demandes et limites à partir des mesures. |
+| infra/k8s/base/ | kustomization.yaml, deployments.yaml, services.yaml, politiques réseau, stockage PostgreSQL persistant et sondes. Définir les demandes et limites à partir des mesures. |
 | infra/k8s/overlays/minikube/ | kustomization.yaml, namespace dédié pme-demo, images vérifiées, routes HTTPS, références aux secrets provisionnés localement. |
 
 ## 6B. Déploiement validé en #52

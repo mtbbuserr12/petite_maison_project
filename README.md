@@ -2,6 +2,10 @@
 
 Projet individuel CESI · Superviser et assurer le développement des applications logicielles
 
+**[Livraison locale V1 et bilan des douze Issues](docs/preuves/06/58/README.md)** · **[Démarrer et tester sur Minikube](docs/soutenance/installation.md)** · [Soutenance de 20 min](docs/soutenance/scenario.md) · [Matrice des six pages CESI](docs/soutenance/matrice.md)
+
+La recette de référence utilise [le catalogue HTTPS sur le port 19443](https://localhost:19443/annonces) avec cinq composants dans `pme-demo`. Les consignes pour le port 18443 plus bas concernent l’environnement Compose des étapes précédentes.
+
 **[Sommaire des six parties et des 50 tâches](docs/SOMMAIRE.md)** · [Démarrer le Community Service](backend/community-service/README.md) · [Recette et couverture](docs/preuves/03/bilan.md) · [Commits, PR et CI](docs/preuves/03/git.md)
 
 La partie 03 est intégrée à main. Un visiteur consulte les annonces publiées. Un membre peut publier un don ou un échange, consulter ses annonces, les modifier et les retirer. Les opérations privées sont vérifiées avec deux identités techniques Keycloak.
@@ -30,7 +34,7 @@ Après chaque jalon, actualiser le tableau et le journal de séance. Ajouter la 
 
 Un second membre peut signaler une publication depuis son détail. Dans « Ma session », le modérateur consulte la file, classe le signalement ou confirme le masquage. La [recette illustrée](docs/preuves/05/45/README.md) montre les trois écrans.
 
-## Architecture cible
+## Architecture de la V1
 
 Angular présente les annonces. Nginx distribue les requêtes vers deux microservices Spring Boot. Keycloak assure la connexion. Annonces décide de la visibilité et Modération traite les signalements. Chaque service dispose de sa base sur une même instance PostgreSQL.
 
@@ -61,13 +65,15 @@ Chaque ligne indique un résultat et la version détectée si disponible. Un cod
 ~~~text
 frontend/                     Angular, tests Vitest et Playwright
 backend/community-service/    API Spring Boot, règles, tests et migrations
-infra/                        PostgreSQL, Keycloak et configuration Compose
+backend/moderation-service/   API de signalement et de décision
+infra/                        Compose, Nginx, Keycloak, PostgreSQL, k8s et monitoring
 scripts/                      diagnostic, démarrage, recettes et journal
 tests/bruno/annonces/         collection HTTP ordonnée
-.github/workflows/ci.yml      compilation, tests et couverture Java et Angular
+tests/k6/                     jeu de données et charge HTTPS
+.github/workflows/            CI, SonarQube, Trivy et contrôles de livraison
 docs/                         sommaire, parties, contrats, preuves et suivi
 ~~~
 
-La partie 04 se poursuit avec la navigation, les parcours utilisateur et Nginx. Le second service Spring Boot sera développé en partie 05. La partie 06 réunira déploiement, mesures et audit.
+La V1 réunit les huit parcours. La livraison sur le profil local reste distincte des contrôles GitHub Actions. Les images du projet restent locales.
 
 Les documents de référence sont les consignes individuelles CESI et le contexte d’entreprise du 6 mars 2025. Les documents originaux et les données de compte restent hors du dépôt.
