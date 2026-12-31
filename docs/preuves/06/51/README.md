@@ -1,29 +1,42 @@
-# #51 • Livraison privée en attente des trois paquets GHCR
+# #51 • Livraison locale vérifiée dans Minikube
 
-[Issue #51](https://github.com/mtbbuserr12/petite_maison_project/issues/51) · [Commit 94cd31c](https://github.com/mtbbuserr12/petite_maison_project/commit/94cd31c) · [Partie 06](../../../parties/06-deploiement.md) · [Plan](../../../07-PLAN.md)
+[Issue #51](https://github.com/mtbbuserr12/petite_maison_project/issues/51) · [PR #91 et contrôles](https://github.com/mtbbuserr12/petite_maison_project/pull/91) · [Code ff184c8](https://github.com/mtbbuserr12/petite_maison_project/commit/ff184c8) · [Partie 06](../../../parties/06-deploiement.md)
 
-30/12/2026 • Branche `feature/51-delivery-ghcr` depuis `3e21385`.
+Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision de la responsable, le critère de la #51 devient la livraison locale vérifiée. Le workflow ne dispose plus du droit de publier. Les images restent sur le poste et le nœud de démonstration.
 
-La livraison reste suspendue à la demande de la responsable du projet. Les trois paquets GHCR doivent être privés et liés au dépôt avant tout nouvel envoi. La #51 reste ouverte et la partie 06 est partiellement réalisée.
+## Reproduire sur le profil minikube à un nœud Linux amd64
 
-## Fichiers et responsabilités
+Depuis la racine propre du dépôt avec Docker et Minikube démarrés, sélectionner le contexte minikube. Exécuter `node --test scripts/local-images.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs` puis `node scripts/local-images.cjs`. Lire les rapports filtrés et delivery.json sous `.local/checks/<commit>/`. Consulter `gh pr checks 91` pour le contrôle indépendant de la PR.
 
-`.github/workflows/images.yml` coordonne les workflows de tests, de qualité et de sécurité déclarés réutilisables dans `ci.yml`, `quality.yml` et `security.yml`. `scripts/ghcr.cjs` vérifie la destination, les identifiants, les mesures et la révision. `scripts/ghcr.test.cjs` couvre les refus. La version corrigée est limitée au lancement manuel depuis main.
+1. `.github/workflows/images.yml` regroupe tests, qualité et sécurité à la demande. Sur les PR, `security.yml` reconstruit les images et teste les règles de refus de `scripts/local-images.test.cjs`.
+2. `scripts/local-images.cjs` exige une copie propre, construit avec le SHA Git complet et appelle `scripts/check-delivery.cjs` sur les sources et chaque image. Un secret, une alerte critique ou un résultat incohérent bloque le chargement.
+3. Les archives Docker locales sont temporaires. Le script compare le nom versionné et l’empreinte de configuration de chaque archive à l’inventaire containerd par crictl. Après une interruption, relancer et exiger les trois correspondances.
 
-## Reproduire
+## Résultats
 
-À la racine, lancer `node --test scripts/ghcr.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs` puis `gh pr checks 91`. Consulter la fiche de la #51 avant toute reprise. Ne pas relancer les anciennes versions du workflow.
+13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
 
-## Bilan intermédiaire de la partie 06
+Révision `ff184c83625cf10d67058a950e664c3e5d2e3319`. Les deux empreintes SHA-256 répondent à deux questions différentes. Docker identifie ici le manifeste et containerd la configuration.
+
+| Image | Docker | Configuration sur Minikube |
+|---|---|---|
+| community | `4b457d489db975b3a6b1027767be7638c0e7caa7b065e3a58c82659a9ea3929d` | `bfb27119214ce0c20d5f0e02a3e84265aed29880449ccf1e64c622a0284f40f2` |
+| moderation | `cb4381338ac8a616a462a0df530c7fa8e90c5b1db963637c64f296f8484a40bf` | `6a5d117d8b9190fae0aa912d70360b3c39184ad9e9809b93a24750cf9bf7ac41` |
+| web | `8af571c2df4987afcff76d5217376da2f78e7b024283166cfe2946615c5be6e3` | `eaf138e74eb7b1bf802677e467d80519243578b119991e1163bbdfb304c127ad` |
+
+La première exécution en 5325914 a trouvé deux alertes élevées par API sur sqlite-libs 3.54.1-r1. Docker réutilisait la couche de mise à jour Alpine. Les trois Dockerfile nomment désormais la dernière étape runtime. L’option `--no-cache-filter=runtime` actualise les paquets sans invalider la compilation. Utiliser uniquement la révision corrigée ci-dessus pour la démonstration.
+
+Le chargement est local et explicite. La CI analyse une reconstruction indépendante. Seule la comparaison locale des configurations établit le lien entre le contenu contrôlé et le nœud. Les bases Trivy et les mises à jour Alpine évoluent. Aucun déploiement de pod dans cette étape.
+
+## Bilan au 31 décembre de la partie 06
 
 ```mermaid
 flowchart TD
   A["#47 · 142 tests du produit"] --> B["#48 · SonarQube et JaCoCo"]
   B --> C["#49 · Deux API et un site conteneurisés"]
   C --> D["#50 · Correctifs et contrôles Trivy"]
-  D --> E{"#51 · Trois destinations privées vérifiées ?"}
-  E -->|Non| F["Arrêt avant publication"]
-  E -.->|Après validation| G["#52 à #58 · Travaux en attente"]
+  D --> E["#51 · Scan et import local"]
+  E --> F["#52 · Déploiement Minikube"]
 ```
 
 | Étape | Preuve | Résultat intégré à main |
@@ -46,22 +59,5 @@ Le pipeline avait considéré une réponse 404 comme une autorisation de créati
 
 [Exécution arrêtée](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52727411103) · [Correction](https://github.com/mtbbuserr12/petite_maison_project/commit/94cd31c) · [Documentation GitHub sur la visibilité](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
 
-## Conditions de reprise décidées
 
-Le registre du compte mtbbuserr12 doit contenir trois paquets conteneurs distincts, `pme-cesi-community`, `pme-cesi-moderation` et `pme-cesi-web`. Chaque paquet doit être privé, associé à `mtbbuserr12/petite_maison_project` et accessible en écriture au workflow. Vérifier les droits effectifs et les paramètres d’héritage. Ne pas créer de paquet par un envoi d’essai.
-
-Avant de fusionner la PR, prévoir un essai contrôlé sur la branche après nouvelle validation, avec les mêmes contrôles et les trois destinations déjà vérifiées. La version courante bloque volontairement une livraison depuis une branche. Une CI verte ne suffit pas pour clôturer l’Issue. Il faut trois versions privées étiquetées avec la révision contrôlée et trois empreintes confirmées. La release finale de la #58 restera locale.
-
-[Tests et compilation](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52730551889) · [Qualité](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52730551786) · [Scans](https://github.com/mtbbuserr12/petite_maison_project/actions/runs/52730551902)
-
-[PR #91 et contrôles](https://github.com/mtbbuserr12/petite_maison_project/pull/91) · [Issue précédente intégrée en 3e21385](https://github.com/mtbbuserr12/petite_maison_project/commit/3e21385)
-
-## Résultats
-
-Treize tests locaux réussis. CI, SonarQube et Trivy réussis sur 94cd31c. Le premier envoi a créé un paquet Community public sans étiquette malgré le refus de GHCR. Retrait ciblé autorisé et vérifié par absence dans la liste, réponse 404 et accès anonyme refusé.
-
-Aucune livraison privée validée. La création automatique des paquets est interdite. La PR #91 doit rester ouverte. Le déploiement, les mesures, l’audit et la soutenance restent à réaliser.
-
-## Suite
-
-Attendre trois paquets privés liés au dépôt et vérifier les droits avant de reprendre la #51. Conserver les #52 à #58 dans le backlog.
+La décision du 30 décembre de patienter est conservée dans [la fiche historique](https://github.com/mtbbuserr12/petite_maison_project/blob/afb1ce8/docs/preuves/06/51/README.md). La livraison locale du 31 décembre la remplace. Ne jamais relancer les anciens workflows de publication.

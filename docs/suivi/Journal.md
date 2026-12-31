@@ -862,3 +862,21 @@ Treize tests locaux réussis. CI, SonarQube et Trivy réussis sur 94cd31c. Le pr
 Aucune livraison privée validée. La création automatique des paquets est interdite. La PR #91 doit rester ouverte. Le déploiement, les mesures, l’audit et la soutenance restent à réaliser.
 
 > Attendre trois paquets privés liés au dépôt et vérifier les droits avant de reprendre la #51. Conserver les #52 à #58 dans le backlog.
+
+# Partie 6 • Livraison locale vérifiée dans Minikube
+
+31/12/2026 • #51 • ff184c8
+
+Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision de la responsable, le critère de la #51 devient la livraison locale vérifiée. Le workflow ne dispose plus du droit de publier. Les images restent sur le poste et le nœud de démonstration.
+
+## Reproduction
+
+Depuis la racine propre du dépôt avec Docker et Minikube démarrés, sélectionner le contexte minikube. Exécuter node --test scripts/local-images.test.cjs scripts/check-delivery.test.cjs scripts/quality.test.cjs puis node scripts/local-images.cjs. Lire les rapports filtrés et delivery.json sous .local/checks/<commit>/. Consulter gh pr checks 91 pour le contrôle indépendant de la PR.
+
+## Résultats
+
+13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
+
+Le chargement est local et explicite. La CI analyse une reconstruction indépendante. Seule la comparaison locale des configurations établit le lien entre le contenu contrôlé et le nœud. Les bases Trivy et les mises à jour Alpine évoluent. Aucun déploiement de pod dans cette étape.
+
+> Voir docs/preuves/06/51/ pour le détail des empreintes.
