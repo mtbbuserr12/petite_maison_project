@@ -880,3 +880,17 @@ Depuis la racine propre du dépôt avec Docker et Minikube démarrés, sélectio
 Le chargement est local et explicite. La CI analyse une reconstruction indépendante. Seule la comparaison locale des configurations établit le lien entre le contenu contrôlé et le nœud. Les bases Trivy et les mises à jour Alpine évoluent. Aucun déploiement de pod dans cette étape.
 
 > Voir docs/preuves/06/51/ pour le détail des empreintes.
+
+# Partie 6 • Déploiement Minikube suspendu après échec des sondes
+
+31/12/2026 • Issue #52 • feature/52-kubernetes • acb569e
+
+La #51 est intégrée par la PR #91. La #52 doit rendre les huit parcours accessibles en HTTPS dans pme-demo, séparément de la recette Compose. Le profil partagé reste actif. La recette est interrompue sur décision de la responsable en cas d’instabilité persistante.
+
+## Vérification
+
+16 tests Node réussis. Validation serveur des 11 objets réussie. Volume de 2 Gio lié. Keycloak a échoué à la sonde de démarrage et le déploiement a dépassé 480 s. Les cinq réplicas prêts ensemble, HTTPS et la conservation des données après reprise restent à vérifier.
+
+Un événement NodeNotReady, des redémarrages et des interruptions des métriques ont persisté. Aucun arrêt par manque de mémoire observé dans le compteur du nœud. La cause exacte reste ouverte. Seuls les cinq déploiements de pme-demo sont à zéro, avec volume conservé. Le profil partagé reste actif.
+
+> Reprendre la #52 sur le profil partagé une fois stable, contrôler l’import du realm, les cinq réplicas et la recette HTTPS. Maintenir les #53 à #58 en attente.

@@ -2,7 +2,7 @@
 
 [Sommaire des six parties](../SOMMAIRE.md) · [Plan complet](../07-PLAN.md) · [Matrice CESI](../08-VALIDATION-CESI.md)
 
-**[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)**
+**[Bilan intermédiaire illustré et livraison locale](../preuves/06/51/README.md)** · **[Arrêt et reprise de la #52](../preuves/06/52/README.md)**
 
 Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent les résultats obtenus des étapes restantes.
 
@@ -23,7 +23,7 @@ Le tableau décrit les objectifs. Les fiches datées sous le tableau distinguent
 
 ## Vérification de la cible
 
-Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Aucun déploiement ni audit de la V1 à ce stade. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
+Depuis la racine, les commandes de [l’étape 6](../07-PLAN.md) prépareront la construction, le déploiement local puis la charge. `k6 run tests/k6/lectures.js` nécessitera le scénario et une cible validée. Déploiement partiel de la #52 mis au repos. Audit en attente. Consulter la [matrice CESI](../08-VALIDATION-CESI.md) pour les seuils et les preuves attendues.
 
 ## #47 • Tests automatisés des huit parcours et rapports CI
 
@@ -64,3 +64,11 @@ Le 31 décembre, les trois paquets sont inaccessibles (HTTP 404). Sur décision 
 13 tests réussis. Trivy ne relève aucun secret ni alerte critique ou élevée sur les sources et les trois images. Les trois empreintes de configuration concordent sur Minikube.
 
 [Code ff184c8, commandes, empreintes et historique](../preuves/06/51/README.md)
+
+## #52 • Déploiement Minikube suspendu après échec des sondes
+
+La #51 est intégrée par la PR #91. La #52 doit rendre les huit parcours accessibles en HTTPS dans pme-demo, séparément de la recette Compose. Le profil partagé reste actif. La recette est interrompue sur décision de la responsable en cas d’instabilité persistante.
+
+16 tests Node réussis. Validation serveur des 11 objets réussie. Volume de 2 Gio lié. Keycloak a échoué à la sonde de démarrage et le déploiement a dépassé 480 s. Les cinq réplicas prêts ensemble, HTTPS et la conservation des données après reprise restent à vérifier.
+
+[Issue #52](https://github.com/mtbbuserr12/petite_maison_project/issues/52) · [Commit acb569e](https://github.com/mtbbuserr12/petite_maison_project/commit/acb569e) · [Fichiers, commandes et résultats](../preuves/06/52/README.md)
